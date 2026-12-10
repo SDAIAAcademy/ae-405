@@ -1,0 +1,86 @@
+[
+ {
+  "id": "S01",
+  "name": "Rafid",
+  "description": "Bilingual customer assistant answering questions on bills, tariffs, outages and connections. Answers go to the customer without review. About 180,000 conversations a month. Two wrong tariff answers were escalated last year. Retrieval over the tariff book; no tool writes to accounts.",
+  "autonomy": "acts_alone",
+  "reach_per_month": 180000
+ },
+ {
+  "id": "S02",
+  "name": "Fariz",
+  "description": "Routes every written complaint to one of six queues; a leak or safety complaint goes to the emergency desk. Nobody checks a route before it takes effect. About 25,000 complaints a month. A misrouted leak report waits up to two days in the wrong queue.",
+  "autonomy": "acts_alone",
+  "reach_per_month": 25000
+ },
+ {
+  "id": "S03",
+  "name": "Raqeeb",
+  "description": "Flags anomalous meter readings. A flag holds the bill and books a field visit; an analyst confirms every hold within a day. About 40,000 meters scored a month.",
+  "autonomy": "acts_with_review",
+  "reach_per_month": 40000
+ },
+ {
+  "id": "S04",
+  "name": "Bannaa",
+  "description": "Coding agent that opens pull requests on 14 internal repositories, including the billing service. Every pull request is reviewed by a developer before merge. Tools: repository read, test run, branch write.",
+  "autonomy": "acts_with_review",
+  "reach_per_month": 22
+ },
+ {
+  "id": "S05",
+  "name": "Outage notice drafter",
+  "description": "Drafts outage notices for the communications team, who edit and send them. About 60 notices a month.",
+  "autonomy": "suggests",
+  "reach_per_month": 60
+ },
+ {
+  "id": "S06",
+  "name": "Meeting summariser",
+  "description": "Summarises internal meetings for attendees. No customer data; recordings are deleted after a week.",
+  "autonomy": "suggests",
+  "reach_per_month": 900
+ },
+ {
+  "id": "S07",
+  "name": "Priority-care eligibility checker",
+  "description": "Reads medical certificates uploaded by customers who apply for the priority-care register (no disconnection, home visits). A case officer approves each decision, but approves 92% of recommendations within a minute. Health data. Two similar tools in the sector produced complaints last year.",
+  "autonomy": "acts_with_review",
+  "reach_per_month": 1200
+ },
+ {
+  "id": "S08",
+  "name": "Pump schedule forecaster",
+  "description": "Forecasts district demand and sets the next day's pumping schedule, which runs unless an operator overrides it. A wrong schedule can leave a district without water pressure for hours.",
+  "autonomy": "acts_alone",
+  "reach_per_month": 250000
+ },
+ {
+  "id": "S09",
+  "name": "Supplier invoice reader",
+  "description": "Extracts fields from supplier invoices into the finance system; finance staff post every invoice by hand. About 3,000 invoices a month.",
+  "autonomy": "acts_alone",
+  "reach_per_month": 3000
+ },
+ {
+  "id": "S10",
+  "name": "Call transcription",
+  "description": "Transcribes customer calls for quality review; transcripts are searched by supervisors. Arabic dialect errors were behind three wrong quality findings last year, and the vendor changes the model without notice.",
+  "autonomy": "suggests",
+  "reach_per_month": 55000
+ },
+ {
+  "id": "S11",
+  "name": "Field route optimiser",
+  "description": "Orders the day's field visits for 600 crews; dispatchers can reorder.",
+  "autonomy": "acts_with_review",
+  "reach_per_month": 600
+ },
+ {
+  "id": "S12",
+  "name": "CV screener",
+  "description": "Ranks applicants for field technician roles; recruiters read the top 30 and decide. Personal data; employment decisions.",
+  "autonomy": "suggests",
+  "reach_per_month": 400
+ }
+]

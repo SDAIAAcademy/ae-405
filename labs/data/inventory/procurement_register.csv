@@ -1,0 +1,5 @@
+contract_id,product_name,vendor,business_owner,start_date,users_described
+PR-2024-031,Rafid customer assistant,built in-house on a hosted model API,Director of customer channels,2024-03-01,"customers on web chat and the mobile app, Arabic and English"
+PR-2025-007,Complaint Router v2,Naseej Analytics (fictional vendor),Complaints operations lead,2025-02-15,complaints desk; routes every written complaint
+PR-2023-019,Meter anomaly scoring,built in-house,Muhannad Al-Ajlan,2023-09-01,metering analysts and field crews
+PR-2025-044,Developer tools API subscription,"hosted model API, team plan",Platform engineer,2025-11-01,platform team

@@ -1,0 +1,28 @@
+[
+ {
+  "id": "S13",
+  "name": "Outage voice line",
+  "description": "Answers the outage phone line in Arabic and English with a synthetic voice and logs reports as tickets; no human on the call. About 20,000 calls a month in summer.",
+  "autonomy": "acts_alone",
+  "reach_per_month": 20000,
+  "likelihood": 3,
+  "impact": 3,
+  "languages": [
+   "ar",
+   "en"
+  ]
+ },
+ {
+  "id": "S14",
+  "name": "Policy search",
+  "description": "Searches internal policies for staff and shows the passage it found. About 1,500 searches a month.",
+  "autonomy": "suggests",
+  "reach_per_month": 1500,
+  "likelihood": 2,
+  "impact": 1,
+  "languages": [
+   "ar",
+   "en"
+  ]
+ }
+]

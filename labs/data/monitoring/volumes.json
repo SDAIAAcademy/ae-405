@@ -1,0 +1,8 @@
+{
+ "conversations_per_week": 3000,
+ "sampled_and_graded_per_week": 120,
+ "grader": {
+  "sensitivity": 0.92,
+  "specificity": 0.8
+ }
+}

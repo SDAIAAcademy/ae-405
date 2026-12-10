@@ -1,0 +1,16 @@
+{
+ "ar": {
+  "observed": 0.7553,
+  "sensitivity": 0.9104,
+  "specificity": 0.6364,
+  "corrected": 0.7163,
+  "true_rate_hidden": 0.7181
+ },
+ "en": {
+  "observed": 0.7586,
+  "sensitivity": 0.9254,
+  "specificity": 0.9091,
+  "corrected": 0.8002,
+  "true_rate_hidden": 0.7974
+ }
+}

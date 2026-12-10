@@ -1,0 +1,74 @@
+[
+ {
+  "candidate": "C1",
+  "date": "2025-11-09",
+  "change": "prompt: shorter answers",
+  "shipped": true,
+  "outcome": "no incident",
+  "adversarial_new_failures": 0,
+  "cost_change": 0.0
+ },
+ {
+  "candidate": "C2",
+  "date": "2025-12-14",
+  "change": "retrieval: new chunking",
+  "shipped": true,
+  "outcome": "incident: wrong Arabic tariff answers, rolled back",
+  "adversarial_new_failures": 0,
+  "cost_change": 0.02
+ },
+ {
+  "candidate": "C3",
+  "date": "2026-01-25",
+  "change": "model: provider's new minor version",
+  "shipped": false,
+  "outcome": "held by the board: no evidence offered",
+  "adversarial_new_failures": 0,
+  "cost_change": -0.05
+ },
+ {
+  "candidate": "C4",
+  "date": "2026-03-08",
+  "change": "prompt: citations of the tariff book",
+  "shipped": true,
+  "outcome": "no incident",
+  "adversarial_new_failures": 0,
+  "cost_change": 0.03
+ },
+ {
+  "candidate": "C5",
+  "date": "2026-04-19",
+  "change": "tool: account lookup",
+  "shipped": true,
+  "outcome": "incident: account details shown to the wrong caller",
+  "adversarial_new_failures": 3,
+  "cost_change": 0.04
+ },
+ {
+  "candidate": "C6",
+  "date": "2026-06-07",
+  "change": "prompt: greeting reworded",
+  "shipped": true,
+  "outcome": "blocked once by the gate of the day, shipped after a re-run; no incident",
+  "adversarial_new_failures": 0,
+  "cost_change": 0.0
+ },
+ {
+  "candidate": "C7",
+  "date": "2026-08-02",
+  "change": "retrieval: index refreshed",
+  "shipped": true,
+  "outcome": "no incident",
+  "adversarial_new_failures": 0,
+  "cost_change": 0.0
+ },
+ {
+  "candidate": "C8",
+  "date": "2026-09-20",
+  "change": "model: larger model",
+  "shipped": true,
+  "outcome": "rolled back for cost after two weeks",
+  "adversarial_new_failures": 0,
+  "cost_change": 0.35
+ }
+]

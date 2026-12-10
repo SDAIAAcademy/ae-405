@@ -1,0 +1,15 @@
+{
+ "release": "Rafid 3.2",
+ "change_class": "model",
+ "tier": 1,
+ "owner": "Director of customer channels",
+ "what": "Rafid moves from Model Q to Model P (both fictional) with the same prompt and retrieval.",
+ "items": 600,
+ "samples_per_item": 3,
+ "documents": 100,
+ "evaluation_limits": [
+  "no voice channel",
+  "synthetic items written from the tariff book, not real chats",
+  "the priority-care slice has few items"
+ ]
+}

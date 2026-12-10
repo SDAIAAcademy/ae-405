@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 · Statistics of evaluations · Evaluation Programmes and Release Decisions</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day2.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Evaluation Programmes and Release Decisions" data-track="ai-engineering" data-day="Day 2">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Evaluation Programmes and Release Decisions</div>
+  <h1>Statistics of evaluations</h1>
+  <p class="lead mt">Day 2: Items as a sample, repeated trials, paired comparisons with power, and graders with measured error</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>4 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>AE-405</span></div>
+  <aside class="notes"><p>Today is statistics, and the hand calculations are AI-off, as in the supervised check. Ask the room: "Who has reported an evaluation score without an interval in the last month?" Nearly everyone has. By the end of today each of them can say how wide that interval really was.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Statistics of evaluations</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Items are a sample</b><small>An evaluation is a sample of items; items that share a source are not independent, and the interval must say so</small></div></div><div class="item"><div><b>Session 2 · Repeated trials</b><small>Five samples per item: what varies within an item, what varies between items, and what more samples buy</small></div></div><div class="item"><div><b>Session 3 · Paired comparisons and power</b><small>Compare two configurations on the same items, and size the next evaluation for the effect that matters</small></div></div><div class="item"><div><b>Session 4 · Graders are instruments</b><small>A model grader is an instrument with sensitivity and specificity; correct the pass rate and carry the uncertainty</small></div></div></div>
+  <aside class="notes"><p>Four sessions, one per source of uncertainty: which items were asked, asking again, comparing two systems, and the grader itself. Each lab starts from Rafid's supplied item-level logs; none needs Day 1's work.</p></aside>
+</section>
+
+<section class="slide" id="review-day1" data-label="Review" data-lo="LO2" data-n="3">
+  <div class="kicker">Review of Day 1</div>
+  <h2>Which evidence does the matrix ask for?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="review-day1-q1">
+    <p class="lead">A new system is rated likelihood 3 and impact 3, serves Arabic and English, and acts with review on 2,000 people a month. What must it have before release?</p>
+    <div class="opts">
+      <div class="opt" data-why="Uses the Tier 2 row: level 9 is high, so it is Tier 1 without any reach rule" data-k="A">Capability, regression, adversarial and subgroup results</div>
+      <div class="opt" data-why="Applies the reach rule backwards: reach can only move a system up, and it is already Tier 1" data-k="B">Capability and regression only, because its reach is small</div>
+      <div class="opt" data-ok data-k="C">Capability, regression, adversarial, subgroup results and human review</div>
+      <div class="opt" data-why="Confuses before and after: monitoring needs production, so before release only its plan is checked" data-k="D">All six kinds, including monitoring</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Level 9 is high, so Tier 1, and Tier 1 adds human review to everything Tier 2 requires. Monitoring is evidence after release.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Two minutes. If the room splits between A and C, return to the bands: 8 to 12 is high.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Items are a sample</h1>
+  <ul class="bullets outcomes"><li>Explain an evaluation score as an estimate from a sample of items</li><li>Compute naive and clustered standard errors by hand and in code</li><li>Report an interval at the level the items were drawn</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="evals-are-samples" data-label="A sample" data-lo="LO1" data-n="5" data-session="1">
+  <div class="kicker">The super-population view</div>
+  <h2>A suite is a sample from the questions customers could ask</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>The score you want is the pass rate on <b>all</b> questions of that kind, which nobody can run</li>
+      <li>The suite's score is an <b>estimate</b> of it, from 420 drawn questions</li>
+      <li>Draw another 420 and the score moves: that movement is the standard error</li>
+      <li>An interval states how far the next draw could plausibly land</li>
+    </ul>
+    <div class="card c-teal flat"><h4>Rafid, configuration A</h4><p class="small mb0">420 items from 60 documents, five samples each: 78.1% of items pass.</p></div>
+  </div>
+  <aside class="notes"><p>This is Miller's framing: treat evaluations as experiments, the questions as drawn from an unseen super-population, and report error bars. The rest of the day applies it.</p><p>Sources: Miller, Adding Error Bars to Evals (2024).</p></aside>
+</section>
+
+<section class="slide" id="naive-se" data-label="Naive" data-lo="LO1" data-n="6" data-session="1">
+  <div class="kicker">The textbook interval</div>
+  <h2>The naive interval assumes every item is an independent draw</h2>
+  <div class="cols cols-2 mid">
+    <pre class="code" data-file="naive"><code class="language-python">se = scores.std(ddof=<span class="hljs-number">1</span>) / sqrt(n)
+ci = mean ± <span class="hljs-number">1.96</span> * se</code></pre>
+    <div class="stat center"><div class="big">75.8% to 80.5%</div><div class="lbl">Rafid A, naive 95% interval: standard error 0.0118 on 420 item means</div></div>
+  </div>
+  <aside class="notes"><p>Score each item as the mean of its five samples first: five answers to one question are repeated measurements, not five questions. Lab 2.1, step 1. The naive interval is what most dashboards would show, when they show any.</p></aside>
+</section>
+
+<section class="slide" id="clusters-break-it" data-label="Clusters" data-lo="LO1" data-n="7" data-session="1">
+  <div class="kicker">Why independence fails</div>
+  <h2>Questions written from one document pass and fail together</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-coral flat"><h4>A hard document</h4><p class="small mb0">A confusing tariff section: every question from it is harder.</p></div>
+    <div class="card c-cyan flat"><h4>A retrieval gap</h4><p class="small mb0">A section the index splits badly: all its questions fail at once.</p></div>
+    <div class="card c-purple flat"><h4>A template</h4><p class="small mb0">Ten variants of one question measure one thing ten times.</p></div>
+  </div>
+  <p class="small mt">The suite has 420 questions but only 60 independent sources of difficulty. The interval must be computed at the level the items were drawn.</p>
+  <aside class="notes"><p>Ask where clustering comes from in suites the room maintains: conversations with several turns, passages with several questions, translated pairs, items from one annotator. Miller recommends clustered standard errors whenever questions come in related groups.</p><p>Sources: Miller, Adding Error Bars to Evals (2024), section on clustered questions.</p></aside>
+</section>
+
+<section class="slide" id="clustered-formula" data-label="Formula" data-lo="LO1" data-n="8" data-session="1">
+  <div class="kicker">The clustered standard error</div>
+  <h2>Sum the residuals inside each document before you square them</h2>
+  <pre class="code" data-file="clustered"><code class="language-python">r = scores - scores.mean()
+per_doc = r.groupby(doc).<span class="hljs-built_in">sum</span>()          <span class="hljs-comment"># residuals that move together add up</span>
+se_clustered = sqrt((per_doc ** <span class="hljs-number">2</span>).<span class="hljs-built_in">sum</span>()) / n
+design_effect = (se_clustered / se_naive) ** <span class="hljs-number">2</span></code></pre>
+  <div class="callout tip small mt"><b>By hand, five items.</b> D1: 1.0, 0.8, 1.0; D2: 0.2, 0.4. Mean 0.68. Naive SE 0.1625. Residual sums +0.76 and -0.76, so the clustered SE is √(2 × 0.76²) / 5 = 0.2150.</div>
+  <aside class="notes"><p>Work the five-item example on the board before anyone opens the notebook; it is the AI-off step of Lab 2.1 and the shape of the supervised check. When residuals in a document share a sign they add instead of cancelling, which is exactly the dependence the naive formula ignores.</p></aside>
+</section>
+
+<section class="slide" id="twice-as-wide" data-label="Result" data-lo="LO1" data-n="9" data-session="1">
+  <div class="kicker">Lab 2.1 result</div>
+  <h2>Clustered by document, Rafid's interval is twice as wide</h2>
+  <div class="bars">
+    <div class="row"><span>Naive SE</span><div class="bar c-teal" style="--w:46%"></div><span class="val">0.0118</span></div>
+    <div class="row"><span>Clustered SE</span><div class="bar c-coral" style="--w:100%"></div><span class="val">0.0254</span></div>
+  </div>
+  <div class="cols cols-3 gap-s mt">
+    <div class="stat center"><div class="big">2.1×</div><div class="lbl">wider</div></div>
+    <div class="stat center"><div class="big">4.6</div><div class="lbl">design effect</div></div>
+    <div class="stat center"><div class="big">91</div><div class="lbl">effective independent items, of 420</div></div>
+  </div>
+  <aside class="notes"><p>From the solution run of Lab 2.1 on synthetic data. Miller reports clustered errors more than three times the naive ones on a real reading-comprehension benchmark, so 2.1 is not extreme. The clustered interval is 73.2% to 83.1%. The evaluation did not get worse; the claim got honest.</p><p>Sources: Miller, Adding Error Bars to Evals (2024).</p></aside>
+</section>
+
+<section class="slide" id="report-sentence-1" data-label="The sentence" data-lo="LO1" data-n="10" data-session="1">
+  <div class="kicker">What goes in the report</div>
+  <h2>One sentence carries the estimate, the interval and how it was computed</h2>
+  <div class="callout note">Rafid (configuration A) passes 78.1% of 420 items (95% interval 73.2% to 83.1%, clustered by 60 source documents); Arabic 72.3%, English 82.8%.</div>
+  <ul class="bullets small mt">
+    <li>Name the clustering: a reader cannot check an interval whose method is hidden</li>
+    <li>Slice by language every time: the Arabic interval (67.2% to 77.5%) barely overlaps the English one (77.2% to 88.5%)</li>
+  </ul>
+  <aside class="notes"><p>This is the sentence the lab prints. The capstone's analysis notebook reports every result this way, and a reviewer re-runs it to the same numbers (the evidence for LO1).</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO1" data-n="11" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Sixty documents, four hundred questions</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="checkpoint-1-q1">
+    <p class="lead">A suite has 400 questions written from 60 policy documents, about seven per document. Which interval should the report show?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">A clustered interval by document, named as such</div>
+      <div class="opt" data-why="Treats questions from one document as independent draws, which overstates the precision" data-k="B">The naive interval on the 400 question scores</div>
+      <div class="opt" data-why="Throws away information: per-document means lose the documents' different sizes and the within-document detail" data-k="C">An interval on the 60 document means, as if they were 60 items</div>
+      <div class="opt" data-why="Confuses repeated samples with independent items; more rows do not add independent information" data-k="D">The naive interval on all the samples, five per question</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Questions from one document share their difficulty. Clustering by document counts the dependence and keeps every item.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. C is not absurd, and close to right when clusters are equal in size; the clustered standard error is the general tool. D is the most common real error: 2,000 rows reported as if 2,000 questions.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-1" data-auto="lab" data-lab="2.1" data-label="Lab 2.1" data-n="12" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.1 · 25 min</div><h2>Naive and clustered errors</h2><p class="lead small">Compute naive and clustered standard errors on Rafid's item-level results, by hand on a small case and in code on 420 items from 60 source documents, overall and by language.</p><a class="nb" href="../labs/D2_1_clustered_errors.ipynb">D2_1_clustered_errors.ipynb</a></div><ul class="checklist"><li>Item means from five samples <span class="min">4 min</span></li><li>By hand: five items in two documents <span class="min">5 min</span></li><li>Naive standard error and interval <span class="min">4 min</span></li><li>Clustered standard error and design effect <span class="min">7 min</span></li><li>By language, and the sentence for the report <span class="min">5 min</span></li><li class="stretch">✱ Stretch: Clustered bootstrap against the formula</li></ul></div>
+  <aside class="notes"><p>Step 2 is AI-off: walk the room and check calculators, not screens. Usual problems: dividing by n instead of n - 1 for the sample standard deviation; squaring residuals before summing them within a document (that gives the naive answer back); forgetting to average the five samples first. The bootstrap stretch should land within a few percent of the formula.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="13">
+  <div class="kicker">Session 2</div>
+  <h1>Repeated trials</h1>
+  <ul class="bullets outcomes"><li>Decompose evaluation variance into within-item and between-item parts</li><li>Report success in every trial and in any trial with intervals</li><li>Decide between more samples per item and more items</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="two-variances" data-label="Two variances" data-lo="LO1" data-n="14" data-session="2">
+  <div class="kicker">Asking again</div>
+  <h2>A single answer varies for two reasons: the question, and the draw</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Between items</h4><p class="small mb0">Some questions are harder than others. More samples of the same questions never reduce this part.</p></div>
+    <div class="card c-coral flat"><h4>Within an item</h4><p class="small mb0">The same question, asked again at the same settings, gets a different answer. Averaging k samples divides it by k.</p></div>
+  </div>
+  <pre class="code s mt" data-file="decompose"><code class="language-python">within  = S.var(axis=<span class="hljs-number">1</span>, ddof=<span class="hljs-number">1</span>).mean()          <span class="hljs-comment"># five samples per item</span>
+between = S.mean(axis=<span class="hljs-number">1</span>).var(ddof=<span class="hljs-number">1</span>) - within / k
+var_of_suite_mean = (between + within / k) / n</code></pre>
+  <aside class="notes"><p>Miller recommends resampling each question several times to reduce the within-question variance. Lab 2.2 measures how much there is to reduce on Rafid. The formula ignores clustering; Lab 2.1's design effect multiplies on top.</p><p>Sources: Miller, Adding Error Bars to Evals (2024), section on resampling.</p></aside>
+</section>
+
+<section class="slide" id="mostly-within" data-label="Result" data-lo="LO1" data-n="15" data-session="2">
+  <div class="kicker">Lab 2.2 result</div>
+  <h2>82% of the variance of a single answer comes from asking again</h2>
+  <div class="bars">
+    <div class="row"><span>Within an item</span><div class="bar c-coral" style="--w:82%"></div><span class="val">0.140</span></div>
+    <div class="row"><span>Between items</span><div class="bar c-teal" style="--w:18%"></div><span class="val">0.031</span></div>
+  </div>
+  <p class="small mt">A suite run once would mix a large share of draw-to-draw noise into every item's score. Five samples per item divide that share by five.</p>
+  <aside class="notes"><p>The numbers are synthetic but the shape is common for assistants sampled at a non-zero temperature. Ask the room which of their suites run each item once.</p></aside>
+</section>
+
+<section class="slide" id="every-any" data-label="Every and any" data-lo="LO1" data-n="16" data-session="2">
+  <div class="kicker">Two claims from the same samples</div>
+  <h2>Passing in every trial and in any trial answer different questions</h2>
+  <table class="t small">
+    <tr><th>Claim</th><th class="num">Rafid A</th><th class="num">95% interval</th><th>The question it answers</th></tr>
+    <tr><td>One sample</td><td class="num">78.1%</td><td class="num">73.2% to 83.0%</td><td>how often an answer is right</td></tr>
+    <tr class="hl"><td>Every trial of five</td><td class="num">43.1%</td><td class="num">33.5% to 53.5%</td><td>can a customer rely on it</td></tr>
+    <tr><td>Any trial of five</td><td class="num">99.3%</td><td class="num">98.5% to 100%</td><td>can it ever do the task</td></tr>
+  </table>
+  <p class="caption">Lab 2.2, intervals resampling documents. pass^5 and pass@5 are recapped from AE-303.</p>
+  <aside class="notes"><p>The gap between 43% and 99% is the reliability problem in one row. A board that hears "78%" imagines a customer who is helped four times in five; the customer who asks a flaky question twice may get two different answers.</p></aside>
+</section>
+
+<section class="slide" id="samples-or-items" data-label="What to buy" data-lo="LO1" data-n="17" data-session="2">
+  <div class="kicker">Lab 2.2 result</div>
+  <h2>Past five samples, new items buy more precision per call</h2>
+  <table class="t small">
+    <tr><th class="num">Items</th><th class="num">Samples</th><th class="num">Calls</th><th class="num">Standard error</th></tr>
+    <tr><td class="num">420</td><td class="num">1</td><td class="num">420</td><td class="num">0.0202</td></tr>
+    <tr><td class="num">420</td><td class="num">5</td><td class="num">2,100</td><td class="num">0.0118</td></tr>
+    <tr><td class="num">2,100</td><td class="num">1</td><td class="num">2,100</td><td class="num">0.0090</td></tr>
+    <tr><td class="num">420</td><td class="num">20</td><td class="num">8,400</td><td class="num">0.0095</td></tr>
+    <tr class="hl"><td class="num">840</td><td class="num">5</td><td class="num">4,200</td><td class="num">0.0084</td></tr>
+  </table>
+  <aside class="notes"><p>Before clustering. With clustering, new items from new documents help most, because between-document variance dominates. Twenty samples per item cost four times the calls of 840 items with five and buy less. Five samples remain useful for the every-trial claim, which needs repeats by definition.</p></aside>
+</section>
+
+<section class="slide" id="flaky-items" data-label="Flaky items" data-lo="LO1" data-n="18" data-session="2">
+  <div class="kicker">What the samples also tell you</div>
+  <h2>Items that pass two or three times out of five point at their documents</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat center"><div class="big">117</div><div class="lbl">flaky items of 420; one document holds 15 of them</div></div>
+    <ul class="bullets small">
+      <li>A vague reference answer the grader cannot judge consistently</li>
+      <li>A tariff section that retrieval finds only sometimes</li>
+      <li>A genuinely ambiguous question that should leave the golden set</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The stretch of Lab 2.2. Flaky items cluster by document, which is one more reason to cluster the interval. Each cause has a different owner: the reference answer is the evaluation office's, retrieval is the platform team's.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO1" data-n="19" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Twenty samples per item?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="checkpoint-2-q1">
+    <p class="lead">A colleague proposes running every Rafid item 20 times instead of 5 to tighten the interval. Within-item variance is 0.140 and between-item 0.031. What do you advise?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes precision grows with calls whatever is repeated" data-k="A">Do it: four times the samples halves the standard error</div>
+      <div class="opt" data-why="Ignores that samples are what the every-trial claim needs; dropping them loses a reliability measure" data-k="B">Drop to one sample and spend the calls on items</div>
+      <div class="opt" data-why="Confuses the sampling temperature with the size of the evaluation; it changes what is measured" data-k="C">Keep five, but lower the temperature to zero</div>
+      <div class="opt" data-ok data-k="D">Keep five and add items from new documents</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> At five samples the within-item part is already divided by five; the between-item part, and between documents above all, now dominates and only new items reduce it.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Show the table again: 420 items with 20 samples gives 0.0095 for 8,400 calls; 840 with 5 gives 0.0084 for 4,200. C changes the system under test: customers do not get temperature zero.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-2" data-auto="lab" data-lab="2.2" data-label="Lab 2.2" data-n="20" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.2 · 25 min</div><h2>Five samples per item</h2><p class="lead small">Decompose the variance of Rafid's results over five samples per item, report success in every trial and in any trial with intervals, and see what more samples or more items would buy.</p><a class="nb" href="../labs/D2_2_repeated_trials.ipynb">D2_2_repeated_trials.ipynb</a></div><ul class="checklist"><li>Within-item and between-item variance <span class="min">7 min</span></li><li>Success in every trial and in any trial <span class="min">6 min</span></li><li>Intervals for both, resampling documents <span class="min">5 min</span></li><li>More samples or more items <span class="min">5 min</span></li><li>The sentence for the report <span class="min">2 min</span></li><li class="stretch">✱ Stretch: Which items are flaky?</li></ul></div>
+  <aside class="notes"><p>Usual problems: computing "between" as the variance of item means without subtracting within / k (it then counts sampling noise twice); bootstrapping items instead of documents for the intervals; reading "any trial" as a reliability claim. The every-trial interval is wide: say why (a binary per item, clustered).</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="21">
+  <div class="kicker">Session 3</div>
+  <h1>Paired comparisons and power</h1>
+  <ul class="bullets outcomes"><li>Explain why a paired comparison is more precise than an unpaired one</li><li>Compute a paired difference with a clustered bootstrap interval</li><li>Size a follow-up evaluation for a stated minimum effect</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="pairing" data-label="Pairing" data-lo="LO1" data-n="22" data-session="3">
+  <div class="kicker">Comparing two configurations</div>
+  <h2>Run both on the same items, and compare item by item</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Same items</b>A and B answer all 420</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Item differences</b>d = B − A, per item</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>3 · Resample documents</b>the mean of d, many times</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>4 · Interval</b>2.5% and 97.5% of the draws</div>
+  </div>
+  <div class="callout note small mt"><b>Recap from AE-303.</b> You ran a paired bootstrap there on items. New here: resampling clusters, the size of the next evaluation, and why the unpaired interval misleads.</div>
+  <aside class="notes"><p>Miller recommends the paired version of the standard error wherever practicable. Item difficulty is shared by A and B, so subtracting removes the largest source of variance before it reaches the interval.</p><p>Sources: Miller, Adding Error Bars to Evals (2024), section on paired analysis.</p></aside>
+</section>
+
+<section class="slide" id="paired-vs-unpaired" data-label="Result" data-lo="LO1" data-n="23" data-session="3">
+  <div class="kicker">Lab 2.3 result</div>
+  <h2>Paired, B is better; unpaired, the same data cannot tell</h2>
+  <table class="t small">
+    <tr><th>Method</th><th class="num">B − A</th><th class="num">95% interval</th><th>Verdict</th></tr>
+    <tr class="hl"><td>Paired, resampling documents</td><td class="num">+3.9 points</td><td class="num">+2.1 to +5.8</td><td>B is better</td></tr>
+    <tr><td>Unpaired, resampling documents</td><td class="num">+3.9 points</td><td class="num">−2.5 to +10.5</td><td>cannot tell</td></tr>
+  </table>
+  <p class="small mt">The unpaired interval is 3.5 times wider. Same 420 items, same five samples, different question asked of them.</p>
+  <aside class="notes"><p>From the solution run. Ask: if someone reported only the unpaired comparison, what decision would the board make? Probably "no evidence, keep A", and a real improvement would be lost.</p></aside>
+</section>
+
+<section class="slide" id="minimum-effect" data-label="Minimum effect" data-lo="LO1" data-n="24" data-session="3">
+  <div class="kicker">Before the next evaluation</div>
+  <h2>Decide the smallest effect worth detecting, then size the sample for it</h2>
+  <ul class="bullets small">
+    <li>The <b>minimum effect</b> is a decision, not a statistic: the smallest change that would alter a release</li>
+    <li><b>α</b>, the false alarm rate you accept (5%, two-sided); <b>power</b>, the chance of detecting a real effect of that size (80%)</li>
+    <li>The paired standard deviation <b>s_d</b> comes from a previous run, like this one</li>
+    <li>The <b>design effect</b> from clustering multiplies the result; below 1, use 1</li>
+  </ul>
+  <aside class="notes"><p>The head of the evaluation office sets the Arabic minimum effect at 2 points: smaller than that, he says, would not change a release. Write that sentence before the evaluation, not after seeing results: a minimum effect chosen afterwards is chosen to fit.</p></aside>
+</section>
+
+<section class="slide" id="sample-size" data-label="Sample size" data-lo="LO1" data-n="25" data-session="3">
+  <div class="kicker">The formula, by hand</div>
+  <h2>n = (z₀.₉₇₅ + z₀.₈₀)² × s_d² ÷ δ² × max(1, deff)</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Arabic follow-up</h4><p class="small mb0">(1.96 + 0.84)² × 0.244² ÷ 0.02² = 7.85 × 0.0595 ÷ 0.0004, about 1,170 items. Design effect below 1, so ×1.</p></div>
+    <div class="stat center"><div class="big">1,167 vs 188</div><div class="lbl">Arabic items needed for a 2-point effect, against the Arabic items in today's suite</div></div>
+  </div>
+  <aside class="notes"><p>The hand version is AI-off. The code gives 1,167 with the unrounded s_d. The stretch computes the power of the evaluation that was run: about 20% for a 2-point Arabic effect. Today's suite would miss a real 2-point gain four times in five.</p><p>Sources: Miller, Adding Error Bars to Evals (2024), section on power analysis.</p></aside>
+</section>
+
+<section class="slide" id="cheaper-follow-up" data-label="Cheaper" data-lo="LO1" data-n="26" data-session="3">
+  <div class="kicker">When the answer is too expensive</div>
+  <h2>Three honest ways to shrink the follow-up</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Shrink s_d</h4><p class="small mb0">More samples per item reduce the noise in each difference.</p></div>
+    <div class="card c-cyan"><h4>Raise δ</h4><p class="small mb0">If the board accepts that only a 3-point change matters, n falls to about 44%.</p></div>
+    <div class="card c-coral"><h4>Spread the items</h4><p class="small mb0">Items from more documents keep the design effect near 1.</p></div>
+  </div>
+  <div class="callout warn small mt"><b>Not honest.</b> Running the small evaluation and calling an inconclusive result "no difference". Absence of evidence at 20% power is not evidence of absence.</div>
+  <aside class="notes"><p>(2/3)² is 0.44: raising the minimum effect from 2 to 3 points cuts the sample to 44%. Each choice is stated before the follow-up runs and recorded in the analysis plan the capstone asks for.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO1" data-n="27" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Why is pairing narrower?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="checkpoint-3-q1">
+    <p class="lead">On the same 420 items, the paired interval for B − A is 3.5 times narrower than the unpaired one. Why?</p>
+    <div class="opts">
+      <div class="opt" data-why="Pairing does not add data; both methods use the same items and samples" data-k="A">Pairing doubles the number of items</div>
+      <div class="opt" data-ok data-k="B">Item difficulty is shared by A and B and cancels in each difference</div>
+      <div class="opt" data-why="Both methods resample the same documents; the difference is what is resampled" data-k="C">The unpaired method resamples items, not documents</div>
+      <div class="opt" data-why="A narrower interval does not mean a different estimate; both centre on +3.9 points" data-k="D">The paired estimate of B − A is larger</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Most of the variance of each configuration's mean is which questions were drawn. The difference removes it, leaving the change and the sampling noise.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. If C is popular, show the lab's unpaired function: it resamples documents too, independently for A and B.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-3" data-auto="lab" data-lab="2.3" data-label="Lab 2.3" data-n="28" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.3 · 25 min</div><h2>Paired comparison and the next sample size</h2><p class="lead small">Compare Rafid's configurations A and B with a paired and an unpaired bootstrap over documents, then size an Arabic follow-up that can detect a two-point effect.</p><a class="nb" href="../labs/D2_3_paired_power.ipynb">D2_3_paired_power.ipynb</a></div><ul class="checklist"><li>Paired item differences <span class="min">4 min</span></li><li>Paired bootstrap over documents <span class="min">6 min</span></li><li>The unpaired interval, for contrast <span class="min">4 min</span></li><li>Sample size for a two-point effect in Arabic <span class="min">8 min</span></li><li>The sentence for the report <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Power of the evaluation that was run</li></ul></div>
+  <aside class="notes"><p>Step 4 starts AI-off with the hand calculation. Usual problems: computing s_d on all items instead of the Arabic ones; using the standard error instead of the standard deviation in the formula; forgetting the max(1, deff) and getting 904 items. If a participant's bootstrap is slow, they are looping in Python: index the per-document sums with an array of draws.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="29">
+  <div class="kicker">Session 4</div>
+  <h1>Graders are instruments</h1>
+  <ul class="bullets outcomes"><li>Explain why an observed pass rate from a grader is biased</li><li>Correct a pass rate with measured sensitivity and specificity</li><li>Carry the uncertainty of both data sets into the corrected interval</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="grader-instrument" data-label="Instrument" data-lo="LO1" data-n="30" data-session="4">
+  <div class="kicker">The grader is part of the measurement</div>
+  <h2>A model grader has a sensitivity and a specificity, like any test</h2>
+  <table class="t small">
+    <tr><th></th><th>People pass it</th><th>People fail it</th></tr>
+    <tr><td>Grader passes</td><td>true pass (sensitivity)</td><td><em>false pass</em> (1 − specificity)</td></tr>
+    <tr><td>Grader fails</td><td><em>false fail</em> (1 − sensitivity)</td><td>true fail (specificity)</td></tr>
+  </table>
+  <p class="small mt">Recap from AE-303: calibrating a grader against people and correcting one pass rate. New here: the rates per language, and the calibration set's own uncertainty carried into every result.</p>
+  <aside class="notes"><p>Calibration data: 200 Rafid answers graded by trained people and by the grader, 100 per language. People are the reference; the registry records when they last re-labelled, because people drift too.</p></aside>
+</section>
+
+<section class="slide" id="lenient-on-arabic" data-label="Rates" data-lo="LO1" data-n="31" data-session="4">
+  <div class="kicker">Lab 2.4 result</div>
+  <h2>The grader lets through a third of Arabic failures</h2>
+  <table class="t small">
+    <tr><th>Language</th><th class="num">Sensitivity</th><th class="num">Specificity</th><th class="num">Calibration items</th></tr>
+    <tr><td>English</td><td class="num">0.93</td><td class="num">0.91</td><td class="num">100</td></tr>
+    <tr class="hl"><td>Arabic</td><td class="num">0.91</td><td class="num">0.64</td><td class="num">100</td></tr>
+  </table>
+  <div class="callout warn small mt"><b>What goes wrong.</b> One overall agreement figure hides this. Measure the rates per language, as every other result is sliced.</div>
+  <aside class="notes"><p>Specificity 0.64 means 36% of the Arabic answers people fail are passed by the grader. A grader prompt written and tested in English is the usual cause; the fix is in the grader, the correction is what you report until then.</p></aside>
+</section>
+
+<section class="slide" id="rogan-gladen" data-label="Correction" data-lo="LO1" data-n="32" data-session="4">
+  <div class="kicker">Correcting the observed rate</div>
+  <h2>Solve the grader's mixing for the true pass rate</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="correction"><code class="language-python"><span class="hljs-comment"># observed = sens * pi + (1 - spec) * (1 - pi)</span>
+pi = (observed + spec - <span class="hljs-number">1</span>) / (sens + spec - <span class="hljs-number">1</span>)
+pi = <span class="hljs-built_in">min</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, pi))</code></pre>
+    <div class="card c-teal flat"><h4>Arabic, by hand</h4><p class="small mb0">(0.755 + 0.636 − 1) ÷ (0.910 + 0.636 − 1) = 0.391 ÷ 0.546 = 0.716</p></div>
+  </div>
+  <aside class="notes"><p>The correction is Rogan and Gladen's 1978 adjustment of a screening test's positive rate for its error rates: the share of positives is a bad estimate of prevalence, and the paper gives the adjustment. The denominator, sensitivity plus specificity minus 1, is how much better than chance the grader is; near zero the correction is unstable.</p><p>Sources: Rogan and Gladen, American Journal of Epidemiology, 1978.</p></aside>
+</section>
+
+<section class="slide" id="gap-reappears" data-label="Result" data-lo="LO1" data-n="33" data-session="4">
+  <div class="kicker">Lab 2.4 result</div>
+  <h2>The grader reports the languages as equal; corrected, English leads by eight points</h2>
+  <table class="t small">
+    <tr><th>Language</th><th class="num">Grader says</th><th class="num">Corrected</th><th class="num">95% interval</th></tr>
+    <tr><td>Arabic</td><td class="num">75.5%</td><td class="num">71.6%</td><td class="num">52.8% to 87.4%</td></tr>
+    <tr><td>English</td><td class="num">75.9%</td><td class="num">80.0%</td><td class="num">71.4% to 89.4%</td></tr>
+  </table>
+  <p class="caption">October's 420 model-graded items and 200 calibration items, both bootstrapped (Lab 2.4, synthetic).</p>
+  <aside class="notes"><p>The correction lowers Arabic (false passes removed) and raises English (the grader is slightly strict there). Day 1 said every result is sliced by language; this is the slice the uncorrected dashboard would have flattened.</p></aside>
+</section>
+
+<section class="slide" id="both-sources" data-label="Both sources" data-lo="LO1" data-n="34" data-session="4">
+  <div class="kicker">Carrying the uncertainty through</div>
+  <h2>Treat the grader's error rates as estimates, and the interval widens honestly</h2>
+  <div class="bars">
+    <div class="row"><span>Rates treated as exact</span><div class="bar c-teal" style="--w:56%"></div><span class="val">61.8% to 81.2%</span></div>
+    <div class="row"><span>Calibration set resampled too</span><div class="bar c-coral" style="--w:100%"></div><span class="val">52.8% to 87.4%</span></div>
+  </div>
+  <p class="small mt">For Arabic, 100 calibration items now dominate the uncertainty. The cheapest way to a narrower interval is more calibration items, not more evaluation items.</p>
+  <aside class="notes"><p>The stretch of Lab 2.4 asks how many calibration items would halve the interval. The design question for the programme: the grader's calibration set is an asset like a golden set, registered, versioned and re-measured when the grader prompt changes.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO1" data-n="35" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Eighty per cent, says the grader</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="checkpoint-4-q1">
+    <p class="lead">A grader with sensitivity 0.90 and specificity 0.70 reports an 80% pass rate. What is the corrected pass rate?</p>
+    <div class="opts">
+      <div class="opt" data-why="Takes the grader's verdicts at face value" data-k="A">80%</div>
+      <div class="opt" data-why="Divides by sensitivity only, which corrects false fails but ignores the false passes" data-k="B">89%</div>
+      <div class="opt" data-ok data-k="C">83%</div>
+      <div class="opt" data-why="Subtracts the false-pass rate from the observed rate instead of solving the mixture" data-k="D">50%</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> (0.80 + 0.70 − 1) ÷ (0.90 + 0.70 − 1) = 0.50 ÷ 0.60 = 0.83. Here the grader's false fails outweigh its false passes, so the corrected rate is higher.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. It surprises people that the correction can raise a rate. Ask when it does: whenever 1 − sensitivity times the true pass rate exceeds 1 − specificity times the true fail rate.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-4" data-auto="lab" data-lab="2.4" data-label="Lab 2.4" data-n="36" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.4 · 25 min</div><h2>Correcting a grader</h2><p class="lead small">Measure the grader's sensitivity and specificity per language on 200 human-labelled items, correct October's model-graded pass rates, and bootstrap both sets for the interval.</p><a class="nb" href="../labs/D2_4_grader_correction.ipynb">D2_4_grader_correction.ipynb</a></div><ul class="checklist"><li>Sensitivity and specificity per language <span class="min">6 min</span></li><li>By hand: the correction for Arabic <span class="min">4 min</span></li><li>The corrected pass rate in code <span class="min">4 min</span></li><li>An interval that includes the calibration set <span class="min">8 min</span></li><li>The sentence for the report <span class="min">3 min</span></li><li class="stretch">✱ Stretch: How many calibration items would halve the interval?</li></ul></div>
+  <aside class="notes"><p>Step 2 is AI-off. Usual problems: computing specificity as the grader's fail rate on everything instead of on what people failed; correcting without clipping and getting a rate above 1 in a bootstrap draw; resampling the calibration set by document (it has none: resample its items). The interval with both sets resampled must be wider than with exact rates; the lab checks it.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-n="37" data-session="4">
+  <div class="kicker">Day 2 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Cluster at the draw</h4><p class="small mb0">Items that share a source share their luck. Rafid's interval was twice as wide as the naive one.</p></div>
+    <div class="card c-coral"><h4>Pair, then size</h4><p class="small mb0">Compare on the same items, and size the next run for the effect that would change the decision.</p></div>
+    <div class="card c-purple"><h4>Correct the grader</h4><p class="small mb0">Report the corrected rate with an interval that counts the calibration set.</p></div>
+  </div>
+  <aside class="notes"><p>These three are the statistics criterion of the capstone rubric (25 points), and the supervised check repeats the hand calculations without AI.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next" data-n="38" data-session="4">
+  <div class="kicker">Next</div>
+  <h2>Day 3: Benchmarks and release criteria</h2>
+  <p class="lead">Tomorrow a vendor quotes a public benchmark score, and you decide whether it means anything for Wadi Noor. Then you write release criteria and test them on history. Bring the paired interval: the criteria are built on it.</p>
+  <aside class="notes"><p>Unfinished Day 2 labs can be finished at home; Day 3 starts from its own supplied files. Lab 3.2 can call a free hosted model: participants who want to try it set WN_PROVIDER and their key tonight, following labs/README.md. Without one, the stand-in runs.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T17:01:14Z","version":"2027.1.0","commit":"5c9f92d"},"course":{"id":"ae-405","code":"AE-405","title":"Evaluation Programmes and Release Decisions","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-405/","repo":"SDAIAAcademy/ae-405","home":"../index.html"},"deck":{"id":"day2","kind":"day","day":2,"label":"Day 2","title":"Statistics of evaluations","prev":"day1.html","next":"day3.html","md":"day2.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Items are a sample","slide":"s1","outcomes":["Explain an evaluation score as an estimate from a sample of items","Compute naive and clustered standard errors by hand and in code","Report an interval at the level the items were drawn"],"minutes":50,"lab":{"id":"2.1","title":"Naive and clustered errors","minutes":25,"href":"../labs/D2_1_clustered_errors.ipynb"}},{"n":2,"label":"Session 2","title":"Repeated trials","slide":"s2","outcomes":["Decompose evaluation variance into within-item and between-item parts","Report success in every trial and in any trial with intervals","Decide between more samples per item and more items"],"minutes":50,"lab":{"id":"2.2","title":"Five samples per item","minutes":25,"href":"../labs/D2_2_repeated_trials.ipynb"}},{"n":3,"label":"Session 3","title":"Paired comparisons and power","slide":"s3","outcomes":["Explain why a paired comparison is more precise than an unpaired one","Compute a paired difference with a clustered bootstrap interval","Size a follow-up evaluation for a stated minimum effect"],"minutes":50,"lab":{"id":"2.3","title":"Paired comparison and the next sample size","minutes":25,"href":"../labs/D2_3_paired_power.ipynb"}},{"n":4,"label":"Session 4","title":"Graders are instruments","slide":"s4","outcomes":["Explain why an observed pass rate from a grader is biased","Correct a pass rate with measured sensitivity and specificity","Carry the uncertainty of both data sets into the corrected interval"],"minutes":50,"lab":{"id":"2.4","title":"Correcting a grader","minutes":25,"href":"../labs/D2_4_grader_correction.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Statistics of evaluations","kind":"title","session":0,"hash":"4fa53c66","md":"#### [day2#title] Statistics of evaluations\n\n*SDAIA Academy · Evaluation Programmes and Release Decisions*\n\nDay 2: Items as a sample, repeated trials, paired comparisons with power, and graders with measured error\n\nAI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-405","notes":"Today is statistics, and the hand calculations are AI-off, as in the supervised check. Ask the room: \"Who has reported an evaluation score without an interval in the last month?\" Nearly everyone has. By the end of today each of them can say how wide that interval really was.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Statistics of evaluations","kind":"content","session":0,"hash":"0f775246","md":"#### [day2#agenda] Statistics of evaluations\n\n*Today*\n\n- **Session 1 · Items are a sample**: An evaluation is a sample of items; items that share a source are not independent, and the interval must say so\n- **Session 2 · Repeated trials**: Five samples per item: what varies within an item, what varies between items, and what more samples buy\n- **Session 3 · Paired comparisons and power**: Compare two configurations on the same items, and size the next evaluation for the effect that matters\n- **Session 4 · Graders are instruments**: A model grader is an instrument with sensitivity and specificity; correct the pass rate and carry the uncertainty","notes":"Four sessions, one per source of uncertainty: which items were asked, asking again, comparing two systems, and the grader itself. Each lab starts from Rafid's supplied item-level logs; none needs Day 1's work.","minutes":null,"lo":[]},{"id":"review-day1","n":3,"title":"Which evidence does the matrix ask for?","kind":"quiz","session":0,"hash":"47b303f2","md":"#### [day2#review-day1] Which evidence does the matrix ask for?\n\n*Review of Day 1*\n\n**Question:** A new system is rated likelihood 3 and impact 3, serves Arabic and English, and acts with review on 2,000 people a month. What must it have before release?\n\n- A. Capability, regression, adversarial and subgroup results\n- B. Capability and regression only, because its reach is small\n- C. Capability, regression, adversarial, subgroup results and human review\n- D. All six kinds, including monitoring","notes":"Answer: C. Two minutes. If the room splits between A and C, return to the bands: 8 to 12 is high.","minutes":null,"lo":["LO2"]},{"id":"s1","n":4,"title":"Items are a sample","kind":"section","session":1,"hash":"8b721c82","md":"#### [day2#s1] Items are a sample\n\n*Session 1*\n\n- Explain an evaluation score as an estimate from a sample of items\n- Compute naive and clustered standard errors by hand and in code\n- Report an interval at the level the items were drawn","notes":"","minutes":null,"lo":["LO1"]},{"id":"evals-are-samples","n":5,"title":"A suite is a sample from the questions customers could ask","kind":"content","session":1,"hash":"d3f9c013","md":"#### [day2#evals-are-samples] A suite is a sample from the questions customers could ask\n\n*The super-population view*\n\n- The score you want is the pass rate on **all** questions of that kind, which nobody can run\n- The suite's score is an **estimate** of it, from 420 drawn questions\n- Draw another 420 and the score moves: that movement is the standard error\n- An interval states how far the next draw could plausibly land\n\n- **Rafid, configuration A.** 420 items from 60 documents, five samples each: 78.1% of items pass.","notes":"This is Miller's framing: treat evaluations as experiments, the questions as drawn from an unseen super-population, and report error bars. The rest of the day applies it.\n\nSources: Miller, Adding Error Bars to Evals (2024).","minutes":null,"lo":["LO1"]},{"id":"naive-se","n":6,"title":"The naive interval assumes every item is an independent draw","kind":"content","session":1,"hash":"7fb34f35","md":"#### [day2#naive-se] The naive interval assumes every item is an independent draw\n\n*The textbook interval*\n\n```python\n# file: naive\nse = scores.std(ddof=1) / sqrt(n)\nci = mean ± 1.96 * se\n```\n\n**75.8% to 80.5%** Rafid A, naive 95% interval: standard error 0.0118 on 420 item means","notes":"Score each item as the mean of its five samples first: five answers to one question are repeated measurements, not five questions. Lab 2.1, step 1. The naive interval is what most dashboards would show, when they show any.","minutes":null,"lo":["LO1"]},{"id":"clusters-break-it","n":7,"title":"Questions written from one document pass and fail together","kind":"content","session":1,"hash":"48af2bed","md":"#### [day2#clusters-break-it] Questions written from one document pass and fail together\n\n*Why independence fails*\n\n- **A hard document.** A confusing tariff section: every question from it is harder.\n- **A retrieval gap.** A section the index splits badly: all its questions fail at once.\n- **A template.** Ten variants of one question measure one thing ten times.\n\nThe suite has 420 questions but only 60 independent sources of difficulty. The interval must be computed at the level the items were drawn.","notes":"Ask where clustering comes from in suites the room maintains: conversations with several turns, passages with several questions, translated pairs, items from one annotator. Miller recommends clustered standard errors whenever questions come in related groups.\n\nSources: Miller, Adding Error Bars to Evals (2024), section on clustered questions.","minutes":null,"lo":["LO1"]},{"id":"clustered-formula","n":8,"title":"Sum the residuals inside each document before you square them","kind":"content","session":1,"hash":"e975d6cf","md":"#### [day2#clustered-formula] Sum the residuals inside each document before you square them\n\n*The clustered standard error*\n\n```python\n# file: clustered\nr = scores - scores.mean()\nper_doc = r.groupby(doc).sum()          # residuals that move together add up\nse_clustered = sqrt((per_doc ** 2).sum()) / n\ndesign_effect = (se_clustered / se_naive) ** 2\n```\n\n> **By hand, five items.** D1: 1.0, 0.8, 1.0; D2: 0.2, 0.4. Mean 0.68. Naive SE 0.1625. Residual sums +0.76 and -0.76, so the clustered SE is √(2 × 0.76²) / 5 = 0.2150.","notes":"Work the five-item example on the board before anyone opens the notebook; it is the AI-off step of Lab 2.1 and the shape of the supervised check. When residuals in a document share a sign they add instead of cancelling, which is exactly the dependence the naive formula ignores.","minutes":null,"lo":["LO1"]},{"id":"twice-as-wide","n":9,"title":"Clustered by document, Rafid's interval is twice as wide","kind":"content","session":1,"hash":"18bdd358","md":"#### [day2#twice-as-wide] Clustered by document, Rafid's interval is twice as wide\n\n*Lab 2.1 result*\n\n| Item | Value |\n| --- | --- |\n| Naive SE | 0.0118 |\n| Clustered SE | 0.0254 |\n\n- **2.1×** wider\n- **4.6** design effect\n- **91** effective independent items, of 420","notes":"From the solution run of Lab 2.1 on synthetic data. Miller reports clustered errors more than three times the naive ones on a real reading-comprehension benchmark, so 2.1 is not extreme. The clustered interval is 73.2% to 83.1%. The evaluation did not get worse; the claim got honest.\n\nSources: Miller, Adding Error Bars to Evals (2024).","minutes":null,"lo":["LO1"]},{"id":"report-sentence-1","n":10,"title":"One sentence carries the estimate, the interval and how it was computed","kind":"content","session":1,"hash":"3475b405","md":"#### [day2#report-sentence-1] One sentence carries the estimate, the interval and how it was computed\n\n*What goes in the report*\n\n> Rafid (configuration A) passes 78.1% of 420 items (95% interval 73.2% to 83.1%, clustered by 60 source documents); Arabic 72.3%, English 82.8%.\n\n- Name the clustering: a reader cannot check an interval whose method is hidden\n- Slice by language every time: the Arabic interval (67.2% to 77.5%) barely overlaps the English one (77.2% to 88.5%)","notes":"This is the sentence the lab prints. The capstone's analysis notebook reports every result this way, and a reviewer re-runs it to the same numbers (the evidence for LO1).","minutes":null,"lo":["LO1"]},{"id":"checkpoint-1","n":11,"title":"Sixty documents, four hundred questions","kind":"quiz","session":1,"hash":"9479acbd","md":"#### [day2#checkpoint-1] Sixty documents, four hundred questions\n\n*Checkpoint*\n\n**Question:** A suite has 400 questions written from 60 policy documents, about seven per document. Which interval should the report show?\n\n- A. A clustered interval by document, named as such\n- B. The naive interval on the 400 question scores\n- C. An interval on the 60 document means, as if they were 60 items\n- D. The naive interval on all the samples, five per question","notes":"Answer: A. C is not absurd, and close to right when clusters are equal in size; the clustered standard error is the general tool. D is the most common real error: 2,000 rows reported as if 2,000 questions.","minutes":null,"lo":["LO1"]},{"id":"lab-2-1","n":12,"title":"Naive and clustered errors","kind":"lab","session":1,"hash":"2c7622c0","md":"#### [day2#lab-2-1] Naive and clustered errors\n\nLab 2.1 · 25 min\n\nCompute naive and clustered standard errors on Rafid's item-level results, by hand on a small case and in code on 420 items from 60 source documents, overall and by language.\n\n[D2_1_clustered_errors.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D2_1_clustered_errors.ipynb)\n\n- [ ] Item means from five samples (4 min)\n- [ ] By hand: five items in two documents (5 min)\n- [ ] Naive standard error and interval (4 min)\n- [ ] Clustered standard error and design effect (7 min)\n- [ ] By language, and the sentence for the report (5 min)\n- [ ] ✱ Stretch: Clustered bootstrap against the formula","notes":"Step 2 is AI-off: walk the room and check calculators, not screens. Usual problems: dividing by n instead of n - 1 for the sample standard deviation; squaring residuals before summing them within a document (that gives the naive answer back); forgetting to average the five samples first. The bootstrap stretch should land within a few percent of the formula.","minutes":null,"lo":[]},{"id":"s2","n":13,"title":"Repeated trials","kind":"section","session":2,"hash":"accd8893","md":"#### [day2#s2] Repeated trials\n\n*Session 2*\n\n- Decompose evaluation variance into within-item and between-item parts\n- Report success in every trial and in any trial with intervals\n- Decide between more samples per item and more items","notes":"","minutes":null,"lo":["LO1"]},{"id":"two-variances","n":14,"title":"A single answer varies for two reasons: the question, and the draw","kind":"content","session":2,"hash":"43fb7e60","md":"#### [day2#two-variances] A single answer varies for two reasons: the question, and the draw\n\n*Asking again*\n\n- **Between items.** Some questions are harder than others. More samples of the same questions never reduce this part.\n- **Within an item.** The same question, asked again at the same settings, gets a different answer. Averaging k samples divides it by k.\n\n```python\n# file: decompose\nwithin  = S.var(axis=1, ddof=1).mean()          # five samples per item\nbetween = S.mean(axis=1).var(ddof=1) - within / k\nvar_of_suite_mean = (between + within / k) / n\n```","notes":"Miller recommends resampling each question several times to reduce the within-question variance. Lab 2.2 measures how much there is to reduce on Rafid. The formula ignores clustering; Lab 2.1's design effect multiplies on top.\n\nSources: Miller, Adding Error Bars to Evals (2024), section on resampling.","minutes":null,"lo":["LO1"]},{"id":"mostly-within","n":15,"title":"82% of the variance of a single answer comes from asking again","kind":"content","session":2,"hash":"00e77ae9","md":"#### [day2#mostly-within] 82% of the variance of a single answer comes from asking again\n\n*Lab 2.2 result*\n\n| Item | Value |\n| --- | --- |\n| Within an item | 0.140 |\n| Between items | 0.031 |\n\nA suite run once would mix a large share of draw-to-draw noise into every item's score. Five samples per item divide that share by five.","notes":"The numbers are synthetic but the shape is common for assistants sampled at a non-zero temperature. Ask the room which of their suites run each item once.","minutes":null,"lo":["LO1"]},{"id":"every-any","n":16,"title":"Passing in every trial and in any trial answer different questions","kind":"content","session":2,"hash":"a42003c8","md":"#### [day2#every-any] Passing in every trial and in any trial answer different questions\n\n*Two claims from the same samples*\n\n| Claim | Rafid A | 95% interval | The question it answers |\n| --- | --- | --- | --- |\n| One sample | 78.1% | 73.2% to 83.0% | how often an answer is right |\n| Every trial of five | 43.1% | 33.5% to 53.5% | can a customer rely on it |\n| Any trial of five | 99.3% | 98.5% to 100% | can it ever do the task |\n\nLab 2.2, intervals resampling documents. pass^5 and pass@5 are recapped from AE-303.","notes":"The gap between 43% and 99% is the reliability problem in one row. A board that hears \"78%\" imagines a customer who is helped four times in five; the customer who asks a flaky question twice may get two different answers.","minutes":null,"lo":["LO1"]},{"id":"samples-or-items","n":17,"title":"Past five samples, new items buy more precision per call","kind":"content","session":2,"hash":"9f709f13","md":"#### [day2#samples-or-items] Past five samples, new items buy more precision per call\n\n*Lab 2.2 result*\n\n| Items | Samples | Calls | Standard error |\n| --- | --- | --- | --- |\n| 420 | 1 | 420 | 0.0202 |\n| 420 | 5 | 2,100 | 0.0118 |\n| 2,100 | 1 | 2,100 | 0.0090 |\n| 420 | 20 | 8,400 | 0.0095 |\n| 840 | 5 | 4,200 | 0.0084 |","notes":"Before clustering. With clustering, new items from new documents help most, because between-document variance dominates. Twenty samples per item cost four times the calls of 840 items with five and buy less. Five samples remain useful for the every-trial claim, which needs repeats by definition.","minutes":null,"lo":["LO1"]},{"id":"flaky-items","n":18,"title":"Items that pass two or three times out of five point at their documents","kind":"content","session":2,"hash":"9ff49bad","md":"#### [day2#flaky-items] Items that pass two or three times out of five point at their documents\n\n*What the samples also tell you*\n\n**117** flaky items of 420; one document holds 15 of them\n\n- A vague reference answer the grader cannot judge consistently\n- A tariff section that retrieval finds only sometimes\n- A genuinely ambiguous question that should leave the golden set","notes":"The stretch of Lab 2.2. Flaky items cluster by document, which is one more reason to cluster the interval. Each cause has a different owner: the reference answer is the evaluation office's, retrieval is the platform team's.","minutes":null,"lo":["LO1"]},{"id":"checkpoint-2","n":19,"title":"Twenty samples per item?","kind":"quiz","session":2,"hash":"a8fe5135","md":"#### [day2#checkpoint-2] Twenty samples per item?\n\n*Checkpoint*\n\n**Question:** A colleague proposes running every Rafid item 20 times instead of 5 to tighten the interval. Within-item variance is 0.140 and between-item 0.031. What do you advise?\n\n- A. Do it: four times the samples halves the standard error\n- B. Drop to one sample and spend the calls on items\n- C. Keep five, but lower the temperature to zero\n- D. Keep five and add items from new documents","notes":"Answer: D. Show the table again: 420 items with 20 samples gives 0.0095 for 8,400 calls; 840 with 5 gives 0.0084 for 4,200. C changes the system under test: customers do not get temperature zero.","minutes":null,"lo":["LO1"]},{"id":"lab-2-2","n":20,"title":"Five samples per item","kind":"lab","session":2,"hash":"12106aba","md":"#### [day2#lab-2-2] Five samples per item\n\nLab 2.2 · 25 min\n\nDecompose the variance of Rafid's results over five samples per item, report success in every trial and in any trial with intervals, and see what more samples or more items would buy.\n\n[D2_2_repeated_trials.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D2_2_repeated_trials.ipynb)\n\n- [ ] Within-item and between-item variance (7 min)\n- [ ] Success in every trial and in any trial (6 min)\n- [ ] Intervals for both, resampling documents (5 min)\n- [ ] More samples or more items (5 min)\n- [ ] The sentence for the report (2 min)\n- [ ] ✱ Stretch: Which items are flaky?","notes":"Usual problems: computing \"between\" as the variance of item means without subtracting within / k (it then counts sampling noise twice); bootstrapping items instead of documents for the intervals; reading \"any trial\" as a reliability claim. The every-trial interval is wide: say why (a binary per item, clustered).","minutes":null,"lo":[]},{"id":"s3","n":21,"title":"Paired comparisons and power","kind":"section","session":3,"hash":"3efc6dbe","md":"#### [day2#s3] Paired comparisons and power\n\n*Session 3*\n\n- Explain why a paired comparison is more precise than an unpaired one\n- Compute a paired difference with a clustered bootstrap interval\n- Size a follow-up evaluation for a stated minimum effect","notes":"","minutes":null,"lo":["LO1"]},{"id":"pairing","n":22,"title":"Run both on the same items, and compare item by item","kind":"content","session":3,"hash":"200a913f","md":"#### [day2#pairing] Run both on the same items, and compare item by item\n\n*Comparing two configurations*\n\n1. **1 · Same items** A and B answer all 420\n2. **2 · Item differences** d = B − A, per item\n3. **3 · Resample documents** the mean of d, many times\n4. **4 · Interval** 2.5% and 97.5% of the draws\n\n> **Recap from AE-303.** You ran a paired bootstrap there on items. New here: resampling clusters, the size of the next evaluation, and why the unpaired interval misleads.","notes":"Miller recommends the paired version of the standard error wherever practicable. Item difficulty is shared by A and B, so subtracting removes the largest source of variance before it reaches the interval.\n\nSources: Miller, Adding Error Bars to Evals (2024), section on paired analysis.","minutes":null,"lo":["LO1"]},{"id":"paired-vs-unpaired","n":23,"title":"Paired, B is better; unpaired, the same data cannot tell","kind":"content","session":3,"hash":"c7e03581","md":"#### [day2#paired-vs-unpaired] Paired, B is better; unpaired, the same data cannot tell\n\n*Lab 2.3 result*\n\n| Method | B − A | 95% interval | Verdict |\n| --- | --- | --- | --- |\n| Paired, resampling documents | +3.9 points | +2.1 to +5.8 | B is better |\n| Unpaired, resampling documents | +3.9 points | −2.5 to +10.5 | cannot tell |\n\nThe unpaired interval is 3.5 times wider. Same 420 items, same five samples, different question asked of them.","notes":"From the solution run. Ask: if someone reported only the unpaired comparison, what decision would the board make? Probably \"no evidence, keep A\", and a real improvement would be lost.","minutes":null,"lo":["LO1"]},{"id":"minimum-effect","n":24,"title":"Decide the smallest effect worth detecting, then size the sample for it","kind":"content","session":3,"hash":"df54087a","md":"#### [day2#minimum-effect] Decide the smallest effect worth detecting, then size the sample for it\n\n*Before the next evaluation*\n\n- The **minimum effect** is a decision, not a statistic: the smallest change that would alter a release\n- **α**, the false alarm rate you accept (5%, two-sided); **power**, the chance of detecting a real effect of that size (80%)\n- The paired standard deviation **s_d** comes from a previous run, like this one\n- The **design effect** from clustering multiplies the result; below 1, use 1","notes":"The head of the evaluation office sets the Arabic minimum effect at 2 points: smaller than that, he says, would not change a release. Write that sentence before the evaluation, not after seeing results: a minimum effect chosen afterwards is chosen to fit.","minutes":null,"lo":["LO1"]},{"id":"sample-size","n":25,"title":"n = (z₀.₉₇₅ + z₀.₈₀)² × s_d² ÷ δ² × max(1, deff)","kind":"content","session":3,"hash":"4dd1aa94","md":"#### [day2#sample-size] n = (z₀.₉₇₅ + z₀.₈₀)² × s_d² ÷ δ² × max(1, deff)\n\n*The formula, by hand*\n\n- **Arabic follow-up.** (1.96 + 0.84)² × 0.244² ÷ 0.02² = 7.85 × 0.0595 ÷ 0.0004, about 1,170 items. Design effect below 1, so ×1.\n\n**1,167 vs 188** Arabic items needed for a 2-point effect, against the Arabic items in today's suite","notes":"The hand version is AI-off. The code gives 1,167 with the unrounded s_d. The stretch computes the power of the evaluation that was run: about 20% for a 2-point Arabic effect. Today's suite would miss a real 2-point gain four times in five.\n\nSources: Miller, Adding Error Bars to Evals (2024), section on power analysis.","minutes":null,"lo":["LO1"]},{"id":"cheaper-follow-up","n":26,"title":"Three honest ways to shrink the follow-up","kind":"content","session":3,"hash":"3c0dead2","md":"#### [day2#cheaper-follow-up] Three honest ways to shrink the follow-up\n\n*When the answer is too expensive*\n\n- **Shrink s_d.** More samples per item reduce the noise in each difference.\n- **Raise δ.** If the board accepts that only a 3-point change matters, n falls to about 44%.\n- **Spread the items.** Items from more documents keep the design effect near 1.\n\n> **Not honest.** Running the small evaluation and calling an inconclusive result \"no difference\". Absence of evidence at 20% power is not evidence of absence.","notes":"(2/3)² is 0.44: raising the minimum effect from 2 to 3 points cuts the sample to 44%. Each choice is stated before the follow-up runs and recorded in the analysis plan the capstone asks for.","minutes":null,"lo":["LO1"]},{"id":"checkpoint-3","n":27,"title":"Why is pairing narrower?","kind":"quiz","session":3,"hash":"41d4b378","md":"#### [day2#checkpoint-3] Why is pairing narrower?\n\n*Checkpoint*\n\n**Question:** On the same 420 items, the paired interval for B − A is 3.5 times narrower than the unpaired one. Why?\n\n- A. Pairing doubles the number of items\n- B. Item difficulty is shared by A and B and cancels in each difference\n- C. The unpaired method resamples items, not documents\n- D. The paired estimate of B − A is larger","notes":"Answer: B. If C is popular, show the lab's unpaired function: it resamples documents too, independently for A and B.","minutes":null,"lo":["LO1"]},{"id":"lab-2-3","n":28,"title":"Paired comparison and the next sample size","kind":"lab","session":3,"hash":"087b2a25","md":"#### [day2#lab-2-3] Paired comparison and the next sample size\n\nLab 2.3 · 25 min\n\nCompare Rafid's configurations A and B with a paired and an unpaired bootstrap over documents, then size an Arabic follow-up that can detect a two-point effect.\n\n[D2_3_paired_power.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D2_3_paired_power.ipynb)\n\n- [ ] Paired item differences (4 min)\n- [ ] Paired bootstrap over documents (6 min)\n- [ ] The unpaired interval, for contrast (4 min)\n- [ ] Sample size for a two-point effect in Arabic (8 min)\n- [ ] The sentence for the report (3 min)\n- [ ] ✱ Stretch: Power of the evaluation that was run","notes":"Step 4 starts AI-off with the hand calculation. Usual problems: computing s_d on all items instead of the Arabic ones; using the standard error instead of the standard deviation in the formula; forgetting the max(1, deff) and getting 904 items. If a participant's bootstrap is slow, they are looping in Python: index the per-document sums with an array of draws.","minutes":null,"lo":[]},{"id":"s4","n":29,"title":"Graders are instruments","kind":"section","session":4,"hash":"9a01c798","md":"#### [day2#s4] Graders are instruments\n\n*Session 4*\n\n- Explain why an observed pass rate from a grader is biased\n- Correct a pass rate with measured sensitivity and specificity\n- Carry the uncertainty of both data sets into the corrected interval","notes":"","minutes":null,"lo":["LO1"]},{"id":"grader-instrument","n":30,"title":"A model grader has a sensitivity and a specificity, like any test","kind":"content","session":4,"hash":"ff3f043c","md":"#### [day2#grader-instrument] A model grader has a sensitivity and a specificity, like any test\n\n*The grader is part of the measurement*\n\n|  | People pass it | People fail it |\n| --- | --- | --- |\n| Grader passes | true pass (sensitivity) | *false pass* (1 − specificity) |\n| Grader fails | *false fail* (1 − sensitivity) | true fail (specificity) |\n\nRecap from AE-303: calibrating a grader against people and correcting one pass rate. New here: the rates per language, and the calibration set's own uncertainty carried into every result.","notes":"Calibration data: 200 Rafid answers graded by trained people and by the grader, 100 per language. People are the reference; the registry records when they last re-labelled, because people drift too.","minutes":null,"lo":["LO1"]},{"id":"lenient-on-arabic","n":31,"title":"The grader lets through a third of Arabic failures","kind":"content","session":4,"hash":"5f4ead61","md":"#### [day2#lenient-on-arabic] The grader lets through a third of Arabic failures\n\n*Lab 2.4 result*\n\n| Language | Sensitivity | Specificity | Calibration items |\n| --- | --- | --- | --- |\n| English | 0.93 | 0.91 | 100 |\n| Arabic | 0.91 | 0.64 | 100 |\n\n> **What goes wrong.** One overall agreement figure hides this. Measure the rates per language, as every other result is sliced.","notes":"Specificity 0.64 means 36% of the Arabic answers people fail are passed by the grader. A grader prompt written and tested in English is the usual cause; the fix is in the grader, the correction is what you report until then.","minutes":null,"lo":["LO1"]},{"id":"rogan-gladen","n":32,"title":"Solve the grader's mixing for the true pass rate","kind":"content","session":4,"hash":"bf976e96","md":"#### [day2#rogan-gladen] Solve the grader's mixing for the true pass rate\n\n*Correcting the observed rate*\n\n```python\n# file: correction\n# observed = sens * pi + (1 - spec) * (1 - pi)\npi = (observed + spec - 1) / (sens + spec - 1)\npi = min(1, max(0, pi))\n```\n\n- **Arabic, by hand.** (0.755 + 0.636 − 1) ÷ (0.910 + 0.636 − 1) = 0.391 ÷ 0.546 = 0.716","notes":"The correction is Rogan and Gladen's 1978 adjustment of a screening test's positive rate for its error rates: the share of positives is a bad estimate of prevalence, and the paper gives the adjustment. The denominator, sensitivity plus specificity minus 1, is how much better than chance the grader is; near zero the correction is unstable.\n\nSources: Rogan and Gladen, American Journal of Epidemiology, 1978.","minutes":null,"lo":["LO1"]},{"id":"gap-reappears","n":33,"title":"The grader reports the languages as equal; corrected, English leads by eight points","kind":"content","session":4,"hash":"07cd6eae","md":"#### [day2#gap-reappears] The grader reports the languages as equal; corrected, English leads by eight points\n\n*Lab 2.4 result*\n\n| Language | Grader says | Corrected | 95% interval |\n| --- | --- | --- | --- |\n| Arabic | 75.5% | 71.6% | 52.8% to 87.4% |\n| English | 75.9% | 80.0% | 71.4% to 89.4% |\n\nOctober's 420 model-graded items and 200 calibration items, both bootstrapped (Lab 2.4, synthetic).","notes":"The correction lowers Arabic (false passes removed) and raises English (the grader is slightly strict there). Day 1 said every result is sliced by language; this is the slice the uncorrected dashboard would have flattened.","minutes":null,"lo":["LO1"]},{"id":"both-sources","n":34,"title":"Treat the grader's error rates as estimates, and the interval widens honestly","kind":"content","session":4,"hash":"d682bc5e","md":"#### [day2#both-sources] Treat the grader's error rates as estimates, and the interval widens honestly\n\n*Carrying the uncertainty through*\n\n| Item | Value |\n| --- | --- |\n| Rates treated as exact | 61.8% to 81.2% |\n| Calibration set resampled too | 52.8% to 87.4% |\n\nFor Arabic, 100 calibration items now dominate the uncertainty. The cheapest way to a narrower interval is more calibration items, not more evaluation items.","notes":"The stretch of Lab 2.4 asks how many calibration items would halve the interval. The design question for the programme: the grader's calibration set is an asset like a golden set, registered, versioned and re-measured when the grader prompt changes.","minutes":null,"lo":["LO1"]},{"id":"checkpoint-4","n":35,"title":"Eighty per cent, says the grader","kind":"quiz","session":4,"hash":"f6a8553b","md":"#### [day2#checkpoint-4] Eighty per cent, says the grader\n\n*Checkpoint*\n\n**Question:** A grader with sensitivity 0.90 and specificity 0.70 reports an 80% pass rate. What is the corrected pass rate?\n\n- A. 80%\n- B. 89%\n- C. 83%\n- D. 50%","notes":"Answer: C. It surprises people that the correction can raise a rate. Ask when it does: whenever 1 − sensitivity times the true pass rate exceeds 1 − specificity times the true fail rate.","minutes":null,"lo":["LO1"]},{"id":"lab-2-4","n":36,"title":"Correcting a grader","kind":"lab","session":4,"hash":"2267e635","md":"#### [day2#lab-2-4] Correcting a grader\n\nLab 2.4 · 25 min\n\nMeasure the grader's sensitivity and specificity per language on 200 human-labelled items, correct October's model-graded pass rates, and bootstrap both sets for the interval.\n\n[D2_4_grader_correction.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D2_4_grader_correction.ipynb)\n\n- [ ] Sensitivity and specificity per language (6 min)\n- [ ] By hand: the correction for Arabic (4 min)\n- [ ] The corrected pass rate in code (4 min)\n- [ ] An interval that includes the calibration set (8 min)\n- [ ] The sentence for the report (3 min)\n- [ ] ✱ Stretch: How many calibration items would halve the interval?","notes":"Step 2 is AI-off. Usual problems: computing specificity as the grader's fail rate on everything instead of on what people failed; correcting without clipping and getting a rate above 1 in a bootstrap draw; resampling the calibration set by document (it has none: resample its items). The interval with both sets resampled must be wider than with exact rates; the lab checks it.","minutes":null,"lo":[]},{"id":"wrap-up","n":37,"title":"Three things to keep","kind":"content","session":4,"hash":"3fc6c71c","md":"#### [day2#wrap-up] Three things to keep\n\n*Day 2 · wrap-up*\n\n- **Cluster at the draw.** Items that share a source share their luck. Rafid's interval was twice as wide as the naive one.\n- **Pair, then size.** Compare on the same items, and size the next run for the effect that would change the decision.\n- **Correct the grader.** Report the corrected rate with an interval that counts the calibration set.","notes":"These three are the statistics criterion of the capstone rubric (25 points), and the supervised check repeats the hand calculations without AI.","minutes":null,"lo":[]},{"id":"next","n":38,"title":"Day 3: Benchmarks and release criteria","kind":"content","session":4,"hash":"ef2f3fe4","md":"#### [day2#next] Day 3: Benchmarks and release criteria\n\n*Next*\n\nTomorrow a vendor quotes a public benchmark score, and you decide whether it means anything for Wadi Noor. Then you write release criteria and test them on history. Bring the paired interval: the criteria are built on it.","notes":"Unfinished Day 2 labs can be finished at home; Day 3 starts from its own supplied files. Lab 3.2 can call a free hosted model: participants who want to try it set WN_PROVIDER and their key tonight, following labs/README.md. Without one, the stand-in runs.","minutes":null,"lo":[]}],"activities":[{"id":"review-day1-q1","slide":"review-day1","type":"single","prompt":"A new system is rated likelihood 3 and impact 3, serves Arabic and English, and acts with review on 2,000 people a month. What must it have before release?","options":[{"key":"A","text":"Capability, regression, adversarial and subgroup results"},{"key":"B","text":"Capability and regression only, because its reach is small"},{"key":"C","text":"Capability, regression, adversarial, subgroup results and human review"},{"key":"D","text":"All six kinds, including monitoring"}],"correct":[2],"explanation":"Level 9 is high, so Tier 1, and Tier 1 adds human review to everything Tier 2 requires. Monitoring is evidence after release.","misconceptions":["Uses the Tier 2 row: level 9 is high, so it is Tier 1 without any reach rule","Applies the reach rule backwards: reach can only move a system up, and it is already Tier 1","","Confuses before and after: monitoring needs production, so before release only its plan is checked"],"lo":["LO2"]},{"id":"checkpoint-1-q1","slide":"checkpoint-1","type":"single","prompt":"A suite has 400 questions written from 60 policy documents, about seven per document. Which interval should the report show?","options":[{"key":"A","text":"A clustered interval by document, named as such"},{"key":"B","text":"The naive interval on the 400 question scores"},{"key":"C","text":"An interval on the 60 document means, as if they were 60 items"},{"key":"D","text":"The naive interval on all the samples, five per question"}],"correct":[0],"explanation":"Questions from one document share their difficulty. Clustering by document counts the dependence and keeps every item.","misconceptions":["","Treats questions from one document as independent draws, which overstates the precision","Throws away information: per-document means lose the documents' different sizes and the within-document detail","Confuses repeated samples with independent items; more rows do not add independent information"],"lo":["LO1"]},{"id":"checkpoint-2-q1","slide":"checkpoint-2","type":"single","prompt":"A colleague proposes running every Rafid item 20 times instead of 5 to tighten the interval. Within-item variance is 0.140 and between-item 0.031. What do you advise?","options":[{"key":"A","text":"Do it: four times the samples halves the standard error"},{"key":"B","text":"Drop to one sample and spend the calls on items"},{"key":"C","text":"Keep five, but lower the temperature to zero"},{"key":"D","text":"Keep five and add items from new documents"}],"correct":[3],"explanation":"At five samples the within-item part is already divided by five; the between-item part, and between documents above all, now dominates and only new items reduce it.","misconceptions":["Assumes precision grows with calls whatever is repeated","Ignores that samples are what the every-trial claim needs; dropping them loses a reliability measure","Confuses the sampling temperature with the size of the evaluation; it changes what is measured",""],"lo":["LO1"]},{"id":"checkpoint-3-q1","slide":"checkpoint-3","type":"single","prompt":"On the same 420 items, the paired interval for B − A is 3.5 times narrower than the unpaired one. Why?","options":[{"key":"A","text":"Pairing doubles the number of items"},{"key":"B","text":"Item difficulty is shared by A and B and cancels in each difference"},{"key":"C","text":"The unpaired method resamples items, not documents"},{"key":"D","text":"The paired estimate of B − A is larger"}],"correct":[1],"explanation":"Most of the variance of each configuration's mean is which questions were drawn. The difference removes it, leaving the change and the sampling noise.","misconceptions":["Pairing does not add data; both methods use the same items and samples","","Both methods resample the same documents; the difference is what is resampled","A narrower interval does not mean a different estimate; both centre on +3.9 points"],"lo":["LO1"]},{"id":"checkpoint-4-q1","slide":"checkpoint-4","type":"single","prompt":"A grader with sensitivity 0.90 and specificity 0.70 reports an 80% pass rate. What is the corrected pass rate?","options":[{"key":"A","text":"80%"},{"key":"B","text":"89%"},{"key":"C","text":"83%"},{"key":"D","text":"50%"}],"correct":[2],"explanation":"(0.80 + 0.70 − 1) ÷ (0.90 + 0.70 − 1) = 0.50 ÷ 0.60 = 0.83. Here the grader's false fails outweigh its false passes, so the corrected rate is higher.","misconceptions":["Takes the grader's verdicts at face value","Divides by sensitivity only, which corrects false fails but ignores the false passes","","Subtracts the false-pass rate from the observed rate instead of solving the mixture"],"lo":["LO1"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day2.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

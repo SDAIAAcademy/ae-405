@@ -1,0 +1,6 @@
+# Colab already ships numpy, pandas, scipy, statsmodels and httpx; this file pins nothing extra.
+numpy
+pandas
+scipy
+statsmodels
+httpx

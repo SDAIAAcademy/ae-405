@@ -1,0 +1,1081 @@
+{
+  "v": 1,
+  "engine": "1.0.0",
+  "build": {
+    "at": "2026-12-09T17:01:14Z",
+    "version": "2027.1.0",
+    "commit": "5c9f92d"
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "langs": [
+    "en"
+  ],
+  "alt": {},
+  "course": {
+    "id": "ae-405",
+    "code": "AE-405",
+    "version": "2027.1.0",
+    "title": "Evaluation Programmes and Release Decisions",
+    "tagline": "Decide when an AI system is good enough to release, with evidence tiered by risk and uncertainty a board can act on",
+    "description": "Participants design how an organisation decides that an AI system is good enough to release, and how it keeps knowing afterwards. For the fictional Wadi Noor Utilities (a bilingual customer assistant, a complaint-triage classifier, a meter-anomaly model and an internal coding agent) they tier systems by risk, report results with clustered, paired and grader-corrected uncertainty, audit a public benchmark before it informs a model choice, write and back-test release criteria, turn incidents into regression cases and brief a mock board. All logs, traces and incidents are synthetic. Single-system gates are AE-303; service objectives are AE-403.",
+    "track": "ai-engineering",
+    "track_name": "AI Engineering Track",
+    "level": 400,
+    "badge": {
+      "name": "AI Engineering",
+      "level": "Expert"
+    },
+    "audience": "Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.",
+    "prerequisites": [
+      "AE-303 Evaluation-Driven Development for Language Model Applications",
+      "AE-305 Operating Machine Learning and Language Model Systems",
+      "Computes a bootstrap interval and a paired difference in Python",
+      "Has maintained an evaluation suite or release gate for a deployed system"
+    ],
+    "url": "https://sdaiaacademy.github.io/ae-405/",
+    "repo": "SDAIAAcademy/ae-405",
+    "home": "../index.html",
+    "format": "intensive",
+    "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+    "shape": "4 teaching days + capstone day",
+    "hours": {
+      "instruction": 6,
+      "lab": 7,
+      "guided_self_study": 6,
+      "assessment": 1,
+      "capstone": 6,
+      "total": 26
+    },
+    "unit": "day",
+    "outcomes": [
+      {
+        "id": "LO1",
+        "text": "Compute clustered, paired and grader-corrected intervals for evaluation results and the number of items needed to detect a stated effect, given item-level logs with five samples per item for two configurations and a grader with measured error rates",
+        "level": "Applied",
+        "evidence": "a notebook that a reviewer re-runs to the same intervals, including the sample size for a follow-up evaluation"
+      },
+      {
+        "id": "LO2",
+        "text": "Design a risk-tiered evaluation programme that states the evidence each tier needs before and after release, given an inventory of twelve synthetic systems scored with the national likelihood and impact matrix",
+        "level": "Performance",
+        "evidence": "a tiering rationale and evidence matrix that a second reviewer applies to two new systems with the same result"
+      },
+      {
+        "id": "LO3",
+        "text": "Audit a public benchmark for construct validity, label errors, contamination signals and sensitivity to harness and token budget, given a 40-item benchmark slice and two harness configurations",
+        "level": "Performance",
+        "evidence": "an audit note with an estimated label-error rate, the rank change between configurations and a verdict on fitness for the decision"
+      },
+      {
+        "id": "LO4",
+        "text": "Specify blocking and advisory release criteria with non-inferiority margins and back-test them against history, given results for eight past release candidates, one of them inside the noise floor",
+        "level": "Performance",
+        "evidence": "a criteria file and back-test table showing which candidates would have shipped and why"
+      },
+      {
+        "id": "LO5",
+        "text": "Design post-release monitoring that grades sampled production traffic and turns incidents into regression cases, given synthetic production traces with a seeded drift",
+        "level": "Performance",
+        "evidence": "a monitoring plan with signals, thresholds and named owners, and regression cases merged into the suite"
+      },
+      {
+        "id": "LO6",
+        "text": "Defend a release recommendation with its uncertainty, residual risk and cost before a decision board, given a model upgrade with mixed results across languages and customer groups",
+        "level": "Performance",
+        "evidence": "a one-page scorecard and a five-minute briefing that withstands two challenges from the board"
+      }
+    ],
+    "case_study": {
+      "name": "Wadi Noor Utilities",
+      "summary": "Wadi Noor Utilities is a fictional water and electricity utility with four AI systems: Rafid, a bilingual customer assistant; Fariz, a complaint-triage classifier; Raqeeb, a meter-anomaly model; and Bannaa, an internal coding agent. Participants build its evaluation programme for the release board: an inventory and risk tiers, item-level statistics, an audit of a public benchmark slice, release criteria and their back-test, monitoring that turns incidents into regression cases, and a scorecard and briefing. Every log, trace, incident and model output is synthetic and generated with a fixed seed; the one public item set is 40 questions of MMLU-Redux (CC BY 4.0)."
+    },
+    "days": [
+      {
+        "id": "day1",
+        "kind": "day",
+        "n": 1,
+        "number": 1,
+        "label": "Day 1",
+        "title": "Evaluation as a system",
+        "subtitle": "An inventory, a tier rule from the national matrix, the evidence each tier needs, and one registry for every golden set",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day1.html",
+        "md": "../slides/day1.md",
+        "url": "https://sdaiaacademy.github.io/ae-405/slides/day1.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "An inventory comes before a suite",
+            "summary": "Why an evaluation programme starts with a list of systems, owners and change rates, not with a suite",
+            "outcomes": [
+              "Explain what an evaluation programme decides that a single suite cannot",
+              "Reconcile inconsistent records into one inventory row per system",
+              "Identify the evidence a system lacks against a stated baseline"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.1",
+              "title": "An inventory of four systems",
+              "summary": "Reconcile the procurement register, the IT asset list and a team survey into one row per Wadi Noor system, with owners, users, reach and change rate, and mark the evidence each lacks.",
+              "minutes": 25,
+              "href": "../labs/D1_1_inventory.ipynb",
+              "steps": [
+                {
+                  "text": "Read the three exports",
+                  "minutes": 4
+                },
+                {
+                  "text": "One row per system: an alias table",
+                  "minutes": 7
+                },
+                {
+                  "text": "Owners, users, reach and change rate",
+                  "minutes": 5
+                },
+                {
+                  "text": "The evidence each system lacks",
+                  "minutes": 6
+                },
+                {
+                  "text": "The gap table for the head of the evaluation office",
+                  "minutes": 3
+                }
+              ],
+              "stretch": "Estimate the evaluation load of a quarter"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Tiering by impact, autonomy and reach",
+            "summary": "Likelihood and impact on the national four-level scales, and a tier rule that adds autonomy and reach",
+            "outcomes": [
+              "Rate a system's likelihood and impact on the national four-level scales",
+              "Apply a tier rule that adds autonomy and reach to the national risk level",
+              "Resolve a rating disagreement by the fact that decides it"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.2",
+              "title": "Twelve systems, one matrix",
+              "summary": "Rate twelve Wadi Noor systems on the national likelihood and impact scales, apply the evaluation office's tier rule, compare with a neighbour and settle two disagreements in writing.",
+              "minutes": 25,
+              "href": "../labs/D1_2_tiering.ipynb",
+              "steps": [
+                {
+                  "text": "Read the twelve descriptions",
+                  "minutes": 5
+                },
+                {
+                  "text": "Rate likelihood and impact",
+                  "minutes": 8
+                },
+                {
+                  "text": "The tier rule: level, band, then autonomy and reach",
+                  "minutes": 4
+                },
+                {
+                  "text": "Compare with a neighbour",
+                  "minutes": 4
+                },
+                {
+                  "text": "Two disagreements resolved in writing",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "Move the reach threshold and see who changes tier"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "The evidence each tier needs",
+            "summary": "An evidence matrix: which evidence each tier needs before release and after it, written so a second reviewer reaches the same result",
+            "outcomes": [
+              "Name the evidence types a release decision draws on, before and after release",
+              "Write an evidence matrix that keeps four consistency rules",
+              "Apply the matrix to new systems with the same result as a second reviewer"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.3",
+              "title": "An evidence matrix a second reviewer can apply",
+              "summary": "Write the evidence matrix for three tiers, from capability tests to human review, validate it against four rules, and apply it to the four systems and to two new ones a second reviewer has classified.",
+              "minutes": 25,
+              "href": "../labs/D1_3_evidence_matrix.ipynb",
+              "steps": [
+                {
+                  "text": "Evidence types and the two phases",
+                  "minutes": 3
+                },
+                {
+                  "text": "Write the matrix for three tiers",
+                  "minutes": 8
+                },
+                {
+                  "text": "Validate it against four rules",
+                  "minutes": 5
+                },
+                {
+                  "text": "Apply it to the four systems",
+                  "minutes": 5
+                },
+                {
+                  "text": "Two new systems against a second reviewer",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "Minimum sizes that grow with the tier"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "A shared harness and dataset registry",
+            "summary": "One harness for every system, and a registry record for every golden set: version, owner, licence, language mix, leakage",
+            "outcomes": [
+              "Explain why a shared harness needs a dataset registry",
+              "Version a dataset by its content and report its language mix",
+              "Detect leakage of golden items into training data and prompts"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.4",
+              "title": "Two golden sets in the registry",
+              "summary": "Register Fariz's complaint set and Rafid's question set with a content version, owner, licence and language mix, and find the 23 complaints that leaked into training and the four questions in the prompt.",
+              "minutes": 25,
+              "href": "../labs/D1_4_dataset_registry.ipynb",
+              "steps": [
+                {
+                  "text": "What a registry record holds",
+                  "minutes": 3
+                },
+                {
+                  "text": "A version from the content, and the language mix",
+                  "minutes": 5
+                },
+                {
+                  "text": "Leakage into the training data",
+                  "minutes": 7
+                },
+                {
+                  "text": "Leakage into the prompt",
+                  "minutes": 4
+                },
+                {
+                  "text": "Two records, validated",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "A record for the grader"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day2",
+        "kind": "day",
+        "n": 2,
+        "number": 2,
+        "label": "Day 2",
+        "title": "Statistics of evaluations",
+        "subtitle": "Items as a sample, repeated trials, paired comparisons with power, and graders with measured error",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day2.html",
+        "md": "../slides/day2.md",
+        "url": "https://sdaiaacademy.github.io/ae-405/slides/day2.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Items are a sample",
+            "summary": "An evaluation is a sample of items; items that share a source are not independent, and the interval must say so",
+            "outcomes": [
+              "Explain an evaluation score as an estimate from a sample of items",
+              "Compute naive and clustered standard errors by hand and in code",
+              "Report an interval at the level the items were drawn"
+            ],
+            "lo": [
+              "LO1"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.1",
+              "title": "Naive and clustered errors",
+              "summary": "Compute naive and clustered standard errors on Rafid's item-level results, by hand on a small case and in code on 420 items from 60 source documents, overall and by language.",
+              "minutes": 25,
+              "href": "../labs/D2_1_clustered_errors.ipynb",
+              "steps": [
+                {
+                  "text": "Item means from five samples",
+                  "minutes": 4
+                },
+                {
+                  "text": "By hand: five items in two documents",
+                  "minutes": 5
+                },
+                {
+                  "text": "Naive standard error and interval",
+                  "minutes": 4
+                },
+                {
+                  "text": "Clustered standard error and design effect",
+                  "minutes": 7
+                },
+                {
+                  "text": "By language, and the sentence for the report",
+                  "minutes": 5
+                }
+              ],
+              "stretch": "Clustered bootstrap against the formula"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Repeated trials",
+            "summary": "Five samples per item: what varies within an item, what varies between items, and what more samples buy",
+            "outcomes": [
+              "Decompose evaluation variance into within-item and between-item parts",
+              "Report success in every trial and in any trial with intervals",
+              "Decide between more samples per item and more items"
+            ],
+            "lo": [
+              "LO1"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.2",
+              "title": "Five samples per item",
+              "summary": "Decompose the variance of Rafid's results over five samples per item, report success in every trial and in any trial with intervals, and see what more samples or more items would buy.",
+              "minutes": 25,
+              "href": "../labs/D2_2_repeated_trials.ipynb",
+              "steps": [
+                {
+                  "text": "Within-item and between-item variance",
+                  "minutes": 7
+                },
+                {
+                  "text": "Success in every trial and in any trial",
+                  "minutes": 6
+                },
+                {
+                  "text": "Intervals for both, resampling documents",
+                  "minutes": 5
+                },
+                {
+                  "text": "More samples or more items",
+                  "minutes": 5
+                },
+                {
+                  "text": "The sentence for the report",
+                  "minutes": 2
+                }
+              ],
+              "stretch": "Which items are flaky?"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "Paired comparisons and power",
+            "summary": "Compare two configurations on the same items, and size the next evaluation for the effect that matters",
+            "outcomes": [
+              "Explain why a paired comparison is more precise than an unpaired one",
+              "Compute a paired difference with a clustered bootstrap interval",
+              "Size a follow-up evaluation for a stated minimum effect"
+            ],
+            "lo": [
+              "LO1"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.3",
+              "title": "Paired comparison and the next sample size",
+              "summary": "Compare Rafid's configurations A and B with a paired and an unpaired bootstrap over documents, then size an Arabic follow-up that can detect a two-point effect.",
+              "minutes": 25,
+              "href": "../labs/D2_3_paired_power.ipynb",
+              "steps": [
+                {
+                  "text": "Paired item differences",
+                  "minutes": 4
+                },
+                {
+                  "text": "Paired bootstrap over documents",
+                  "minutes": 6
+                },
+                {
+                  "text": "The unpaired interval, for contrast",
+                  "minutes": 4
+                },
+                {
+                  "text": "Sample size for a two-point effect in Arabic",
+                  "minutes": 8
+                },
+                {
+                  "text": "The sentence for the report",
+                  "minutes": 3
+                }
+              ],
+              "stretch": "Power of the evaluation that was run"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "Graders are instruments",
+            "summary": "A model grader is an instrument with sensitivity and specificity; correct the pass rate and carry the uncertainty",
+            "outcomes": [
+              "Explain why an observed pass rate from a grader is biased",
+              "Correct a pass rate with measured sensitivity and specificity",
+              "Carry the uncertainty of both data sets into the corrected interval"
+            ],
+            "lo": [
+              "LO1"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.4",
+              "title": "Correcting a grader",
+              "summary": "Measure the grader's sensitivity and specificity per language on 200 human-labelled items, correct October's model-graded pass rates, and bootstrap both sets for the interval.",
+              "minutes": 25,
+              "href": "../labs/D2_4_grader_correction.ipynb",
+              "steps": [
+                {
+                  "text": "Sensitivity and specificity per language",
+                  "minutes": 6
+                },
+                {
+                  "text": "By hand: the correction for Arabic",
+                  "minutes": 4
+                },
+                {
+                  "text": "The corrected pass rate in code",
+                  "minutes": 4
+                },
+                {
+                  "text": "An interval that includes the calibration set",
+                  "minutes": 8
+                },
+                {
+                  "text": "The sentence for the report",
+                  "minutes": 3
+                }
+              ],
+              "stretch": "How many calibration items would halve the interval?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day3",
+        "kind": "day",
+        "n": 3,
+        "number": 3,
+        "label": "Day 3",
+        "title": "Benchmarks and release criteria",
+        "subtitle": "Audit a public benchmark and its harness before it informs a choice, then write and back-test release criteria",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day3.html",
+        "md": "../slides/day3.md",
+        "url": "https://sdaiaacademy.github.io/ae-405/slides/day3.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Auditing a public benchmark",
+            "summary": "Before a public benchmark informs a choice: does it measure the decision, are its labels right, has the model seen it",
+            "outcomes": [
+              "Judge whether a benchmark measures what a decision needs",
+              "Estimate a benchmark's label-error rate with an interval",
+              "Recognise contamination signals in item-level results"
+            ],
+            "lo": [
+              "LO3"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.1",
+              "title": "A forty-item benchmark audit",
+              "summary": "Inspect 40 items of a public benchmark slice (MMLU-Redux virology) for label errors, ambiguity and contamination signals, rescore three models on the clean items and write a verdict on fitness for Wadi Noor's decision.",
+              "minutes": 25,
+              "href": "../labs/D3_1_benchmark_audit.ipynb",
+              "steps": [
+                {
+                  "text": "Read ten items and flag them",
+                  "minutes": 6
+                },
+                {
+                  "text": "The label-error rate from the re-annotation",
+                  "minutes": 5
+                },
+                {
+                  "text": "Rescore three models on clean items",
+                  "minutes": 5
+                },
+                {
+                  "text": "Contamination signals",
+                  "minutes": 5
+                },
+                {
+                  "text": "The audit note and its verdict",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "What the original score would say about a bilingual assistant"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Harness and budget effects",
+            "summary": "Templates, answer extraction and token budgets move scores and rankings; a result names its harness",
+            "outcomes": [
+              "Explain how template, extraction and token budget change a score",
+              "Compute rankings per harness configuration and the rank change",
+              "Re-run one configuration to check that a provided result reproduces"
+            ],
+            "lo": [
+              "LO3"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.2",
+              "title": "Harness and budget effects",
+              "summary": "Score provided outputs of three models under two templates and two token budgets with strict and lenient extraction, re-run one cell with the model and record how the ranking changes.",
+              "minutes": 25,
+              "href": "../labs/D3_2_harness_budget.ipynb",
+              "steps": [
+                {
+                  "text": "Read the provided outputs",
+                  "minutes": 3
+                },
+                {
+                  "text": "Strict and lenient answer extraction",
+                  "minutes": 6
+                },
+                {
+                  "text": "Twelve cells and their rankings",
+                  "minutes": 6
+                },
+                {
+                  "text": "Re-run one cell with the model",
+                  "minutes": 6
+                },
+                {
+                  "text": "The rank change, recorded",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "A budget that is fair to every model"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "Writing release criteria",
+            "summary": "Blocking and advisory checks, non-inferiority margins on interval bounds, and a floor for the class that matters most",
+            "outcomes": [
+              "Distinguish blocking from advisory release checks",
+              "Write a non-inferiority check on the lower bound of a paired interval",
+              "Evaluate a candidate against a criteria file and explain the verdict"
+            ],
+            "lo": [
+              "LO4"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.3",
+              "title": "Release criteria for Fariz",
+              "summary": "Write blocking and advisory checks with non-inferiority margins for the complaint-triage classifier, evaluate version 5 against version 4 on the 377 clean items and explain why it is blocked.",
+              "minutes": 25,
+              "href": "../labs/D3_3_release_criteria.ipynb",
+              "steps": [
+                {
+                  "text": "What Fariz must not get worse at",
+                  "minutes": 4
+                },
+                {
+                  "text": "The criteria file",
+                  "minutes": 7
+                },
+                {
+                  "text": "Paired intervals for each check",
+                  "minutes": 6
+                },
+                {
+                  "text": "The verdict, check by check",
+                  "minutes": 5
+                },
+                {
+                  "text": "The note to the system owner",
+                  "minutes": 3
+                }
+              ],
+              "stretch": "The same criteria with a margin of zero"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "Back-testing criteria",
+            "summary": "Back-test criteria on past candidates: which would have shipped, which incidents they would have stopped, and the noise floor",
+            "outcomes": [
+              "Back-test release criteria against past release candidates",
+              "Estimate the noise floor of an evaluation from an A/A comparison",
+              "Explain a block that the noise floor accounts for"
+            ],
+            "lo": [
+              "LO4"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.4",
+              "title": "Eight candidates, one noise floor",
+              "summary": "Back-test a provided criteria set on eight past Rafid candidates, compare with what shipped and what happened, and explain the candidate inside the noise floor with an A/A run.",
+              "minutes": 25,
+              "href": "../labs/D3_4_backtest.ipynb",
+              "steps": [
+                {
+                  "text": "The history of eight candidates",
+                  "minutes": 3
+                },
+                {
+                  "text": "Apply the criteria to each",
+                  "minutes": 8
+                },
+                {
+                  "text": "Would have shipped against what happened",
+                  "minutes": 5
+                },
+                {
+                  "text": "The noise floor from an A/A run",
+                  "minutes": 6
+                },
+                {
+                  "text": "One change to the criteria",
+                  "minutes": 3
+                }
+              ],
+              "stretch": "How many samples per item would let C6 through?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day4",
+        "kind": "day",
+        "n": 4,
+        "number": 4,
+        "label": "Day 4",
+        "title": "After release and to the board",
+        "subtitle": "Gates per kind of change, monitoring that feeds the suite, a scorecard with uncertainty and a board that challenges it",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day4.html",
+        "md": "../slides/day4.md",
+        "url": "https://sdaiaacademy.github.io/ae-405/slides/day4.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Change classes and exceptions",
+            "summary": "A prompt, a model, a retrieval index, a tool or a provider: each change class triggers its own gates, and exceptions expire",
+            "outcomes": [
+              "Classify a proposed change by what it changes",
+              "Set the gates each change class triggers at each tier",
+              "Grant an exception with an expiry, an owner and a follow-up"
+            ],
+            "lo": [
+              "LO4"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.1",
+              "title": "Six changes, their gates and one exception",
+              "summary": "Classify six proposed changes to Wadi Noor systems, set the gates each one triggers at its tier, and decide the expiry and follow-up of the one exception requested.",
+              "minutes": 25,
+              "href": "../labs/D4_1_change_classes.ipynb",
+              "steps": [
+                {
+                  "text": "Read the six proposals",
+                  "minutes": 3
+                },
+                {
+                  "text": "Classify each change",
+                  "minutes": 5
+                },
+                {
+                  "text": "Gates per class and tier",
+                  "minutes": 7
+                },
+                {
+                  "text": "The exception and its expiry",
+                  "minutes": 6
+                },
+                {
+                  "text": "The sign-off table",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "A change that belongs to two classes"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Monitoring that feeds the suite",
+            "summary": "Grade sampled traffic per slice, alert on a drop the overall rate hides, and turn incidents into regression cases",
+            "outcomes": [
+              "Design per-slice monitoring signals with thresholds and owners",
+              "Detect a drift in sampled production grades",
+              "Turn an incident into regression cases with provenance"
+            ],
+            "lo": [
+              "LO5"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.2",
+              "title": "A drift and three regression cases",
+              "summary": "Detect the seeded drift in eight weeks of sampled and graded Rafid traffic, write a monitoring plan with owners, and turn incident INC-2611 into three regression cases merged into the suite.",
+              "minutes": 25,
+              "href": "../labs/D4_2_drift_regression.ipynb",
+              "steps": [
+                {
+                  "text": "Weekly grades per slice",
+                  "minutes": 5
+                },
+                {
+                  "text": "An alert rule and the week it fires",
+                  "minutes": 6
+                },
+                {
+                  "text": "The monitoring plan with owners",
+                  "minutes": 5
+                },
+                {
+                  "text": "Three regression cases from INC-2611",
+                  "minutes": 6
+                },
+                {
+                  "text": "Merge into the suite, with checks",
+                  "minutes": 3
+                }
+              ],
+              "stretch": "Re-grade ten sampled traces with the grader"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "Scorecards with uncertainty",
+            "summary": "One page for the board: results with intervals by slice, residual risk, cost per task and the limits of the evaluation",
+            "outcomes": [
+              "Report a release result with intervals by language and customer group",
+              "State residual risk and the limits of an evaluation in plain words",
+              "Compute cost per successful task alongside quality"
+            ],
+            "lo": [
+              "LO6"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.3",
+              "title": "A one-page scorecard",
+              "summary": "Build the one-page scorecard of the Rafid 3.2 model upgrade: paired intervals by language and customer group, the criteria verdict, residual risk, cost per task and the limits of the evaluation.",
+              "minutes": 25,
+              "href": "../labs/D4_3_scorecard.ipynb",
+              "steps": [
+                {
+                  "text": "The release and its criteria",
+                  "minutes": 3
+                },
+                {
+                  "text": "Intervals overall and by slice",
+                  "minutes": 7
+                },
+                {
+                  "text": "The criteria verdict",
+                  "minutes": 4
+                },
+                {
+                  "text": "Cost per task and per successful task",
+                  "minutes": 4
+                },
+                {
+                  "text": "Residual risk, limits and the page",
+                  "minutes": 7
+                }
+              ],
+              "stretch": "The same page for a reader on a phone"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "Briefing a release board",
+            "summary": "Five minutes to a release board: the decision, the evidence, the uncertainty, the residual risk, the cost and the conditions",
+            "outcomes": [
+              "Structure a five-minute release briefing around a decision",
+              "Trace every number in a briefing to the scorecard",
+              "Answer a board challenge with evidence and a condition"
+            ],
+            "lo": [
+              "LO6"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.4",
+              "title": "Five minutes before the board",
+              "summary": "Present the Rafid 3.2 upgrade in five minutes to a mock board: a briefing whose every number traces to the scorecard, a recommendation with conditions, and answers to two challenges.",
+              "minutes": 25,
+              "href": "../labs/D4_4_board_briefing.ipynb",
+              "steps": [
+                {
+                  "text": "Read the scorecard and the two challenges",
+                  "minutes": 3
+                },
+                {
+                  "text": "Write the briefing",
+                  "minutes": 8
+                },
+                {
+                  "text": "Check its length and its numbers",
+                  "minutes": 4
+                },
+                {
+                  "text": "Answer the two challenges",
+                  "minutes": 5
+                },
+                {
+                  "text": "Present to the board",
+                  "minutes": 5
+                }
+              ],
+              "stretch": "Brief the same decision for the customer channels team"
+            }
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "kind": "capstone",
+        "n": 5,
+        "number": null,
+        "label": "Capstone",
+        "title": "Capstone project presentations",
+        "subtitle": "An evaluation programme for Wadi Noor or an anonymised system of your own, defended before a panel that brings a new release candidate",
+        "shape": "",
+        "deck": "../slides/capstone.html",
+        "md": "../slides/capstone.md",
+        "url": "https://sdaiaacademy.github.io/ae-405/slides/capstone.html",
+        "sessions": []
+      }
+    ],
+    "capstone": {
+      "summary": "An evaluation programme (tiering, analysis plan, release criteria with back-test, monitoring plan, scorecard) for Wadi Noor or an anonymised system from the participant's work, in a public repository whose README reports measured results, defended before a panel that presents a new release candidate",
+      "submission": "A public GitHub repository whose README reports measured results: the tiering and evidence matrix, the analysis notebook with clustered, paired and grader-corrected intervals and a follow-up sample size, the criteria file with its back-test, the monitoring plan with owners and regression cases, and the one-page scorecard. Run logs and the commit history stay in the repository. Then a live defence: a ten-minute briefing, and ten minutes in which the participant re-runs one analysis and applies the criteria to a release candidate the panel introduces.",
+      "talk_minutes": 10,
+      "qa_minutes": 10,
+      "rubric": [
+        {
+          "criterion": "Tiering",
+          "weight": 20
+        },
+        {
+          "criterion": "Statistics",
+          "weight": 25
+        },
+        {
+          "criterion": "Release criteria and back-test",
+          "weight": 25
+        },
+        {
+          "criterion": "Monitoring",
+          "weight": 15
+        },
+        {
+          "criterion": "Scorecard",
+          "weight": 15
+        }
+      ]
+    },
+    "labs": {
+      "kind": "notebooks",
+      "base": "labs/"
+    },
+    "tools": [
+      {
+        "slot": "Evaluation harness with item-level logs",
+        "examples": [
+          "Inspect",
+          "lm-evaluation-harness",
+          "promptfoo"
+        ]
+      },
+      {
+        "slot": "Language model access through a chat-completions style endpoint",
+        "examples": [
+          "a locally served open-weight model",
+          "a free hosted open-weight model",
+          "any commercial API"
+        ]
+      },
+      {
+        "slot": "Trace store with online evaluation",
+        "examples": [
+          "Langfuse",
+          "Arize Phoenix",
+          "MLflow"
+        ]
+      },
+      {
+        "slot": "Statistics and simulation",
+        "examples": [
+          "SciPy",
+          "statsmodels"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "group": "National references",
+        "items": [
+          {
+            "title": "National AI Risk Management Framework, full text in Arabic (SDAIA, April 2026)",
+            "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryAr.pdf"
+          },
+          {
+            "title": "National AI Risk Management Framework, English executive summary (SDAIA, April 2026)",
+            "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryEn.pdf"
+          },
+          {
+            "title": "Principles of AI Ethics (SDAIA)",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+          },
+          {
+            "title": "Generative AI Guideline for Government (SDAIA)",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenAIGuidelinesForGovernmentENCompressed.pdf"
+          },
+          {
+            "title": "Generative AI Guideline for Public (SDAIA)",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenerativeAIPublicEN.pdf"
+          },
+          {
+            "title": "Personal Data Protection Law",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"
+          },
+          {
+            "title": "Implementing Regulation of the Personal Data Protection Law",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf"
+          },
+          {
+            "title": "Data Classification Policy (National Data Management Office, SDAIA)",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf"
+          }
+        ]
+      },
+      {
+        "group": "Statistics of evaluations",
+        "items": [
+          {
+            "title": "Miller, Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (2024)",
+            "url": "https://arxiv.org/abs/2411.00640"
+          },
+          {
+            "title": "Rogan and Gladen, Estimating prevalence from the results of a screening test, American Journal of Epidemiology 107(1), 1978",
+            "url": "https://doi.org/10.1093/oxfordjournals.aje.a112510"
+          },
+          {
+            "title": "statsmodels: proportion_confint (Wilson and other intervals)",
+            "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html"
+          }
+        ]
+      },
+      {
+        "group": "Benchmarks and harnesses",
+        "items": [
+          {
+            "title": "Gema et al., Are We Done with MMLU? (MMLU-Redux), 2024",
+            "url": "https://arxiv.org/abs/2406.04127"
+          },
+          {
+            "title": "MMLU-Redux 2.0 dataset (edinburgh-dawg, CC BY 4.0)",
+            "url": "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0"
+          },
+          {
+            "title": "Biderman et al., Lessons from the Trenches on Reproducible Evaluation of Language Models, 2024",
+            "url": "https://arxiv.org/abs/2405.14782"
+          },
+          {
+            "title": "Anthropic, Quantifying infrastructure noise in agentic coding evals (February 2026)",
+            "url": "https://www.anthropic.com/engineering/infrastructure-noise"
+          },
+          {
+            "title": "Needham et al., Large Language Models Often Know When They Are Being Evaluated, 2025",
+            "url": "https://arxiv.org/abs/2505.23836"
+          }
+        ]
+      },
+      {
+        "group": "Tools (examples, not endorsements)",
+        "items": [
+          {
+            "title": "Inspect, an open-source framework for language model evaluations (UK AI Security Institute)",
+            "url": "https://inspect.aisi.org.uk/"
+          },
+          {
+            "title": "Language Model Evaluation Harness (EleutherAI)",
+            "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+          },
+          {
+            "title": "promptfoo is joining OpenAI (March 2026)",
+            "url": "https://www.promptfoo.dev/blog/promptfoo-joining-openai"
+          },
+          {
+            "title": "Langfuse documentation",
+            "url": "https://langfuse.com/docs"
+          },
+          {
+            "title": "ClickHouse welcomes Langfuse (January 2026)",
+            "url": "https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability"
+          },
+          {
+            "title": "Arize Phoenix documentation",
+            "url": "https://arize.com/docs/phoenix"
+          },
+          {
+            "title": "MLflow documentation",
+            "url": "https://mlflow.org/docs/latest/"
+          },
+          {
+            "title": "SciPy documentation",
+            "url": "https://docs.scipy.org/doc/scipy/"
+          },
+          {
+            "title": "statsmodels documentation",
+            "url": "https://www.statsmodels.org/stable/index.html"
+          },
+          {
+            "title": "OpenRouter: API rate limits for free models",
+            "url": "https://openrouter.ai/docs/api/reference/limits"
+          }
+        ]
+      }
+    ]
+  }
+}

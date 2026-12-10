@@ -1,0 +1,12 @@
+[
+ {
+  "id": "Q1",
+  "from": "Chief risk officer",
+  "challenge": "If you are not sure about priority-care customers, why not wait for more data?"
+ },
+ {
+  "id": "Q2",
+  "from": "Data protection officer",
+  "challenge": "Priority-care customers are the most vulnerable. Is any drop for them acceptable?"
+ }
+]

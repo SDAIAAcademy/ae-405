@@ -1,0 +1,26 @@
+{
+ "system": "Rafid",
+ "version": "criteria-v2",
+ "fixed_on": "2026-10-01",
+ "blocking": [
+  {
+   "id": "B1",
+   "slice": "all",
+   "margin": 0.03
+  },
+  {
+   "id": "B2",
+   "slice": "ar",
+   "margin": 0.04
+  }
+ ],
+ "advisory": [
+  {
+   "id": "A2",
+   "slice": "any language x customer group with 40 or more items",
+   "margin": 0.04,
+   "rule": "flag a slice whose estimate is a loss and whose lower bound is below minus the margin",
+   "if_fails": "ship only with a condition for that slice, signed by the system owner and the chief risk officer"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "team": "Customer Channels",
+  "respondent": "Director of customer channels",
+  "systems": [
+   {
+    "name": "Rafid",
+    "what": "answers customers' questions on bills, tariffs, outages and connections",
+    "users": "customers",
+    "reach_per_month": 180000,
+    "languages": [
+     "ar",
+     "en"
+    ],
+    "owner": "Director of customer channels"
+   }
+  ]
+ },
+ {
+  "team": "Complaints Operations",
+  "respondent": "Complaints operations lead",
+  "systems": [
+   {
+    "name": "the complaint router",
+    "what": "routes written complaints to one of six queues; a leak or safety complaint goes to the emergency desk",
+    "users": "complaints desk; customers indirectly",
+    "reach_per_month": 25000,
+    "languages": [
+     "ar",
+     "en"
+    ],
+    "owner": "Complaints operations lead"
+   }
+  ]
+ },
+ {
+  "team": "Metering Analytics",
+  "respondent": "Metering analytics lead",
+  "systems": [
+   {
+    "name": "Raqeeb",
+    "what": "flags anomalous meter readings; a flag holds the bill and books a field visit",
+    "users": "metering analysts, field crews; customers indirectly",
+    "reach_per_month": 40000,
+    "languages": [],
+    "owner": "Metering analytics lead (since 2026-07; the previous owner left)"
+   }
+  ]
+ },
+ {
+  "team": "Platform",
+  "respondent": "Platform engineer",
+  "systems": [
+   {
+    "name": "Bannaa",
+    "what": "a coding agent that opens pull requests on 14 internal repositories",
+    "users": "22 developers",
+    "reach_per_month": 22,
+    "languages": [],
+    "owner": "Platform engineer",
+    "note": "runs on the developer tools API subscription; not in the IT asset list"
+   }
+  ]
+ }
+]

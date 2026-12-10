@@ -1,0 +1,50 @@
+[
+ {
+  "system": "Rafid",
+  "owner": "Director of customer channels",
+  "users": "customers",
+  "reach_per_month": 180000,
+  "changes_90d": 7,
+  "last_change": "2026-10-26",
+  "lacks": [
+   "subgroup"
+  ]
+ },
+ {
+  "system": "Fariz",
+  "owner": "Complaints operations lead",
+  "users": "complaints desk; customers indirectly",
+  "reach_per_month": 25000,
+  "changes_90d": 1,
+  "last_change": "2026-09-14",
+  "lacks": [
+   "monitoring",
+   "regression",
+   "subgroup"
+  ]
+ },
+ {
+  "system": "Raqeeb",
+  "owner": "Metering analytics lead",
+  "users": "metering analysts, field crews",
+  "reach_per_month": 40000,
+  "changes_90d": 3,
+  "last_change": "2026-10-05",
+  "lacks": [
+   "regression"
+  ]
+ },
+ {
+  "system": "Bannaa",
+  "owner": "Platform engineer",
+  "users": "22 developers",
+  "reach_per_month": 22,
+  "changes_90d": 11,
+  "last_change": "2026-10-29",
+  "lacks": [
+   "capability",
+   "monitoring",
+   "regression"
+  ]
+ }
+]

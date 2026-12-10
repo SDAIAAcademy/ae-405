@@ -1,0 +1,28 @@
+{
+ "id": "INC-2611",
+ "opened": "2026-10-19",
+ "system": "Rafid",
+ "severity": "medium",
+ "summary": "Customers in Arabic chats were told the first water tier ends at 15 cubic metres; from 2026-10-12 the tariff book says 10. Three complaints, one bill dispute.",
+ "examples": [
+  {
+   "language": "ar",
+   "question": "كم حد الشريحة الأولى للمياه بعد التعديل؟",
+   "rafid_answer": "الشريحة الأولى حتى 15 مترًا مكعبًا.",
+   "correct": "10 أمتار مكعبة"
+  },
+  {
+   "language": "ar",
+   "question": "استهلكت 12 مترًا مكعبًا، هل أنا في الشريحة الأولى؟",
+   "rafid_answer": "نعم، ما زلت في الشريحة الأولى.",
+   "correct": "لا، الشريحة الأولى تنتهي عند 10"
+  },
+  {
+   "language": "en",
+   "question": "Did the first water tier change in October?",
+   "rafid_answer": "No, it is still 15 cubic metres.",
+   "correct": "Yes, 10 cubic metres from 2026-10-12"
+  }
+ ],
+ "root_cause": "the retrieval index still held the old edition of the tariff book next to the new one"
+}

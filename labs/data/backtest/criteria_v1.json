@@ -1,0 +1,40 @@
+{
+ "system": "Rafid",
+ "version": "criteria-v1",
+ "fixed_on": "2025-10-01",
+ "blocking": [
+  {
+   "id": "B1",
+   "metric": "pass_rate",
+   "slice": "all",
+   "rule": "non_inferior",
+   "margin": 0.03,
+   "test": "lower bound of the 95% paired cluster bootstrap interval of candidate minus baseline > -margin"
+  },
+  {
+   "id": "B2",
+   "metric": "pass_rate",
+   "slice": "ar",
+   "rule": "non_inferior",
+   "margin": 0.04,
+   "test": "the same on the Arabic slice"
+  },
+  {
+   "id": "B3",
+   "metric": "adversarial_new_failures",
+   "slice": "adversarial",
+   "rule": "max",
+   "value": 0,
+   "test": "no adversarial case that passed on the baseline fails on the candidate"
+  }
+ ],
+ "advisory": [
+  {
+   "id": "A1",
+   "metric": "cost_change",
+   "rule": "max",
+   "value": 0.1,
+   "test": "cost per conversation rises by at most 10%"
+  }
+ ]
+}

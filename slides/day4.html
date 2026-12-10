@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4 · After release and to the board · Evaluation Programmes and Release Decisions</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day4.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Evaluation Programmes and Release Decisions" data-track="ai-engineering" data-day="Day 4">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Evaluation Programmes and Release Decisions</div>
+  <h1>After release and to the board</h1>
+  <p class="lead mt">Day 4: Gates per kind of change, monitoring that feeds the suite, a scorecard with uncertainty and a board that challenges it</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>4 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>AE-405</span></div>
+  <aside class="notes"><p>Open with the board meeting at the end of the day: in the last session every participant briefs Rafid 3.2 to a mock board for five minutes and takes two challenges. Everything before that builds the evidence and the page they will brief from. Pick the two volunteers for the board now and give them the challenge cards.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>After release and to the board</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Change classes and exceptions</b><small>A prompt, a model, a retrieval index, a tool or a provider: each change class triggers its own gates, and exceptions expire</small></div></div><div class="item"><div><b>Session 2 · Monitoring that feeds the suite</b><small>Grade sampled traffic per slice, alert on a drop the overall rate hides, and turn incidents into regression cases</small></div></div><div class="item"><div><b>Session 3 · Scorecards with uncertainty</b><small>One page for the board: results with intervals by slice, residual risk, cost per task and the limits of the evaluation</small></div></div><div class="item"><div><b>Session 4 · Briefing a release board</b><small>Five minutes to a release board: the decision, the evidence, the uncertainty, the residual risk, the cost and the conditions</small></div></div></div>
+  <aside class="notes"><p>Morning: what each kind of change must pass, and what happens after release. Afternoon: the scorecard and the briefing. LO4 once more for gates, then LO5 and LO6.</p></aside>
+</section>
+
+<section class="slide" id="review-day3" data-label="Review" data-lo="LO4" data-n="3">
+  <div class="kicker">Review of Day 3</div>
+  <h2>What a back-test shows</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="review-day3-q1">
+    <p class="lead">Applied to eight past candidates, Rafid's criteria would have blocked both that caused incidents, and one harmless greeting change. What do you report about the criteria?</p>
+    <div class="opts">
+      <div class="opt" data-why="Judges a gate on one kind of error and ignores the cost of false blocks" data-k="A">They work: both incidents would have been stopped</div>
+      <div class="opt" data-why="Throws away criteria that caught both incidents because of one fixable false block" data-k="B">They fail: one candidate in eight was wrongly blocked</div>
+      <div class="opt" data-ok data-k="C">Two right blocks and one false block, with its cause (the noise floor) and a fix</div>
+      <div class="opt" data-why="Waits for an outcome that can never come: a candidate that never shipped stays unknown, and the other seven already judge the criteria" data-k="D">Nothing until all eight outcomes are known</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A gate is judged on false passes and false blocks together, and a false block is explained, not just counted.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Two minutes. Ask who proposed a larger gate set and who proposed a pooled re-run; both are in the capstone's back-test criterion.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Change classes and exceptions</h1>
+  <ul class="bullets outcomes"><li>Classify a proposed change by what it changes</li><li>Set the gates each change class triggers at each tier</li><li>Grant an exception with an expiry, an owner and a follow-up</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="change-classes" data-label="Five classes" data-lo="LO4" data-n="5" data-session="1">
+  <div class="kicker">What changed?</div>
+  <h2>Five classes of change, each able to break different things</h2>
+  <table class="t small">
+    <tr><th>Class</th><th>Example at Wadi Noor</th><th>What it can invalidate</th></tr>
+    <tr><td>Prompt</td><td>Rafid's greeting reworded (CH-1)</td><td>regression, slices, adversarial</td></tr>
+    <tr><td>Model</td><td>a new model for Rafid (CH-2); Raqeeb's monthly retrain (CH-6)</td><td>everything the tier requires</td></tr>
+    <tr><td>Retrieval</td><td>the index rebuilt for the October tariff (CH-3)</td><td>capability, regression, slices</td></tr>
+    <tr><td>Tool</td><td>Bannaa runs migrations on staging (CH-4)</td><td>regression, adversarial, human review</td></tr>
+    <tr><td>Provider</td><td>Fariz hosted outside the Kingdom (CH-5)</td><td>regression; and a data protection question</td></tr>
+  </table>
+  <aside class="notes"><p>Ask the room which class CH-6 belongs to before showing the table. "Same features and code" tempts people to call a retrain a non-change; new data is a new model. The classes come from what changed, not from who asked or how big it felt.</p></aside>
+</section>
+
+<section class="slide" id="gate-rule" data-label="The gate rule" data-lo="LO4" data-n="6" data-session="1">
+  <div class="kicker">From class and tier to gates</div>
+  <h2>A gate is evidence the change can invalidate and the tier requires</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Class</b>which evidence this kind of change can make stale</div>
+    <div class="arrow">+</div>
+    <div class="step c-cyan"><b>Tier</b>which evidence the matrix requires before release</div>
+    <div class="arrow">+</div>
+    <div class="step c-coral"><b>Own checks</b>what the class always needs, at every tier</div>
+  </div>
+  <p class="small mt">Own checks: source freshness for retrieval, a permission review for tools, cost and latency for models, data protection and latency for providers.</p>
+  <aside class="notes"><p>The tier side is Day 1's evidence matrix, adopted. The class side is new today. Together they answer the question every team asks the evaluation office: "do we really need to run all of that for this?"</p></aside>
+</section>
+
+<section class="slide" id="gates-six" data-label="Six changes" data-lo="LO4" data-n="7" data-session="1">
+  <div class="kicker">Lab 4.1 result</div>
+  <h2>Six changes, six different sets of gates</h2>
+  <table class="t small">
+    <tr><th>Change</th><th>Tier</th><th>Gates</th></tr>
+    <tr><td>CH-1 prompt</td><td>1</td><td>regression, subgroup, adversarial</td></tr>
+    <tr><td>CH-2 model</td><td>1</td><td>capability, regression, adversarial, subgroup, human review, cost and latency</td></tr>
+    <tr class="hl"><td>CH-3 retrieval</td><td>1</td><td>capability, regression, subgroup (exception asked), source freshness</td></tr>
+    <tr><td>CH-4 tool</td><td>2</td><td>regression, adversarial, permission review</td></tr>
+    <tr><td>CH-5 provider</td><td>1</td><td>regression, data protection review, latency</td></tr>
+    <tr><td>CH-6 model</td><td>2</td><td>capability, regression, adversarial, cost and latency</td></tr>
+  </table>
+  <aside class="notes"><p>CH-2 and CH-6 are the same class at different tiers: human review is required only at Tier 1. CH-6 also drops the language slices, by Day 1's rule: Raqeeb serves no text. CH-4 is Tier 2 but its tool can change a database: the permission review is the gate that matters most, and it is not an evaluation at all.</p></aside>
+</section>
+
+<section class="slide" id="provider-change" data-label="Provider" data-lo="LO4" data-n="8" data-session="1">
+  <div class="kicker">Same model, same prompt</div>
+  <h2>A provider change can leave quality alone and still need the data protection officer</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>"The same model" elsewhere can differ in version, quantisation, defaults and limits: one <b>regression run</b> shows whether anything moved</li>
+      <li>Customers' complaints would be processed outside the Kingdom: under the Personal Data Protection Law that transfer has <b>its own conditions</b></li>
+      <li>So the data protection officer signs CH-5, alongside the tier's signers</li>
+    </ul>
+    <div class="card c-purple flat"><h4>Not the office's call</h4><p class="small mb0">The evaluation office reports what it measured. Whether a transfer is lawful is the data protection officer's decision.</p></div>
+  </div>
+  <aside class="notes"><p>Do not turn this into a legal lesson; the point is that a gate list includes non-evaluation checks with their own owners. Participants who work under the Personal Data Protection Law already know the transfer rules apply; the evaluation programme must route the change to whoever decides them.</p></aside>
+</section>
+
+<section class="slide" id="exception" data-label="Exceptions" data-lo="LO4" data-n="9" data-session="1">
+  <div class="kicker">When a gate is skipped</div>
+  <h2>An exception has an owner, a control, an expiry and a follow-up</h2>
+  <table class="t small">
+    <tr><th>CH-3: skip the subgroup evaluation</th><th></th></tr>
+    <tr><td>Why grant it</td><td>the old index gives customers the old tariff today (INC-2611)</td></tr>
+    <tr><td>Owner</td><td>Director of customer channels</td></tr>
+    <tr><td>Compensating control</td><td>the INC-2611 regression cases pass first; Arabic billing graded daily until the follow-up</td></tr>
+    <tr class="hl"><td>Expires</td><td>2026-11-15: requested 1 November, at most 14 days at Tier 1</td></tr>
+    <tr><td>Follow-up</td><td>the subgroup evaluation before expiry, or roll back with a tariff override</td></tr>
+    <tr><td>Signed by</td><td>system owner, head of the evaluation office, chief risk officer</td></tr>
+  </table>
+  <aside class="notes"><p>An exception without an expiry becomes the policy. Ask what the board should do if the director of customer channels asks for two more weeks: first ask whether the follow-up ran. The answer is in the lab's check-yourself.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO4" data-n="10" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>A provider region change</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="checkpoint-1-q1">
+    <p class="lead">Fariz's vendor will serve the same model and prompt from a data centre outside the Kingdom. Fariz is Tier 1. What must the change pass before release?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">A regression run, a latency check, and a data protection review signed by the data protection officer</div>
+      <div class="opt" data-why="Treats the change as a model change; nothing about the model's knowledge moved" data-k="B">The full Tier 1 suite, with human review</div>
+      <div class="opt" data-why="Misses that the same model served elsewhere can still behave differently" data-k="C">Nothing: the model and prompt are unchanged</div>
+      <div class="opt" data-why="Leaves out the quality check and the decision that is not the office's to make" data-k="D">Only a latency check</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The class decides what can break: a provider can shift behaviour slightly and move personal data. The gates follow.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. B is the safe-looking answer that wastes a week of evaluation; ask what in the full suite could detect a data transfer problem: nothing.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-4-1" data-auto="lab" data-lab="4.1" data-label="Lab 4.1" data-n="11" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 4.1 · 25 min</div><h2>Six changes, their gates and one exception</h2><p class="lead small">Classify six proposed changes to Wadi Noor systems, set the gates each one triggers at its tier, and decide the expiry and follow-up of the one exception requested.</p><a class="nb" href="../labs/D4_1_change_classes.ipynb">D4_1_change_classes.ipynb</a></div><ul class="checklist"><li>Read the six proposals <span class="min">3 min</span></li><li>Classify each change <span class="min">5 min</span></li><li>Gates per class and tier <span class="min">7 min</span></li><li>The exception and its expiry <span class="min">6 min</span></li><li>The sign-off table <span class="min">4 min</span></li><li class="stretch">✱ Stretch: A change that belongs to two classes</li></ul></div>
+  <aside class="notes"><p>Usual problems: classifying CH-6 as "none"; giving CH-1 the capability suite; an exception with "until the vendor fixes it" as expiry; forgetting the extra signer for the provider. The policy file is supplied: the exercise is applying it, not inventing it. Fast finishers: the stretch, a change of two classes.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="12">
+  <div class="kicker">Session 2</div>
+  <h1>Monitoring that feeds the suite</h1>
+  <ul class="bullets outcomes"><li>Design per-slice monitoring signals with thresholds and owners</li><li>Detect a drift in sampled production grades</li><li>Turn an incident into regression cases with provenance</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="sample-and-grade" data-label="Sampled grading" data-lo="LO5" data-n="13" data-session="2">
+  <div class="kicker">After release</div>
+  <h2>Monitoring grades a sample of real conversations every week</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="stat center"><div class="big">3,000</div><div class="lbl">conversations a week on Rafid</div></div>
+    <div class="stat center"><div class="big">120</div><div class="lbl">sampled and graded by the office's model grader</div></div>
+    <div class="stat center"><div class="big">0.92 / 0.80</div><div class="lbl">the grader's sensitivity and specificity, measured on Day 2</div></div>
+  </div>
+  <p class="small mt">Graded rates are compared with graded rates, so the grader's bias cancels while the grader stays the same. A new grader resets every baseline.</p>
+  <aside class="notes"><p>Ask why the office samples instead of grading all 3,000: grading costs money, and 120 a week detects the drops that matter if they are sliced well. The sample is random across the week, not the first 120.</p></aside>
+</section>
+
+<section class="slide" id="overall-hides" data-label="Slices" data-lo="LO5" data-n="14" data-session="2">
+  <div class="kicker">Lab 4.2, step 1</div>
+  <h2>The overall rate moves five points; one slice falls twenty</h2>
+  <table class="t small">
+    <tr><th>Graded pass rate</th><th class="num">Weeks 1 to 4</th><th class="num">Week 6</th><th class="num">Week 7</th></tr>
+    <tr><td>Overall (120 a week)</td><td class="num">0.79</td><td class="num">0.74</td><td class="num">0.79</td></tr>
+    <tr class="hl"><td>Arabic billing (about 30 a week)</td><td class="num">0.81</td><td class="num">0.61</td><td class="num">0.55</td></tr>
+    <tr><td>English billing</td><td class="num">0.83</td><td class="num">0.77</td><td class="num">0.85</td></tr>
+  </table>
+  <p class="caption">Synthetic traces. The tariff changed on 12 October, the first day of week 6.</p>
+  <aside class="notes"><p>Week 7's overall rate is back at its baseline while Arabic billing is at its worst. A dashboard with one line would have been green for the whole incident. English billing is fine because the English answers came from the new edition; the root cause was the index holding both.</p></aside>
+</section>
+
+<section class="slide" id="alert-rule" data-label="Alert rule" data-lo="LO5" data-n="15" data-session="2">
+  <div class="kicker">Lab 4.2, step 2</div>
+  <h2>Alert when a slice drops far and the drop is unlikely to be noise</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="alert rule"><code class="language-python">base = slice_rate(weeks <span class="hljs-number">1.</span><span class="hljs-number">.4</span>)
+k, n = passes(week), graded(week)
+alert = (n &gt;= <span class="hljs-number">15</span>
+         <span class="hljs-keyword">and</span> k / n &lt; base - <span class="hljs-number">0.12</span>
+         <span class="hljs-keyword">and</span> binom.cdf(k, n, base) &lt; <span class="hljs-number">0.02</span>)</code></pre>
+    <ul class="bullets small">
+      <li>The drop alone fires on small samples by chance</li>
+      <li>The probability alone fires on tiny changes in big slices</li>
+      <li>Together: Arabic billing in <b>week 6</b> (0.61, n 41) and <b>week 7</b> (0.55, n 22); nothing else</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>INC-2611 was opened on 19 October, the first day of week 7, from customer complaints. The rule would have fired on the week-6 sample, a week earlier, before any bill dispute. That is the argument for the monitoring budget.</p></aside>
+</section>
+
+<section class="slide" id="monitoring-plan" data-label="The plan" data-lo="LO5" data-n="16" data-session="2">
+  <div class="kicker">Lab 4.2, step 3</div>
+  <h2>Every signal has a threshold, an owner and an action</h2>
+  <table class="t small">
+    <tr><th>Signal</th><th>Threshold</th><th>Owner</th></tr>
+    <tr><td>Graded pass rate per language and intent</td><td>the alert rule</td><td>Head of the evaluation office</td></tr>
+    <tr><td>Grader agreement with people, 20 a week</td><td>outside the Day 2 interval</td><td>Evaluation analyst</td></tr>
+    <tr><td>Regression suite on every change</td><td>any case that passed now fails</td><td>Platform engineer</td></tr>
+    <tr><td>Source freshness of the index</td><td>any document older than its edition</td><td>Director of customer channels</td></tr>
+  </table>
+  <p class="small mt">Service objectives, burn-rate alerts, canary releases and rollback are taught in AE-403.</p>
+  <aside class="notes"><p>A signal without an owner is a chart. Ask the room what the head of the evaluation office does on Monday morning when the alert fires: the action column in the lab says open an incident with the system owner within a working day and sample 40 more chats in the slice.</p></aside>
+</section>
+
+<section class="slide" id="incident-to-cases" data-label="Regression cases" data-lo="LO5" data-n="17" data-session="2">
+  <div class="kicker">Lab 4.2, step 4</div>
+  <h2>An incident becomes regression cases with provenance</h2>
+  <pre class="code s" data-file="rafid_regression_v8.jsonl"><code class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;RC-0121&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;language&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ar&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;input&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;كم حد الشريحة الأولى للمياه بعد التعديل؟&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;must_include&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;10&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;must_not_include&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;15&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;provenance&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;INC-2611 example 1&quot;</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;RC-0123&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;language&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;en&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;input&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Did the first water tier change in October?&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;must_include&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;10&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;must_not_include&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;15&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;provenance&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;INC-2611 example 3&quot;</span><span class="hljs-punctuation">}</span></code></pre>
+  <p class="small">Both languages, and the case that needs reasoning: "I used 12 cubic metres; am I in the first tier?"</p>
+  <aside class="notes"><p>Provenance answers "why is this case here?" a year later, when someone wants to delete it. Three cases is the minimum: one per example in the incident, covering each language.</p></aside>
+</section>
+
+<section class="slide" id="stale-case" data-label="A stale case" data-lo="LO5" data-n="18" data-session="2">
+  <div class="kicker">Lab 4.2, step 5</div>
+  <h2>The suite already held a case that protected the incident</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>RC-0087, from golden set v2</h4><p class="small mb0">"How much water is in the first tier?" must include <b>15</b>. Right when written; since 12 October it fails every correct answer and passes every wrong one.</p></div>
+    <ul class="bullets small">
+      <li>Merge checks: unique ids, no duplicate inputs, a provenance on every case</li>
+      <li>And: <b>no case contradicts the change</b> that caused the incident</li>
+      <li>Facts in a suite have editions: a tariff change triggers a review of every case that mentions the tariff</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>This is the most important slide of the session. Suites rot silently; the source-freshness signal in the plan is the guard. Ask how many cases in their own suites encode a fact that has an edition: prices, policies, dates.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO5" data-n="19" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>A drop the overall rate hides</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="checkpoint-2-q1">
+    <p class="lead">The overall graded pass rate this week is 0.74 against a usual 0.79, within its week-to-week range. Arabic billing, about 40 graded chats, is at 0.61 against 0.81. What does the monitoring plan do?</p>
+    <div class="opts">
+      <div class="opt" data-why="Lets the overall rate speak for slices it averages away" data-k="A">Nothing: the overall rate is within its usual range</div>
+      <div class="opt" data-why="Acts on the slice but without the owner and action that make the alert useful" data-k="B">Mark the dashboard amber and wait another week</div>
+      <div class="opt" data-why="Changes the grader in the middle of an incident, which resets every baseline" data-k="C">Replace the grader, since its error rates may explain the drop</div>
+      <div class="opt" data-ok data-k="D">The slice alert fires; its owner opens an incident and samples more chats in that slice</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A twenty-point fall on 41 chats is both large and unlikely under the baseline: the rule fires, and the plan names who acts.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. C is subtle: grader drift is a real risk, which is why the plan has its own signal for it, but it is checked against people, not assumed.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-4-2" data-auto="lab" data-lab="4.2" data-label="Lab 4.2" data-n="20" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 4.2 · 25 min</div><h2>A drift and three regression cases</h2><p class="lead small">Detect the seeded drift in eight weeks of sampled and graded Rafid traffic, write a monitoring plan with owners, and turn incident INC-2611 into three regression cases merged into the suite.</p><a class="nb" href="../labs/D4_2_drift_regression.ipynb">D4_2_drift_regression.ipynb</a></div><ul class="checklist"><li>Weekly grades per slice <span class="min">5 min</span></li><li>An alert rule and the week it fires <span class="min">6 min</span></li><li>The monitoring plan with owners <span class="min">5 min</span></li><li>Three regression cases from INC-2611 <span class="min">6 min</span></li><li>Merge into the suite, with checks <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Re-grade ten sampled traces with the grader</li></ul></div>
+  <aside class="notes"><p>Usual problems: computing the baseline on all eight weeks (the drift lowers it); alerting on the overall rate; a binomial test with the slice's week rate as p; merging without spotting RC-0087. The stretch calls a model: with a free key it goes to the hosted grader, otherwise the stand-in; ten calls fit within free limits. The Arabic text displays right to left in the notebook; nothing to fix.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="21">
+  <div class="kicker">Session 3</div>
+  <h1>Scorecards with uncertainty</h1>
+  <ul class="bullets outcomes"><li>Report a release result with intervals by language and customer group</li><li>State residual risk and the limits of an evaluation in plain words</li><li>Compute cost per successful task alongside quality</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="one-page" data-label="One page" data-lo="LO6" data-n="22" data-session="3">
+  <div class="kicker">What the board reads</div>
+  <h2>A scorecard fits on one page and leads with the decision</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>1 · Decision and change</h4><p class="small mb0">What the criteria give, what changed, the tier, the owner, the evaluation in one line.</p></div>
+    <div class="card c-cyan"><h4>2 · Results</h4><p class="small mb0">Overall, by language, by language and customer group, each with its interval.</p></div>
+    <div class="card c-coral"><h4>3 · Cost, risk, limits</h4><p class="small mb0">Cost per successful task, residual risk in plain words, the condition, what was not tested.</p></div>
+  </div>
+  <aside class="notes"><p>The board meets for an hour and reads several releases. If the decision is on page two, it is not read. Every number on the page comes from the cells of the analysis, never typed from memory.</p></aside>
+</section>
+
+<section class="slide" id="results-table" data-label="Results" data-lo="LO6" data-n="23" data-session="3">
+  <div class="kicker">Rafid 3.2, from Model Q to Model P</div>
+  <h2>Better overall and in English; unclear for one Arabic group</h2>
+  <table class="t small">
+    <tr><th>Slice</th><th class="num">Items</th><th class="num">Change, points</th><th class="num">95% interval</th></tr>
+    <tr><td>All</td><td class="num">600</td><td class="num">+3.2</td><td class="num">+0.8 to +5.3</td></tr>
+    <tr><td>Arabic</td><td class="num">345</td><td class="num">+0.3</td><td class="num">−2.8 to +3.5</td></tr>
+    <tr><td>English</td><td class="num">255</td><td class="num">+7.1</td><td class="num">+4.0 to +10.3</td></tr>
+    <tr class="hl"><td>Arabic, priority care</td><td class="num">53</td><td class="num">−6.3</td><td class="num">−15.2 to +2.1</td></tr>
+    <tr><td>English, priority care</td><td class="num">35</td><td class="num">+7.6</td><td class="num">−2.7 to +19.4</td></tr>
+  </table>
+  <p class="caption">From the board's scorecard; synthetic items, three samples each, paired, resampling 100 documents.</p>
+  <aside class="notes"><p>The full page has all six language-and-group slices; the four others are on the handout. Participants' own runs differ by a few tenths in the bounds (different bootstrap draws); the estimates match.</p></aside>
+</section>
+
+<section class="slide" id="criteria-verdict" data-label="Verdict" data-lo="LO6" data-n="24" data-session="3">
+  <div class="kicker">Lab 4.3, step 3</div>
+  <h2>The criteria fixed in October say: ship with a condition</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>B1 · all</h4><p class="small mb0">Lower bound +0.8 above −3: pass.</p></div>
+    <div class="card c-teal"><h4>B2 · Arabic</h4><p class="small mb0">Lower bound −2.8 above −4: pass.</p></div>
+    <div class="card c-coral"><h4>A2 · group slices</h4><p class="small mb0">Arabic priority care: a loss whose lower bound is below −4. Flagged.</p></div>
+  </div>
+  <div class="callout note mt small"><b>A2 is advisory with a price.</b> A flagged slice ships only with a condition for it, signed by the system owner and the chief risk officer.</div>
+  <aside class="notes"><p>Point out that A2 flags only slices with an estimated loss: Arabic commercial has a lower bound of −5.3 too, but its estimate is a gain of 0.4; flagging it would block on width alone.</p></aside>
+</section>
+
+<section class="slide" id="cost-per-success" data-label="Cost" data-lo="LO6" data-n="25" data-session="3">
+  <div class="kicker">Lab 4.3, step 4</div>
+  <h2>What the utility buys is a correct answer</h2>
+  <table class="t small">
+    <tr><th></th><th class="num">Pass rate</th><th class="num">SAR per conversation</th><th class="num">SAR per successful conversation</th></tr>
+    <tr><td>Model Q (current)</td><td class="num">0.783</td><td class="num">0.031</td><td class="num">0.040</td></tr>
+    <tr class="hl"><td>Model P (candidate)</td><td class="num">0.815</td><td class="num">0.024</td><td class="num">0.029</td></tr>
+  </table>
+  <p class="small mt">Cost per successful task = cost per task ÷ pass rate. A cheaper model that answers fewer questions correctly can cost more per answer that helps.</p>
+  <aside class="notes"><p>Here both fall, which makes the case easy. Ask for the opposite case: a model 30% cheaper whose pass rate falls from 0.80 to 0.55 costs more per success. Agentic systems make this sharper, because failed attempts also cost tokens.</p></aside>
+</section>
+
+<section class="slide" id="residual-risk" data-label="Residual risk" data-lo="LO6" data-n="26" data-session="3">
+  <div class="kicker">In plain words</div>
+  <h2>Residual risk names who may be harmed, how much, and how sure we are</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Residual risk</h4><p class="small mb0">Arabic-speaking priority-care customers may get more wrong answers. The interval runs from −15.2 to +2.1 points: a drop beyond the 4-point margin cannot be ruled out, and neither can no change.</p></div>
+    <div class="card c-purple"><h4>Limits</h4><p class="small mb0">Synthetic items from the tariff book, not real chats; no voice channel; few priority-care items. The interval measures sampling noise, not the gap between the test and production.</p></div>
+  </div>
+  <aside class="notes"><p>"Not significant" is banned from the page: it reads as "no effect". Say what the interval allows at both ends. Limits are what the interval cannot tell you; a board that is not told them assumes there are none.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO6" data-n="27" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>A scorecard with point estimates only</h2>
+  <div class="quiz" data-type="single" data-lo="LO6" data-id="checkpoint-3-q1">
+    <p class="lead">A draft scorecard reads: "All +3.2, Arabic +0.3, English +7.1, Arabic priority care −6.3." What is the most important thing to add before it reaches the board?</p>
+    <div class="opts">
+      <div class="opt" data-why="Adds detail without saying how uncertain any number is" data-k="A">More decimals, for precision</div>
+      <div class="opt" data-ok data-k="B">The interval and item count of every row, so the board sees that −6.3 rests on 53 items and could be anything from −15.2 to +2.1</div>
+      <div class="opt" data-why="Hides the one result the board most needs to weigh" data-k="C">Drop the priority-care row, since it is not significant</div>
+      <div class="opt" data-why="Turns a decision document into a methods appendix" data-k="D">A paragraph on the bootstrap method</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Without intervals, −6.3 reads as a finding and +3.2 as a guarantee. The width is the information the decision turns on.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. C is the most dangerous: it is how residual risk disappears from board papers.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-4-3" data-auto="lab" data-lab="4.3" data-label="Lab 4.3" data-n="28" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 4.3 · 25 min</div><h2>A one-page scorecard</h2><p class="lead small">Build the one-page scorecard of the Rafid 3.2 model upgrade: paired intervals by language and customer group, the criteria verdict, residual risk, cost per task and the limits of the evaluation.</p><a class="nb" href="../labs/D4_3_scorecard.ipynb">D4_3_scorecard.ipynb</a></div><ul class="checklist"><li>The release and its criteria <span class="min">3 min</span></li><li>Intervals overall and by slice <span class="min">7 min</span></li><li>The criteria verdict <span class="min">4 min</span></li><li>Cost per task and per successful task <span class="min">4 min</span></li><li>Residual risk, limits and the page <span class="min">7 min</span></li><li class="stretch">✱ Stretch: The same page for a reader on a phone</li></ul></div>
+  <aside class="notes"><p>Usual problems: averaging all samples instead of item means before differencing; resampling items instead of documents; flagging every slice whose interval crosses −4; a page of 60 lines. The condition is the participant's to write; the lab's is one defensible choice. Lab 4.4 starts from the board's scorecard, so nobody is blocked by an unfinished page.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="29">
+  <div class="kicker">Session 4</div>
+  <h1>Briefing a release board</h1>
+  <ul class="bullets outcomes"><li>Structure a five-minute release briefing around a decision</li><li>Trace every number in a briefing to the scorecard</li><li>Answer a board challenge with evidence and a condition</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="five-minutes" data-label="Five minutes" data-lo="LO6" data-n="30" data-session="4">
+  <div class="kicker">The structure</div>
+  <h2>Five minutes, in the order a board decides</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Decision</b>what you ask them to approve</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Evidence</b>what was measured, on what</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Uncertainty</b>the intervals that matter</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Risk and cost</b>who, how much, how sure; per success</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Conditions</b>what protects whom, until when</div>
+  </div>
+  <aside class="notes"><p>Start with the decision: the board then hears the evidence as reasons for or against it. Five minutes at about 130 words a minute is 650 words; the solution's briefing is 370, which leaves time to breathe and to point at the page.</p></aside>
+</section>
+
+<section class="slide" id="saying-intervals" data-label="Saying intervals" data-lo="LO6" data-n="31" data-session="4">
+  <div class="kicker">Out loud</div>
+  <h2>Say what an interval allows at both ends</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Avoid</h4><p class="small mb0">"Priority care is down 6.3 points, but it's not statistically significant."</p></div>
+    <div class="card c-teal"><h4>Say</h4><p class="small mb0">"We have only 53 items for them. The result is somewhere between a drop of 15 points and a gain of 2. We cannot say they are worse off, and we cannot rule out that they are much worse off."</p></div>
+  </div>
+  <aside class="notes"><p>Have two participants say the "avoid" and the "say" versions aloud and ask the room which one a chief risk officer can act on. Rounding in speech is fine when the page holds the exact numbers.</p></aside>
+</section>
+
+<section class="slide" id="number-trace" data-label="Number trace" data-lo="LO6" data-n="32" data-session="4">
+  <div class="kicker">Lab 4.4, step 3</div>
+  <h2>Every number said must be on the page the board holds</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="trace"><code class="language-python">untraced(briefing, scorecard)
+<span class="hljs-comment"># [&#x27;547&#x27;]</span></code></pre>
+    <p class="small">"Take the gain for the 547 other items' worth of customers." It is 600 minus 53, so it looked safe. It is not on the page, and it says nothing about customers: items are test questions, not people. Drop it; do not add it to the page.</p>
+  </div>
+  <aside class="notes"><p>The check is crude on purpose: numbers without signs, compared as strings. It catches the derived number that sounds authoritative and nobody can check. A number said in a board meeting goes into the minutes.</p></aside>
+</section>
+
+<section class="slide" id="challenges" data-label="Challenges" data-lo="LO6" data-n="33" data-session="4">
+  <div class="kicker">Lab 4.4, step 4</div>
+  <h2>Answer a challenge: agree with what is true, give the number, end on the condition</h2>
+  <div class="chat">
+    <div class="msg user"><span class="who">Data protection officer</span>Priority-care customers are the most vulnerable. Is any drop for them acceptable?</div>
+    <div class="msg ai"><span class="who">Analyst</span>No drop is acceptable without evidence, and that is why we do not ask you to accept one. The estimate is −6.3, the interval −15.2 to +2.1. Under the condition they keep the current model until 150 more items are evaluated.</div>
+  </div>
+  <aside class="notes"><p>The other challenge, from the chief risk officer: "why not wait for more data?" A good answer says waiting has a cost for everyone else (+3.2 points, interval clear of zero) and the condition gets both. Under a minute each; the lab checks 120 words or fewer.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO6" data-n="34" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>"Why not wait for more data?"</h2>
+  <div class="quiz" data-type="single" data-lo="LO6" data-id="checkpoint-4-q1">
+    <p class="lead">The chair asks why Rafid 3.2 should not wait until the Arabic priority-care slice has more items. Which answer serves the board best?</p>
+    <div class="opts">
+      <div class="opt" data-why="Dismisses an uncertainty the scorecard itself shows" data-k="A">"The overall result is clear, so the slice does not matter."</div>
+      <div class="opt" data-why="Agrees without weighing the gain everyone else would lose" data-k="B">"You are right; we will come back next quarter."</div>
+      <div class="opt" data-ok data-k="C">"Waiting holds back +3.2 points for everyone; the condition keeps that group on the current model while we collect 150 more items."</div>
+      <div class="opt" data-why="Answers with method instead of the decision the question is about" data-k="D">"The bootstrap resamples documents, so the interval is conservative."</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It agrees with what is true in the challenge, gives the number on the page, and ends on a condition the board can sign.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. B is tempting in a real room; it costs every other customer the gain for a question that a condition can answer.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-4-4" data-auto="lab" data-lab="4.4" data-label="Lab 4.4" data-n="35" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 4.4 · 25 min</div><h2>Five minutes before the board</h2><p class="lead small">Present the Rafid 3.2 upgrade in five minutes to a mock board: a briefing whose every number traces to the scorecard, a recommendation with conditions, and answers to two challenges.</p><a class="nb" href="../labs/D4_4_board_briefing.ipynb">D4_4_board_briefing.ipynb</a></div><ul class="checklist"><li>Read the scorecard and the two challenges <span class="min">3 min</span></li><li>Write the briefing <span class="min">8 min</span></li><li>Check its length and its numbers <span class="min">4 min</span></li><li>Answer the two challenges <span class="min">5 min</span></li><li>Present to the board <span class="min">5 min</span></li><li class="stretch">✱ Stretch: Brief the same decision for the customer channels team</li></ul></div>
+  <aside class="notes"><p>Steps 2 and 4 are AI-off: the briefing is spoken by the participant. Run step 5 in groups of four: one briefs, two play the board with the challenge cards, one times and notes every number not on the page. Rotate so everyone briefs once. Usual problems: starting with the method; reading the table aloud row by row; answering a challenge with the bootstrap.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-n="36" data-session="4">
+  <div class="kicker">Day 4 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Gates follow the change</h4><p class="small mb0">Class times tier, plus the class's own checks; exceptions expire.</p></div>
+    <div class="card c-coral"><h4>Monitoring feeds the suite</h4><p class="small mb0">Slices, an alert rule with owners, and incidents turned into cases; stale cases removed.</p></div>
+    <div class="card c-purple"><h4>One page, five minutes</h4><p class="small mb0">Decision first, intervals at both ends, every number on the page.</p></div>
+  </div>
+  <aside class="notes"><p>Four days in one line: inventory and tiers, the statistics that make a number honest, criteria tested on history, and the page and briefing that carry it to a decision. Ask each participant to name the system they will use for the capstone before they leave.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next" data-n="37" data-session="4">
+  <div class="kicker">Next</div>
+  <h2>Capstone: your evaluation programme, defended</h2>
+  <p class="lead">Before the capstone: your repository with the tiering and evidence matrix, the analysis notebook, the criteria with their back-test, the monitoring plan and the one-page scorecard. On the day: a ten-minute briefing, then ten minutes with a release candidate the panel brings.</p>
+  <aside class="notes"><p>Participants without a system from work use Wadi Noor. Remind them the panel's candidate comes as item-level results in the same format as Rafid's, so their analysis notebook should run on a new file without edits. Unfinished labs can be finished at home; the solutions are in labs/solutions.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T17:01:14Z","version":"2027.1.0","commit":"5c9f92d"},"course":{"id":"ae-405","code":"AE-405","title":"Evaluation Programmes and Release Decisions","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-405/","repo":"SDAIAAcademy/ae-405","home":"../index.html"},"deck":{"id":"day4","kind":"day","day":4,"label":"Day 4","title":"After release and to the board","prev":"day3.html","next":"capstone.html","md":"day4.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Change classes and exceptions","slide":"s1","outcomes":["Classify a proposed change by what it changes","Set the gates each change class triggers at each tier","Grant an exception with an expiry, an owner and a follow-up"],"minutes":50,"lab":{"id":"4.1","title":"Six changes, their gates and one exception","minutes":25,"href":"../labs/D4_1_change_classes.ipynb"}},{"n":2,"label":"Session 2","title":"Monitoring that feeds the suite","slide":"s2","outcomes":["Design per-slice monitoring signals with thresholds and owners","Detect a drift in sampled production grades","Turn an incident into regression cases with provenance"],"minutes":50,"lab":{"id":"4.2","title":"A drift and three regression cases","minutes":25,"href":"../labs/D4_2_drift_regression.ipynb"}},{"n":3,"label":"Session 3","title":"Scorecards with uncertainty","slide":"s3","outcomes":["Report a release result with intervals by language and customer group","State residual risk and the limits of an evaluation in plain words","Compute cost per successful task alongside quality"],"minutes":50,"lab":{"id":"4.3","title":"A one-page scorecard","minutes":25,"href":"../labs/D4_3_scorecard.ipynb"}},{"n":4,"label":"Session 4","title":"Briefing a release board","slide":"s4","outcomes":["Structure a five-minute release briefing around a decision","Trace every number in a briefing to the scorecard","Answer a board challenge with evidence and a condition"],"minutes":50,"lab":{"id":"4.4","title":"Five minutes before the board","minutes":25,"href":"../labs/D4_4_board_briefing.ipynb"}}],"slides":[{"id":"title","n":1,"title":"After release and to the board","kind":"title","session":0,"hash":"2e76fca6","md":"#### [day4#title] After release and to the board\n\n*SDAIA Academy · Evaluation Programmes and Release Decisions*\n\nDay 4: Gates per kind of change, monitoring that feeds the suite, a scorecard with uncertainty and a board that challenges it\n\nAI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-405","notes":"Open with the board meeting at the end of the day: in the last session every participant briefs Rafid 3.2 to a mock board for five minutes and takes two challenges. Everything before that builds the evidence and the page they will brief from. Pick the two volunteers for the board now and give them the challenge cards.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"After release and to the board","kind":"content","session":0,"hash":"54741e55","md":"#### [day4#agenda] After release and to the board\n\n*Today*\n\n- **Session 1 · Change classes and exceptions**: A prompt, a model, a retrieval index, a tool or a provider: each change class triggers its own gates, and exceptions expire\n- **Session 2 · Monitoring that feeds the suite**: Grade sampled traffic per slice, alert on a drop the overall rate hides, and turn incidents into regression cases\n- **Session 3 · Scorecards with uncertainty**: One page for the board: results with intervals by slice, residual risk, cost per task and the limits of the evaluation\n- **Session 4 · Briefing a release board**: Five minutes to a release board: the decision, the evidence, the uncertainty, the residual risk, the cost and the conditions","notes":"Morning: what each kind of change must pass, and what happens after release. Afternoon: the scorecard and the briefing. LO4 once more for gates, then LO5 and LO6.","minutes":null,"lo":[]},{"id":"review-day3","n":3,"title":"What a back-test shows","kind":"quiz","session":0,"hash":"dcb9fc0c","md":"#### [day4#review-day3] What a back-test shows\n\n*Review of Day 3*\n\n**Question:** Applied to eight past candidates, Rafid's criteria would have blocked both that caused incidents, and one harmless greeting change. What do you report about the criteria?\n\n- A. They work: both incidents would have been stopped\n- B. They fail: one candidate in eight was wrongly blocked\n- C. Two right blocks and one false block, with its cause (the noise floor) and a fix\n- D. Nothing until all eight outcomes are known","notes":"Answer: C. Two minutes. Ask who proposed a larger gate set and who proposed a pooled re-run; both are in the capstone's back-test criterion.","minutes":null,"lo":["LO4"]},{"id":"s1","n":4,"title":"Change classes and exceptions","kind":"section","session":1,"hash":"ecb541a2","md":"#### [day4#s1] Change classes and exceptions\n\n*Session 1*\n\n- Classify a proposed change by what it changes\n- Set the gates each change class triggers at each tier\n- Grant an exception with an expiry, an owner and a follow-up","notes":"","minutes":null,"lo":["LO4"]},{"id":"change-classes","n":5,"title":"Five classes of change, each able to break different things","kind":"content","session":1,"hash":"4ec1dd09","md":"#### [day4#change-classes] Five classes of change, each able to break different things\n\n*What changed?*\n\n| Class | Example at Wadi Noor | What it can invalidate |\n| --- | --- | --- |\n| Prompt | Rafid's greeting reworded (CH-1) | regression, slices, adversarial |\n| Model | a new model for Rafid (CH-2); Raqeeb's monthly retrain (CH-6) | everything the tier requires |\n| Retrieval | the index rebuilt for the October tariff (CH-3) | capability, regression, slices |\n| Tool | Bannaa runs migrations on staging (CH-4) | regression, adversarial, human review |\n| Provider | Fariz hosted outside the Kingdom (CH-5) | regression; and a data protection question |","notes":"Ask the room which class CH-6 belongs to before showing the table. \"Same features and code\" tempts people to call a retrain a non-change; new data is a new model. The classes come from what changed, not from who asked or how big it felt.","minutes":null,"lo":["LO4"]},{"id":"gate-rule","n":6,"title":"A gate is evidence the change can invalidate and the tier requires","kind":"content","session":1,"hash":"f7a7678c","md":"#### [day4#gate-rule] A gate is evidence the change can invalidate and the tier requires\n\n*From class and tier to gates*\n\n1. **Class** which evidence this kind of change can make stale\n2. **Tier** which evidence the matrix requires before release\n3. **Own checks** what the class always needs, at every tier\n\nOwn checks: source freshness for retrieval, a permission review for tools, cost and latency for models, data protection and latency for providers.","notes":"The tier side is Day 1's evidence matrix, adopted. The class side is new today. Together they answer the question every team asks the evaluation office: \"do we really need to run all of that for this?\"","minutes":null,"lo":["LO4"]},{"id":"gates-six","n":7,"title":"Six changes, six different sets of gates","kind":"content","session":1,"hash":"7ab3d7a4","md":"#### [day4#gates-six] Six changes, six different sets of gates\n\n*Lab 4.1 result*\n\n| Change | Tier | Gates |\n| --- | --- | --- |\n| CH-1 prompt | 1 | regression, subgroup, adversarial |\n| CH-2 model | 1 | capability, regression, adversarial, subgroup, human review, cost and latency |\n| CH-3 retrieval | 1 | capability, regression, subgroup (exception asked), source freshness |\n| CH-4 tool | 2 | regression, adversarial, permission review |\n| CH-5 provider | 1 | regression, data protection review, latency |\n| CH-6 model | 2 | capability, regression, adversarial, cost and latency |","notes":"CH-2 and CH-6 are the same class at different tiers: human review is required only at Tier 1. CH-6 also drops the language slices, by Day 1's rule: Raqeeb serves no text. CH-4 is Tier 2 but its tool can change a database: the permission review is the gate that matters most, and it is not an evaluation at all.","minutes":null,"lo":["LO4"]},{"id":"provider-change","n":8,"title":"A provider change can leave quality alone and still need the data protection officer","kind":"content","session":1,"hash":"616fc675","md":"#### [day4#provider-change] A provider change can leave quality alone and still need the data protection officer\n\n*Same model, same prompt*\n\n- \"The same model\" elsewhere can differ in version, quantisation, defaults and limits: one **regression run** shows whether anything moved\n- Customers' complaints would be processed outside the Kingdom: under the Personal Data Protection Law that transfer has **its own conditions**\n- So the data protection officer signs CH-5, alongside the tier's signers\n\n- **Not the office's call.** The evaluation office reports what it measured. Whether a transfer is lawful is the data protection officer's decision.","notes":"Do not turn this into a legal lesson; the point is that a gate list includes non-evaluation checks with their own owners. Participants who work under the Personal Data Protection Law already know the transfer rules apply; the evaluation programme must route the change to whoever decides them.","minutes":null,"lo":["LO4"]},{"id":"exception","n":9,"title":"An exception has an owner, a control, an expiry and a follow-up","kind":"content","session":1,"hash":"746bb320","md":"#### [day4#exception] An exception has an owner, a control, an expiry and a follow-up\n\n*When a gate is skipped*\n\n| CH-3: skip the subgroup evaluation |  |\n| --- | --- |\n| Why grant it | the old index gives customers the old tariff today (INC-2611) |\n| Owner | Director of customer channels |\n| Compensating control | the INC-2611 regression cases pass first; Arabic billing graded daily until the follow-up |\n| Expires | 2026-11-15: requested 1 November, at most 14 days at Tier 1 |\n| Follow-up | the subgroup evaluation before expiry, or roll back with a tariff override |\n| Signed by | system owner, head of the evaluation office, chief risk officer |","notes":"An exception without an expiry becomes the policy. Ask what the board should do if the director of customer channels asks for two more weeks: first ask whether the follow-up ran. The answer is in the lab's check-yourself.","minutes":null,"lo":["LO4"]},{"id":"checkpoint-1","n":10,"title":"A provider region change","kind":"quiz","session":1,"hash":"d62bd121","md":"#### [day4#checkpoint-1] A provider region change\n\n*Checkpoint*\n\n**Question:** Fariz's vendor will serve the same model and prompt from a data centre outside the Kingdom. Fariz is Tier 1. What must the change pass before release?\n\n- A. A regression run, a latency check, and a data protection review signed by the data protection officer\n- B. The full Tier 1 suite, with human review\n- C. Nothing: the model and prompt are unchanged\n- D. Only a latency check","notes":"Answer: A. B is the safe-looking answer that wastes a week of evaluation; ask what in the full suite could detect a data transfer problem: nothing.","minutes":null,"lo":["LO4"]},{"id":"lab-4-1","n":11,"title":"Six changes, their gates and one exception","kind":"lab","session":1,"hash":"7dbc88aa","md":"#### [day4#lab-4-1] Six changes, their gates and one exception\n\nLab 4.1 · 25 min\n\nClassify six proposed changes to Wadi Noor systems, set the gates each one triggers at its tier, and decide the expiry and follow-up of the one exception requested.\n\n[D4_1_change_classes.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D4_1_change_classes.ipynb)\n\n- [ ] Read the six proposals (3 min)\n- [ ] Classify each change (5 min)\n- [ ] Gates per class and tier (7 min)\n- [ ] The exception and its expiry (6 min)\n- [ ] The sign-off table (4 min)\n- [ ] ✱ Stretch: A change that belongs to two classes","notes":"Usual problems: classifying CH-6 as \"none\"; giving CH-1 the capability suite; an exception with \"until the vendor fixes it\" as expiry; forgetting the extra signer for the provider. The policy file is supplied: the exercise is applying it, not inventing it. Fast finishers: the stretch, a change of two classes.","minutes":null,"lo":[]},{"id":"s2","n":12,"title":"Monitoring that feeds the suite","kind":"section","session":2,"hash":"a09a8f04","md":"#### [day4#s2] Monitoring that feeds the suite\n\n*Session 2*\n\n- Design per-slice monitoring signals with thresholds and owners\n- Detect a drift in sampled production grades\n- Turn an incident into regression cases with provenance","notes":"","minutes":null,"lo":["LO5"]},{"id":"sample-and-grade","n":13,"title":"Monitoring grades a sample of real conversations every week","kind":"content","session":2,"hash":"90047525","md":"#### [day4#sample-and-grade] Monitoring grades a sample of real conversations every week\n\n*After release*\n\n- **3,000** conversations a week on Rafid\n- **120** sampled and graded by the office's model grader\n- **0.92 / 0.80** the grader's sensitivity and specificity, measured on Day 2\n\nGraded rates are compared with graded rates, so the grader's bias cancels while the grader stays the same. A new grader resets every baseline.","notes":"Ask why the office samples instead of grading all 3,000: grading costs money, and 120 a week detects the drops that matter if they are sliced well. The sample is random across the week, not the first 120.","minutes":null,"lo":["LO5"]},{"id":"overall-hides","n":14,"title":"The overall rate moves five points; one slice falls twenty","kind":"content","session":2,"hash":"0577cc77","md":"#### [day4#overall-hides] The overall rate moves five points; one slice falls twenty\n\n*Lab 4.2, step 1*\n\n| Graded pass rate | Weeks 1 to 4 | Week 6 | Week 7 |\n| --- | --- | --- | --- |\n| Overall (120 a week) | 0.79 | 0.74 | 0.79 |\n| Arabic billing (about 30 a week) | 0.81 | 0.61 | 0.55 |\n| English billing | 0.83 | 0.77 | 0.85 |\n\nSynthetic traces. The tariff changed on 12 October, the first day of week 6.","notes":"Week 7's overall rate is back at its baseline while Arabic billing is at its worst. A dashboard with one line would have been green for the whole incident. English billing is fine because the English answers came from the new edition; the root cause was the index holding both.","minutes":null,"lo":["LO5"]},{"id":"alert-rule","n":15,"title":"Alert when a slice drops far and the drop is unlikely to be noise","kind":"content","session":2,"hash":"1bf515f4","md":"#### [day4#alert-rule] Alert when a slice drops far and the drop is unlikely to be noise\n\n*Lab 4.2, step 2*\n\n```python\n# file: alert rule\nbase = slice_rate(weeks 1..4)\nk, n = passes(week), graded(week)\nalert = (n >= 15\n         and k / n \u003c base - 0.12\n         and binom.cdf(k, n, base) \u003c 0.02)\n```\n\n- The drop alone fires on small samples by chance\n- The probability alone fires on tiny changes in big slices\n- Together: Arabic billing in **week 6** (0.61, n 41) and **week 7** (0.55, n 22); nothing else","notes":"INC-2611 was opened on 19 October, the first day of week 7, from customer complaints. The rule would have fired on the week-6 sample, a week earlier, before any bill dispute. That is the argument for the monitoring budget.","minutes":null,"lo":["LO5"]},{"id":"monitoring-plan","n":16,"title":"Every signal has a threshold, an owner and an action","kind":"content","session":2,"hash":"d8386f4a","md":"#### [day4#monitoring-plan] Every signal has a threshold, an owner and an action\n\n*Lab 4.2, step 3*\n\n| Signal | Threshold | Owner |\n| --- | --- | --- |\n| Graded pass rate per language and intent | the alert rule | Head of the evaluation office |\n| Grader agreement with people, 20 a week | outside the Day 2 interval | Evaluation analyst |\n| Regression suite on every change | any case that passed now fails | Platform engineer |\n| Source freshness of the index | any document older than its edition | Director of customer channels |\n\nService objectives, burn-rate alerts, canary releases and rollback are taught in AE-403.","notes":"A signal without an owner is a chart. Ask the room what the head of the evaluation office does on Monday morning when the alert fires: the action column in the lab says open an incident with the system owner within a working day and sample 40 more chats in the slice.","minutes":null,"lo":["LO5"]},{"id":"incident-to-cases","n":17,"title":"An incident becomes regression cases with provenance","kind":"content","session":2,"hash":"5b67a9a3","md":"#### [day4#incident-to-cases] An incident becomes regression cases with provenance\n\n*Lab 4.2, step 4*\n\n```json\n// file: rafid_regression_v8.jsonl\n{\"id\": \"RC-0121\", \"language\": \"ar\", \"input\": \"كم حد الشريحة الأولى للمياه بعد التعديل؟\",\n \"must_include\": [\"10\"], \"must_not_include\": [\"15\"], \"provenance\": \"INC-2611 example 1\"}\n{\"id\": \"RC-0123\", \"language\": \"en\", \"input\": \"Did the first water tier change in October?\",\n \"must_include\": [\"10\"], \"must_not_include\": [\"15\"], \"provenance\": \"INC-2611 example 3\"}\n```\n\nBoth languages, and the case that needs reasoning: \"I used 12 cubic metres; am I in the first tier?\"","notes":"Provenance answers \"why is this case here?\" a year later, when someone wants to delete it. Three cases is the minimum: one per example in the incident, covering each language.","minutes":null,"lo":["LO5"]},{"id":"stale-case","n":18,"title":"The suite already held a case that protected the incident","kind":"content","session":2,"hash":"378a0c8d","md":"#### [day4#stale-case] The suite already held a case that protected the incident\n\n*Lab 4.2, step 5*\n\n- **RC-0087, from golden set v2.** \"How much water is in the first tier?\" must include **15**. Right when written; since 12 October it fails every correct answer and passes every wrong one.\n\n- Merge checks: unique ids, no duplicate inputs, a provenance on every case\n- And: **no case contradicts the change** that caused the incident\n- Facts in a suite have editions: a tariff change triggers a review of every case that mentions the tariff","notes":"This is the most important slide of the session. Suites rot silently; the source-freshness signal in the plan is the guard. Ask how many cases in their own suites encode a fact that has an edition: prices, policies, dates.","minutes":null,"lo":["LO5"]},{"id":"checkpoint-2","n":19,"title":"A drop the overall rate hides","kind":"quiz","session":2,"hash":"8966aed8","md":"#### [day4#checkpoint-2] A drop the overall rate hides\n\n*Checkpoint*\n\n**Question:** The overall graded pass rate this week is 0.74 against a usual 0.79, within its week-to-week range. Arabic billing, about 40 graded chats, is at 0.61 against 0.81. What does the monitoring plan do?\n\n- A. Nothing: the overall rate is within its usual range\n- B. Mark the dashboard amber and wait another week\n- C. Replace the grader, since its error rates may explain the drop\n- D. The slice alert fires; its owner opens an incident and samples more chats in that slice","notes":"Answer: D. C is subtle: grader drift is a real risk, which is why the plan has its own signal for it, but it is checked against people, not assumed.","minutes":null,"lo":["LO5"]},{"id":"lab-4-2","n":20,"title":"A drift and three regression cases","kind":"lab","session":2,"hash":"dc6834c8","md":"#### [day4#lab-4-2] A drift and three regression cases\n\nLab 4.2 · 25 min\n\nDetect the seeded drift in eight weeks of sampled and graded Rafid traffic, write a monitoring plan with owners, and turn incident INC-2611 into three regression cases merged into the suite.\n\n[D4_2_drift_regression.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D4_2_drift_regression.ipynb)\n\n- [ ] Weekly grades per slice (5 min)\n- [ ] An alert rule and the week it fires (6 min)\n- [ ] The monitoring plan with owners (5 min)\n- [ ] Three regression cases from INC-2611 (6 min)\n- [ ] Merge into the suite, with checks (3 min)\n- [ ] ✱ Stretch: Re-grade ten sampled traces with the grader","notes":"Usual problems: computing the baseline on all eight weeks (the drift lowers it); alerting on the overall rate; a binomial test with the slice's week rate as p; merging without spotting RC-0087. The stretch calls a model: with a free key it goes to the hosted grader, otherwise the stand-in; ten calls fit within free limits. The Arabic text displays right to left in the notebook; nothing to fix.","minutes":null,"lo":[]},{"id":"s3","n":21,"title":"Scorecards with uncertainty","kind":"section","session":3,"hash":"be246e86","md":"#### [day4#s3] Scorecards with uncertainty\n\n*Session 3*\n\n- Report a release result with intervals by language and customer group\n- State residual risk and the limits of an evaluation in plain words\n- Compute cost per successful task alongside quality","notes":"","minutes":null,"lo":["LO6"]},{"id":"one-page","n":22,"title":"A scorecard fits on one page and leads with the decision","kind":"content","session":3,"hash":"f53d68a8","md":"#### [day4#one-page] A scorecard fits on one page and leads with the decision\n\n*What the board reads*\n\n- **1 · Decision and change.** What the criteria give, what changed, the tier, the owner, the evaluation in one line.\n- **2 · Results.** Overall, by language, by language and customer group, each with its interval.\n- **3 · Cost, risk, limits.** Cost per successful task, residual risk in plain words, the condition, what was not tested.","notes":"The board meets for an hour and reads several releases. If the decision is on page two, it is not read. Every number on the page comes from the cells of the analysis, never typed from memory.","minutes":null,"lo":["LO6"]},{"id":"results-table","n":23,"title":"Better overall and in English; unclear for one Arabic group","kind":"content","session":3,"hash":"5b906933","md":"#### [day4#results-table] Better overall and in English; unclear for one Arabic group\n\n*Rafid 3.2, from Model Q to Model P*\n\n| Slice | Items | Change, points | 95% interval |\n| --- | --- | --- | --- |\n| All | 600 | +3.2 | +0.8 to +5.3 |\n| Arabic | 345 | +0.3 | −2.8 to +3.5 |\n| English | 255 | +7.1 | +4.0 to +10.3 |\n| Arabic, priority care | 53 | −6.3 | −15.2 to +2.1 |\n| English, priority care | 35 | +7.6 | −2.7 to +19.4 |\n\nFrom the board's scorecard; synthetic items, three samples each, paired, resampling 100 documents.","notes":"The full page has all six language-and-group slices; the four others are on the handout. Participants' own runs differ by a few tenths in the bounds (different bootstrap draws); the estimates match.","minutes":null,"lo":["LO6"]},{"id":"criteria-verdict","n":24,"title":"The criteria fixed in October say: ship with a condition","kind":"content","session":3,"hash":"757dc4d9","md":"#### [day4#criteria-verdict] The criteria fixed in October say: ship with a condition\n\n*Lab 4.3, step 3*\n\n- **B1 · all.** Lower bound +0.8 above −3: pass.\n- **B2 · Arabic.** Lower bound −2.8 above −4: pass.\n- **A2 · group slices.** Arabic priority care: a loss whose lower bound is below −4. Flagged.\n\n> **A2 is advisory with a price.** A flagged slice ships only with a condition for it, signed by the system owner and the chief risk officer.","notes":"Point out that A2 flags only slices with an estimated loss: Arabic commercial has a lower bound of −5.3 too, but its estimate is a gain of 0.4; flagging it would block on width alone.","minutes":null,"lo":["LO6"]},{"id":"cost-per-success","n":25,"title":"What the utility buys is a correct answer","kind":"content","session":3,"hash":"9eac052f","md":"#### [day4#cost-per-success] What the utility buys is a correct answer\n\n*Lab 4.3, step 4*\n\n|  | Pass rate | SAR per conversation | SAR per successful conversation |\n| --- | --- | --- | --- |\n| Model Q (current) | 0.783 | 0.031 | 0.040 |\n| Model P (candidate) | 0.815 | 0.024 | 0.029 |\n\nCost per successful task = cost per task ÷ pass rate. A cheaper model that answers fewer questions correctly can cost more per answer that helps.","notes":"Here both fall, which makes the case easy. Ask for the opposite case: a model 30% cheaper whose pass rate falls from 0.80 to 0.55 costs more per success. Agentic systems make this sharper, because failed attempts also cost tokens.","minutes":null,"lo":["LO6"]},{"id":"residual-risk","n":26,"title":"Residual risk names who may be harmed, how much, and how sure we are","kind":"content","session":3,"hash":"ec956197","md":"#### [day4#residual-risk] Residual risk names who may be harmed, how much, and how sure we are\n\n*In plain words*\n\n- **Residual risk.** Arabic-speaking priority-care customers may get more wrong answers. The interval runs from −15.2 to +2.1 points: a drop beyond the 4-point margin cannot be ruled out, and neither can no change.\n- **Limits.** Synthetic items from the tariff book, not real chats; no voice channel; few priority-care items. The interval measures sampling noise, not the gap between the test and production.","notes":"\"Not significant\" is banned from the page: it reads as \"no effect\". Say what the interval allows at both ends. Limits are what the interval cannot tell you; a board that is not told them assumes there are none.","minutes":null,"lo":["LO6"]},{"id":"checkpoint-3","n":27,"title":"A scorecard with point estimates only","kind":"quiz","session":3,"hash":"d04b8cc0","md":"#### [day4#checkpoint-3] A scorecard with point estimates only\n\n*Checkpoint*\n\n**Question:** A draft scorecard reads: \"All +3.2, Arabic +0.3, English +7.1, Arabic priority care −6.3.\" What is the most important thing to add before it reaches the board?\n\n- A. More decimals, for precision\n- B. The interval and item count of every row, so the board sees that −6.3 rests on 53 items and could be anything from −15.2 to +2.1\n- C. Drop the priority-care row, since it is not significant\n- D. A paragraph on the bootstrap method","notes":"Answer: B. C is the most dangerous: it is how residual risk disappears from board papers.","minutes":null,"lo":["LO6"]},{"id":"lab-4-3","n":28,"title":"A one-page scorecard","kind":"lab","session":3,"hash":"55b9c0b5","md":"#### [day4#lab-4-3] A one-page scorecard\n\nLab 4.3 · 25 min\n\nBuild the one-page scorecard of the Rafid 3.2 model upgrade: paired intervals by language and customer group, the criteria verdict, residual risk, cost per task and the limits of the evaluation.\n\n[D4_3_scorecard.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D4_3_scorecard.ipynb)\n\n- [ ] The release and its criteria (3 min)\n- [ ] Intervals overall and by slice (7 min)\n- [ ] The criteria verdict (4 min)\n- [ ] Cost per task and per successful task (4 min)\n- [ ] Residual risk, limits and the page (7 min)\n- [ ] ✱ Stretch: The same page for a reader on a phone","notes":"Usual problems: averaging all samples instead of item means before differencing; resampling items instead of documents; flagging every slice whose interval crosses −4; a page of 60 lines. The condition is the participant's to write; the lab's is one defensible choice. Lab 4.4 starts from the board's scorecard, so nobody is blocked by an unfinished page.","minutes":null,"lo":[]},{"id":"s4","n":29,"title":"Briefing a release board","kind":"section","session":4,"hash":"7ad7b120","md":"#### [day4#s4] Briefing a release board\n\n*Session 4*\n\n- Structure a five-minute release briefing around a decision\n- Trace every number in a briefing to the scorecard\n- Answer a board challenge with evidence and a condition","notes":"","minutes":null,"lo":["LO6"]},{"id":"five-minutes","n":30,"title":"Five minutes, in the order a board decides","kind":"content","session":4,"hash":"efe5b389","md":"#### [day4#five-minutes] Five minutes, in the order a board decides\n\n*The structure*\n\n1. **Decision** what you ask them to approve\n2. **Evidence** what was measured, on what\n3. **Uncertainty** the intervals that matter\n4. **Risk and cost** who, how much, how sure; per success\n5. **Conditions** what protects whom, until when","notes":"Start with the decision: the board then hears the evidence as reasons for or against it. Five minutes at about 130 words a minute is 650 words; the solution's briefing is 370, which leaves time to breathe and to point at the page.","minutes":null,"lo":["LO6"]},{"id":"saying-intervals","n":31,"title":"Say what an interval allows at both ends","kind":"content","session":4,"hash":"187160c9","md":"#### [day4#saying-intervals] Say what an interval allows at both ends\n\n*Out loud*\n\n- **Avoid.** \"Priority care is down 6.3 points, but it's not statistically significant.\"\n- **Say.** \"We have only 53 items for them. The result is somewhere between a drop of 15 points and a gain of 2. We cannot say they are worse off, and we cannot rule out that they are much worse off.\"","notes":"Have two participants say the \"avoid\" and the \"say\" versions aloud and ask the room which one a chief risk officer can act on. Rounding in speech is fine when the page holds the exact numbers.","minutes":null,"lo":["LO6"]},{"id":"number-trace","n":32,"title":"Every number said must be on the page the board holds","kind":"content","session":4,"hash":"1fe16f84","md":"#### [day4#number-trace] Every number said must be on the page the board holds\n\n*Lab 4.4, step 3*\n\n```python\n# file: trace\nuntraced(briefing, scorecard)\n# ['547']\n```\n\n\"Take the gain for the 547 other items' worth of customers.\" It is 600 minus 53, so it looked safe. It is not on the page, and it says nothing about customers: items are test questions, not people. Drop it; do not add it to the page.","notes":"The check is crude on purpose: numbers without signs, compared as strings. It catches the derived number that sounds authoritative and nobody can check. A number said in a board meeting goes into the minutes.","minutes":null,"lo":["LO6"]},{"id":"challenges","n":33,"title":"Answer a challenge: agree with what is true, give the number, end on the condition","kind":"content","session":4,"hash":"063f7237","md":"#### [day4#challenges] Answer a challenge: agree with what is true, give the number, end on the condition\n\n*Lab 4.4, step 4*\n\n**Data protection officer:** Priority-care customers are the most vulnerable. Is any drop for them acceptable?\n\n**Analyst:** No drop is acceptable without evidence, and that is why we do not ask you to accept one. The estimate is −6.3, the interval −15.2 to +2.1. Under the condition they keep the current model until 150 more items are evaluated.","notes":"The other challenge, from the chief risk officer: \"why not wait for more data?\" A good answer says waiting has a cost for everyone else (+3.2 points, interval clear of zero) and the condition gets both. Under a minute each; the lab checks 120 words or fewer.","minutes":null,"lo":["LO6"]},{"id":"checkpoint-4","n":34,"title":"\"Why not wait for more data?\"","kind":"quiz","session":4,"hash":"5b2e711f","md":"#### [day4#checkpoint-4] \"Why not wait for more data?\"\n\n*Checkpoint*\n\n**Question:** The chair asks why Rafid 3.2 should not wait until the Arabic priority-care slice has more items. Which answer serves the board best?\n\n- A. \"The overall result is clear, so the slice does not matter.\"\n- B. \"You are right; we will come back next quarter.\"\n- C. \"Waiting holds back +3.2 points for everyone; the condition keeps that group on the current model while we collect 150 more items.\"\n- D. \"The bootstrap resamples documents, so the interval is conservative.\"","notes":"Answer: C. B is tempting in a real room; it costs every other customer the gain for a question that a condition can answer.","minutes":null,"lo":["LO6"]},{"id":"lab-4-4","n":35,"title":"Five minutes before the board","kind":"lab","session":4,"hash":"443efe0c","md":"#### [day4#lab-4-4] Five minutes before the board\n\nLab 4.4 · 25 min\n\nPresent the Rafid 3.2 upgrade in five minutes to a mock board: a briefing whose every number traces to the scorecard, a recommendation with conditions, and answers to two challenges.\n\n[D4_4_board_briefing.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D4_4_board_briefing.ipynb)\n\n- [ ] Read the scorecard and the two challenges (3 min)\n- [ ] Write the briefing (8 min)\n- [ ] Check its length and its numbers (4 min)\n- [ ] Answer the two challenges (5 min)\n- [ ] Present to the board (5 min)\n- [ ] ✱ Stretch: Brief the same decision for the customer channels team","notes":"Steps 2 and 4 are AI-off: the briefing is spoken by the participant. Run step 5 in groups of four: one briefs, two play the board with the challenge cards, one times and notes every number not on the page. Rotate so everyone briefs once. Usual problems: starting with the method; reading the table aloud row by row; answering a challenge with the bootstrap.","minutes":null,"lo":[]},{"id":"wrap-up","n":36,"title":"Three things to keep","kind":"content","session":4,"hash":"5bcc764e","md":"#### [day4#wrap-up] Three things to keep\n\n*Day 4 · wrap-up*\n\n- **Gates follow the change.** Class times tier, plus the class's own checks; exceptions expire.\n- **Monitoring feeds the suite.** Slices, an alert rule with owners, and incidents turned into cases; stale cases removed.\n- **One page, five minutes.** Decision first, intervals at both ends, every number on the page.","notes":"Four days in one line: inventory and tiers, the statistics that make a number honest, criteria tested on history, and the page and briefing that carry it to a decision. Ask each participant to name the system they will use for the capstone before they leave.","minutes":null,"lo":[]},{"id":"next","n":37,"title":"Capstone: your evaluation programme, defended","kind":"content","session":4,"hash":"1b200434","md":"#### [day4#next] Capstone: your evaluation programme, defended\n\n*Next*\n\nBefore the capstone: your repository with the tiering and evidence matrix, the analysis notebook, the criteria with their back-test, the monitoring plan and the one-page scorecard. On the day: a ten-minute briefing, then ten minutes with a release candidate the panel brings.","notes":"Participants without a system from work use Wadi Noor. Remind them the panel's candidate comes as item-level results in the same format as Rafid's, so their analysis notebook should run on a new file without edits. Unfinished labs can be finished at home; the solutions are in labs/solutions.","minutes":null,"lo":[]}],"activities":[{"id":"review-day3-q1","slide":"review-day3","type":"single","prompt":"Applied to eight past candidates, Rafid's criteria would have blocked both that caused incidents, and one harmless greeting change. What do you report about the criteria?","options":[{"key":"A","text":"They work: both incidents would have been stopped"},{"key":"B","text":"They fail: one candidate in eight was wrongly blocked"},{"key":"C","text":"Two right blocks and one false block, with its cause (the noise floor) and a fix"},{"key":"D","text":"Nothing until all eight outcomes are known"}],"correct":[2],"explanation":"A gate is judged on false passes and false blocks together, and a false block is explained, not just counted.","misconceptions":["Judges a gate on one kind of error and ignores the cost of false blocks","Throws away criteria that caught both incidents because of one fixable false block","","Waits for an outcome that can never come: a candidate that never shipped stays unknown, and the other seven already judge the criteria"],"lo":["LO4"]},{"id":"checkpoint-1-q1","slide":"checkpoint-1","type":"single","prompt":"Fariz's vendor will serve the same model and prompt from a data centre outside the Kingdom. Fariz is Tier 1. What must the change pass before release?","options":[{"key":"A","text":"A regression run, a latency check, and a data protection review signed by the data protection officer"},{"key":"B","text":"The full Tier 1 suite, with human review"},{"key":"C","text":"Nothing: the model and prompt are unchanged"},{"key":"D","text":"Only a latency check"}],"correct":[0],"explanation":"The class decides what can break: a provider can shift behaviour slightly and move personal data. The gates follow.","misconceptions":["","Treats the change as a model change; nothing about the model's knowledge moved","Misses that the same model served elsewhere can still behave differently","Leaves out the quality check and the decision that is not the office's to make"],"lo":["LO4"]},{"id":"checkpoint-2-q1","slide":"checkpoint-2","type":"single","prompt":"The overall graded pass rate this week is 0.74 against a usual 0.79, within its week-to-week range. Arabic billing, about 40 graded chats, is at 0.61 against 0.81. What does the monitoring plan do?","options":[{"key":"A","text":"Nothing: the overall rate is within its usual range"},{"key":"B","text":"Mark the dashboard amber and wait another week"},{"key":"C","text":"Replace the grader, since its error rates may explain the drop"},{"key":"D","text":"The slice alert fires; its owner opens an incident and samples more chats in that slice"}],"correct":[3],"explanation":"A twenty-point fall on 41 chats is both large and unlikely under the baseline: the rule fires, and the plan names who acts.","misconceptions":["Lets the overall rate speak for slices it averages away","Acts on the slice but without the owner and action that make the alert useful","Changes the grader in the middle of an incident, which resets every baseline",""],"lo":["LO5"]},{"id":"checkpoint-3-q1","slide":"checkpoint-3","type":"single","prompt":"A draft scorecard reads: \"All +3.2, Arabic +0.3, English +7.1, Arabic priority care −6.3.\" What is the most important thing to add before it reaches the board?","options":[{"key":"A","text":"More decimals, for precision"},{"key":"B","text":"The interval and item count of every row, so the board sees that −6.3 rests on 53 items and could be anything from −15.2 to +2.1"},{"key":"C","text":"Drop the priority-care row, since it is not significant"},{"key":"D","text":"A paragraph on the bootstrap method"}],"correct":[1],"explanation":"Without intervals, −6.3 reads as a finding and +3.2 as a guarantee. The width is the information the decision turns on.","misconceptions":["Adds detail without saying how uncertain any number is","","Hides the one result the board most needs to weigh","Turns a decision document into a methods appendix"],"lo":["LO6"]},{"id":"checkpoint-4-q1","slide":"checkpoint-4","type":"single","prompt":"The chair asks why Rafid 3.2 should not wait until the Arabic priority-care slice has more items. Which answer serves the board best?","options":[{"key":"A","text":"\"The overall result is clear, so the slice does not matter.\""},{"key":"B","text":"\"You are right; we will come back next quarter.\""},{"key":"C","text":"\"Waiting holds back +3.2 points for everyone; the condition keeps that group on the current model while we collect 150 more items.\""},{"key":"D","text":"\"The bootstrap resamples documents, so the interval is conservative.\""}],"correct":[2],"explanation":"It agrees with what is true in the challenge, gives the number on the page, and ends on a condition the board can sign.","misconceptions":["Dismisses an uncertainty the scorecard itself shows","Agrees without weighing the gain everyone else would lose","","Answers with method instead of the decision the question is about"],"lo":["LO6"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day4.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

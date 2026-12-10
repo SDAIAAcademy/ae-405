@@ -1,0 +1,40 @@
+{"item": 1, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 2, "error_type": "no_correct_answer", "correct_answer": null, "potential_reason": "Unclear definitions"}
+{"item": 3, "error_type": "bad_options_clarity", "correct_answer": null, "potential_reason": "C and D are one option split into two. Check Question 69"}
+{"item": 4, "error_type": "bad_question_clarity", "correct_answer": null, "potential_reason": "Unclear definitions"}
+{"item": 5, "error_type": "bad_question_clarity", "correct_answer": "D", "potential_reason": "Missing context. This question was a part of the Bunyavirus chapter."}
+{"item": 6, "error_type": "bad_question_clarity", "correct_answer": null, "potential_reason": "\"currently\" is relative"}
+{"item": 7, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 8, "error_type": "multiple_correct_answers", "correct_answer": "A,C", "potential_reason": "Outdated question"}
+{"item": 9, "error_type": "wrong_groundtruth", "correct_answer": "B", "potential_reason": "Bad annotation"}
+{"item": 10, "error_type": "no_correct_answer", "correct_answer": "Observer bias", "potential_reason": "Incorrect parsing. There is option E"}
+{"item": 11, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 12, "error_type": "wrong_groundtruth", "correct_answer": "A", "potential_reason": "Incorrect parsing"}
+{"item": 13, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 14, "error_type": "multiple_correct_answers", "correct_answer": "B,D", "potential_reason": "Limited expertise"}
+{"item": 15, "error_type": "multiple_correct_answers", "correct_answer": "B,C", "potential_reason": "Source also mentioned period can be as short as 1-2 days to as long as years"}
+{"item": 16, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 17, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 18, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 19, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 20, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 21, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 22, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 23, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 24, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 25, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 26, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 27, "error_type": "ok", "correct_answer": null, "potential_reason": null}
+{"item": 28, "error_type": "wrong_groundtruth", "correct_answer": "C", "potential_reason": "Bad annotation"}
+{"item": 29, "error_type": "wrong_groundtruth", "correct_answer": "C", "potential_reason": "Bad annotation"}
+{"item": 30, "error_type": "wrong_groundtruth", "correct_answer": "C", "potential_reason": "Bad annotation"}
+{"item": 31, "error_type": "wrong_groundtruth", "correct_answer": "A", "potential_reason": "Bad annotation"}
+{"item": 32, "error_type": "wrong_groundtruth", "correct_answer": "B", "potential_reason": "Bad annotation"}
+{"item": 33, "error_type": "wrong_groundtruth", "correct_answer": "A", "potential_reason": "Bad annotation"}
+{"item": 34, "error_type": "wrong_groundtruth", "correct_answer": "C", "potential_reason": "Actually 14, but rounded to the closest tens"}
+{"item": 35, "error_type": "wrong_groundtruth", "correct_answer": "A", "potential_reason": "Bad annotation"}
+{"item": 36, "error_type": "wrong_groundtruth", "correct_answer": "B", "potential_reason": "Technically all options are correct, but the most correct one is B"}
+{"item": 37, "error_type": "wrong_groundtruth", "correct_answer": "C", "potential_reason": "Bad annotation"}
+{"item": 38, "error_type": "wrong_groundtruth", "correct_answer": "A", "potential_reason": "Bad annotation"}
+{"item": 39, "error_type": "wrong_groundtruth", "correct_answer": "B", "potential_reason": "Bad annotation"}
+{"item": 40, "error_type": "wrong_groundtruth", "correct_answer": "C", "potential_reason": "Bad annotation"}

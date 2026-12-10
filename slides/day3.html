@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 · Benchmarks and release criteria · Evaluation Programmes and Release Decisions</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day3.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Evaluation Programmes and Release Decisions" data-track="ai-engineering" data-day="Day 3">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Evaluation Programmes and Release Decisions</div>
+  <h1>Benchmarks and release criteria</h1>
+  <p class="lead mt">Day 3: Audit a public benchmark and its harness before it informs a choice, then write and back-test release criteria</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>4 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>AE-405</span></div>
+  <aside class="notes"><p>Open with a vendor slide you invent on the spot: "Our model scores 85% on MMLU." Ask what the room would need to know before that number influences a choice for Rafid. Collect answers on the board; by the end of session 2 every one of them has a name.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Benchmarks and release criteria</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Auditing a public benchmark</b><small>Before a public benchmark informs a choice: does it measure the decision, are its labels right, has the model seen it</small></div></div><div class="item"><div><b>Session 2 · Harness and budget effects</b><small>Templates, answer extraction and token budgets move scores and rankings; a result names its harness</small></div></div><div class="item"><div><b>Session 3 · Writing release criteria</b><small>Blocking and advisory checks, non-inferiority margins on interval bounds, and a floor for the class that matters most</small></div></div><div class="item"><div><b>Session 4 · Back-testing criteria</b><small>Back-test criteria on past candidates: which would have shipped, which incidents they would have stopped, and the noise floor</small></div></div></div>
+  <aside class="notes"><p>Morning: claims from outside (a public benchmark, a harness). Afternoon: Wadi Noor's own gate, written before results and tested on history. LO3 and LO4.</p></aside>
+</section>
+
+<section class="slide" id="review-day2" data-label="Review" data-lo="LO1" data-n="3">
+  <div class="kicker">Review of Day 2</div>
+  <h2>Which interval goes to the board?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="review-day2-q1">
+    <p class="lead">Rafid's suite: 420 items from 60 documents, five samples each, graded by a model grader with measured error. Which interval for the Arabic pass rate belongs in the report?</p>
+    <div class="opts">
+      <div class="opt" data-why="Counts 2,100 samples as independent results and ignores both the documents and the grader" data-k="A">The naive interval on all samples</div>
+      <div class="opt" data-ok data-k="B">Grader-corrected, resampling documents and the calibration set</div>
+      <div class="opt" data-why="Corrects the grader but treats its error rates as exact, so the interval is too narrow" data-k="C">Grader-corrected, resampling documents only</div>
+      <div class="opt" data-why="Accounts for documents but reports the grader's biased verdicts as the pass rate" data-k="D">Clustered by document, on the grader's verdicts</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Three sources of uncertainty were measured: which items, asking again, and the grader. The reported interval carries all of them.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Two minutes. This is the statistics criterion of the capstone in one question.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Auditing a public benchmark</h1>
+  <ul class="bullets outcomes"><li>Judge whether a benchmark measures what a decision needs</li><li>Estimate a benchmark's label-error rate with an interval</li><li>Recognise contamination signals in item-level results</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="audit-questions" data-label="Four questions" data-lo="LO3" data-n="5" data-session="1">
+  <div class="kicker">Before a benchmark informs a choice</div>
+  <h2>Four questions an audit answers</h2>
+  <div class="cols cols-2 gap-s">
+    <div class="card c-teal"><h4>Construct</h4><p class="small mb0">Does it measure what this decision needs?</p></div>
+    <div class="card c-coral"><h4>Labels</h4><p class="small mb0">Are its answer keys right, and its questions answerable?</p></div>
+    <div class="card c-purple"><h4>Contamination</h4><p class="small mb0">Has the model already seen the items, or does it recognise a test?</p></div>
+    <div class="card c-cyan"><h4>Harness</h4><p class="small mb0">Would the score survive another template, extraction or budget? (Session 2)</p></div>
+  </div>
+  <aside class="notes"><p>The entry asks for all four in the audit note. Most published comparisons answer none of them. The verdict scale is three values: fit, fit with conditions, not fit for this decision. Fitness is always relative to a decision.</p></aside>
+</section>
+
+<section class="slide" id="construct-validity" data-label="Construct" data-lo="LO3" data-n="6" data-session="1">
+  <div class="kicker">Construct validity</div>
+  <h2>A benchmark measures a construct; the decision needs another one</h2>
+  <table class="t small">
+    <tr><th></th><th>MMLU virology</th><th>What Rafid's choice needs</th></tr>
+    <tr><td>Task</td><td>pick one of four options</td><td>write an answer from the tariff book</td></tr>
+    <tr><td>Language</td><td>English</td><td>Arabic and English</td></tr>
+    <tr><td>Domain</td><td>virology and epidemiology</td><td>bills, tariffs, outages, connections</td></tr>
+    <tr><td>Failure that matters</td><td>a wrong letter</td><td>a confident wrong tariff</td></tr>
+  </table>
+  <aside class="notes"><p>The audit can stop here with a verdict. The lab carries on because the label and contamination findings are what a participant meets on benchmarks that do match their construct.</p></aside>
+</section>
+
+<section class="slide" id="mmlu-redux" data-label="Label errors" data-lo="LO3" data-n="7" data-session="1">
+  <div class="kicker">Labels are claims too</div>
+  <h2>Re-annotating MMLU found errors in 57% of the virology questions</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat center"><div class="big">57%</div><div class="lbl">of MMLU's virology questions with an error, in the MMLU-Redux re-annotation; about 6.5% across all subjects</div></div>
+    <ul class="bullets small">
+      <li>Wrong answer key</li>
+      <li>Unclear question or options</li>
+      <li>More than one right option, or none</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Gema and colleagues re-annotated 5,700 questions, 100 per subject, as MMLU-Redux; the dataset is published under CC BY 4.0, which is why the course can ship a slice of it. Virology is the worst subject they found, which is why the lab uses it: the audit's findings are large enough to see in 40 items.</p><p>Sources: Gema et al., Are We Done with MMLU? (2024); MMLU-Redux 2.0 dataset.</p></aside>
+</section>
+
+<section class="slide" id="slice-error-rate" data-label="The slice" data-lo="LO3" data-n="8" data-session="1">
+  <div class="kicker">Lab 3.1 result</div>
+  <h2>24 of 40 items have a problem: 60%, between 45% and 74%</h2>
+  <div class="bars">
+    <div class="row"><span>Wrong key</span><div class="bar c-coral" style="--w:100%"></div><span class="val">15</span></div>
+    <div class="row"><span>Unclear question</span><div class="bar c-purple" style="--w:20%"></div><span class="val">3</span></div>
+    <div class="row"><span>Several right options</span><div class="bar c-purple" style="--w:20%"></div><span class="val">3</span></div>
+    <div class="row"><span>No right option</span><div class="bar c-cyan" style="--w:13%"></div><span class="val">2</span></div>
+    <div class="row"><span>Unclear options</span><div class="bar c-cyan" style="--w:7%"></div><span class="val">1</span></div>
+  </div>
+  <p class="caption">95% Wilson interval. Forty items cannot fix the rate to a few points, but they rule out "a few bad items".</p>
+  <aside class="notes"><p>Participants flag ten items themselves before seeing the annotations. What a non-expert can catch: "all of the above" traps, two options that are one option split in two, "currently" in a question written years ago, a question that needs a missing passage. Do not show items on the slide: read one or two aloud from the notebook.</p></aside>
+</section>
+
+<section class="slide" id="ranks-flip" data-label="Ranks flip" data-lo="LO3" data-n="9" data-session="1">
+  <div class="kicker">Lab 3.1 result</div>
+  <h2>The model first on the published key is last on the clean items</h2>
+  <table class="t small">
+    <tr><th>Model</th><th class="num">All 40, published key</th><th class="num">16 clean items</th><th>Rank</th></tr>
+    <tr><td>Model P</td><td class="num">57.5%</td><td class="num">87.5%</td><td>2 → 1</td></tr>
+    <tr><td>Model Q</td><td class="num">50.0%</td><td class="num">81.3%</td><td>3 → 2</td></tr>
+    <tr class="hl"><td>Model R</td><td class="num">70.0%</td><td class="num">68.8%</td><td>1 → 3</td></tr>
+  </table>
+  <p class="caption">Three fictional models; their answers are synthetic. The items and annotations are real (MMLU-Redux).</p>
+  <aside class="notes"><p>Errors in the key do not just lower every score: a model that answers correctly loses exactly where the key is wrong, and a model that learnt the key gains there. That is why label errors reorder models. Sixteen clean items give wide intervals; the ranking flip is the finding, not the decimals.</p></aside>
+</section>
+
+<section class="slide" id="contamination-signals" data-label="Contamination" data-lo="LO3" data-n="10" data-session="1">
+  <div class="kicker">Has the model seen the test?</div>
+  <h2>Three signals of contamination, none proof alone</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-coral"><h4>Wrong keys reproduced</h4><p class="small mb0">On 15 items with a known wrong key, Model R picks it 60% of the time; P and Q 13%.</p></div>
+    <div class="card c-purple"><h4>Text reproduced</h4><p class="small mb0">Model R continues items word for word more than the others (overlap 0.33 against 0.20 and 0.21).</p></div>
+    <div class="card c-cyan"><h4>Public provenance</h4><p class="small mb0">Items come from a textbook and published exam papers, all on the open web for years.</p></div>
+  </div>
+  <aside class="notes"><p>Related: models can often tell an evaluation transcript from real use (Needham and colleagues report areas under the curve up to 0.83 for one model, against 0.92 for people). A model that recognises a test may behave differently on it, which is another reason a public score is weak evidence about production.</p><p>Sources: Needham et al., Large Language Models Often Know When They Are Being Evaluated (2025).</p></aside>
+</section>
+
+<section class="slide" id="audit-note" data-label="Audit note" data-lo="LO3" data-n="11" data-session="1">
+  <div class="kicker">The output of an audit</div>
+  <h2>An audit note ends in a verdict for one decision</h2>
+  <pre class="code s" data-file="audit_note.json"><code class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;benchmark&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MMLU virology, 40-item slice of MMLU-Redux 2.0&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;construct&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;English multiple-choice recall; Rafid writes Arabic and
+               English tariff answers. Does not match the decision.&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;label_error_rate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.6</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;interval&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">0.446</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0.737</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;rank_change&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Model R first on the published key, last on clean items&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;contamination&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;R reproduces known-wrong keys and item text&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;verdict&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;not fit for this decision&quot;</span><span class="hljs-punctuation">}</span></code></pre>
+  <aside class="notes"><p>The note from the solution run. The verdict scale has a middle value, "fit with conditions", for a benchmark that matches the construct but needs a corrected key or a harness fixed. The capstone asks for one audited claim in this form.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO3" data-n="12" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>A vendor's benchmark score</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="checkpoint-1-q1">
+    <p class="lead">A vendor proposes a model for Rafid because it leads a public English multiple-choice benchmark by four points. What should the audit note conclude first?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats a lead as a fact before asking whether the measure fits the decision" data-k="A">Fit, since a four-point lead is large</div>
+      <div class="opt" data-why="Fixes the key but leaves the construct mismatch untouched" data-k="B">Fit with conditions, once the label errors are corrected</div>
+      <div class="opt" data-why="Asks for more of a measure that does not match the decision" data-k="C">Run the benchmark again with more items</div>
+      <div class="opt" data-ok data-k="D">Not fit for this decision: the construct does not match Rafid's task</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> English recall in four options says little about Arabic and English tariff answers written from a document. Construct comes before labels and contamination.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Then ask what the office would run instead: Rafid's own golden set, with the paired comparison of Day 2.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-1" data-auto="lab" data-lab="3.1" data-label="Lab 3.1" data-n="13" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.1 · 25 min</div><h2>A forty-item benchmark audit</h2><p class="lead small">Inspect 40 items of a public benchmark slice (MMLU-Redux virology) for label errors, ambiguity and contamination signals, rescore three models on the clean items and write a verdict on fitness for Wadi Noor's decision.</p><a class="nb" href="../labs/D3_1_benchmark_audit.ipynb">D3_1_benchmark_audit.ipynb</a></div><ul class="checklist"><li>Read ten items and flag them <span class="min">6 min</span></li><li>The label-error rate from the re-annotation <span class="min">5 min</span></li><li>Rescore three models on clean items <span class="min">5 min</span></li><li>Contamination signals <span class="min">5 min</span></li><li>The audit note and its verdict <span class="min">4 min</span></li><li class="stretch">✱ Stretch: What the original score would say about a bilingual assistant</li></ul></div>
+  <aside class="notes"><p>Insist on step 1 before anyone opens the annotations: the judgement is the skill. Usual problems: counting "multiple correct answers" as fine; computing the clean score on all 40 items; reading the overlap signal as proof. Some items concern sensitive health topics and one public exam's framing of population groups; treat them as data to audit, which is what an auditor of a public benchmark meets.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="14">
+  <div class="kicker">Session 2</div>
+  <h1>Harness and budget effects</h1>
+  <ul class="bullets outcomes"><li>Explain how template, extraction and token budget change a score</li><li>Compute rankings per harness configuration and the rank change</li><li>Re-run one configuration to check that a provided result reproduces</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="harness-choices" data-label="Harness choices" data-lo="LO3" data-n="15" data-session="2">
+  <div class="kicker">The same model, different numbers</div>
+  <h2>A score belongs to a model and a harness together</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Template</h4><p class="small mb0">"Letter only" or "think, then Answer: X".</p></div>
+    <div class="card c-cyan"><h4>Extraction</h4><p class="small mb0">Strict format, or the last letter anywhere.</p></div>
+    <div class="card c-coral"><h4>Budget</h4><p class="small mb0">The maximum tokens before the reply is cut.</p></div>
+  </div>
+  <p class="small mt">Plus what the entry calls infrastructure: memory, time limits, concurrency, retries.</p>
+  <aside class="notes"><p>The authors of lm-evaluation-harness document cases where setup details changed results across papers and argue for publishing the full configuration. Lab 3.2 makes each effect visible on the same 40 items.</p><p>Sources: Biderman et al., Lessons from the Trenches on Reproducible Evaluation of Language Models (2024).</p></aside>
+</section>
+
+<section class="slide" id="extraction" data-label="Extraction" data-lo="LO3" data-n="16" data-session="2">
+  <div class="kicker">Lab 3.2, step 2</div>
+  <h2>Strict extraction fails a right answer written as a sentence</h2>
+  <div class="cols cols-2">
+    <div class="chat">
+      <div class="msg user"><span class="who">Harness</span>Answer with the letter of the correct option only.</div>
+      <div class="msg ai bad"><span class="who">Model Q</span>The correct answer is (B).</div>
+    </div>
+    <table class="t small">
+      <tr><th>Model Q, letter template</th><th class="num">Score</th></tr>
+      <tr><td>Strict: exactly one letter</td><td class="num">25.0%</td></tr>
+      <tr><td>Lenient: last letter anywhere</td><td class="num">50.0%</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>Neither extractor is wrong. Strict measures format compliance too, which matters when a downstream system parses the answer; lenient measures knowledge. What is wrong is comparing models scored with different ones.</p></aside>
+</section>
+
+<section class="slide" id="budget-cuts" data-label="Budget" data-lo="LO3" data-n="17" data-session="2">
+  <div class="kicker">Lab 3.2, step 3</div>
+  <h2>A short budget cuts verbose models off before their answer</h2>
+  <table class="t small">
+    <tr><th>Reason template, strict</th><th class="num">1,024 tokens</th><th class="num">64 tokens</th><th class="num">Longest reply</th></tr>
+    <tr><td>Model P</td><td class="num">57.5%</td><td class="num">0.0%</td><td class="num">324 tokens</td></tr>
+    <tr><td>Model Q</td><td class="num">50.0%</td><td class="num">50.0%</td><td class="num">32 tokens</td></tr>
+    <tr><td>Model R</td><td class="num">70.0%</td><td class="num">0.0%</td><td class="num">74 tokens</td></tr>
+  </table>
+  <p class="caption">Synthetic replies of three fictional models on the 40 slice items.</p>
+  <aside class="notes"><p>The budget is a cost decision: Wadi Noor's shared harness uses 64 tokens to keep evaluation cheap. The stretch asks which budget lets every model finish, and what it costs. Reasoning models make this worse: their budget includes the thinking.</p></aside>
+</section>
+
+<section class="slide" id="rank-change" data-label="Rank change" data-lo="LO3" data-n="18" data-session="2">
+  <div class="kicker">Lab 3.2 result</div>
+  <h2>Shrink the budget and the last model becomes the first</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Vendor harness</b>reason, 1,024 tokens: R, then P, then Q</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Shared harness</b>reason, 64 tokens: Q first; P and R at zero</div>
+  </div>
+  <div class="callout warn small mt"><b>A ranking without its harness is not a result.</b> Record the configuration with every score, and report the rank change when two configurations disagree: the disagreement is the finding.</div>
+  <aside class="notes"><p>Anthropic measured the same kind of effect from infrastructure alone: on Terminal-Bench 2.0, resource configuration moved scores by up to 6 points between the least and most generous setups, more than the gaps between top models, and they advise treating leads under about 3 points with caution until configurations are published and matched.</p><p>Sources: Anthropic, Quantifying infrastructure noise in agentic coding evals (February 2026).</p></aside>
+</section>
+
+<section class="slide" id="rerun-one-cell" data-label="Re-run" data-lo="LO3" data-n="19" data-session="2">
+  <div class="kicker">Lab 3.2, step 4</div>
+  <h2>Re-run one cell: a provided result is a claim until it reproduces</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Pick the cell the decision depends on</li>
+      <li>Same items, template, budget and extractor</li>
+      <li>Compare with the provided score's interval, not its decimals</li>
+    </ul>
+    <div class="card c-teal flat"><h4>In the solution run</h4><p class="small mb0">Model Q, reason, 64 tokens: provided 50.0% (95% 35.2% to 64.8%), re-run 50.0%, by the scripted stand-in.</p></div>
+  </div>
+  <aside class="notes"><p>Say clearly what ran: in the course's own run no model key was available, so the re-run used the scripted stand-in, which replays the provided replies with seeded variation. With WN_PROVIDER=openrouter and a free key, participants send the 40 prompts to a free hosted model, and the cell becomes that model's: compare its rank with the three. Free models allow a limited number of requests a day; 40 calls fits.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO3" data-n="20" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>A model that never answers</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="checkpoint-2-q1">
+    <p class="lead">Under the shared harness (reason template, 64 tokens, strict), Model P scores 0%. At 1,024 tokens it scores 57.5%. What does the audit note say?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">P's replies are cut before "Answer:"; the 0% measures the budget, and the note records both settings</div>
+      <div class="opt" data-why="Reads a harness artefact as a capability result" data-k="B">P cannot answer virology questions</div>
+      <div class="opt" data-why="Fixes the number by changing the extractor without stating the change" data-k="C">Switch to lenient extraction and report its score as P's</div>
+      <div class="opt" data-why="Drops evidence that the shared harness disadvantages verbose models" data-k="D">Remove P from the comparison as an outlier</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The replies are truncated, not wrong. A note that names the harness for every score lets the reader see that the budget, not the model, produced the zero.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Then ask whether the shared harness should change. A 64-token budget is reasonable for Rafid in production only if Rafid's own answers are that short; for a benchmark with reasoning it measures the wrong thing.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-2" data-auto="lab" data-lab="3.2" data-label="Lab 3.2" data-n="21" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.2 · 25 min</div><h2>Harness and budget effects</h2><p class="lead small">Score provided outputs of three models under two templates and two token budgets with strict and lenient extraction, re-run one cell with the model and record how the ranking changes.</p><a class="nb" href="../labs/D3_2_harness_budget.ipynb">D3_2_harness_budget.ipynb</a></div><ul class="checklist"><li>Read the provided outputs <span class="min">3 min</span></li><li>Strict and lenient answer extraction <span class="min">6 min</span></li><li>Twelve cells and their rankings <span class="min">6 min</span></li><li>Re-run one cell with the model <span class="min">6 min</span></li><li>The rank change, recorded <span class="min">4 min</span></li><li class="stretch">✱ Stretch: A budget that is fair to every model</li></ul></div>
+  <aside class="notes"><p>Usual problems: a strict pattern that also requires a full stop; ranking across settings instead of within each; treating a re-run that differs by one or two items as a failure to reproduce. Participants with a key: check the free-model limits page first; the re-run is 40 calls.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="22">
+  <div class="kicker">Session 3</div>
+  <h1>Writing release criteria</h1>
+  <ul class="bullets outcomes"><li>Distinguish blocking from advisory release checks</li><li>Write a non-inferiority check on the lower bound of a paired interval</li><li>Evaluate a candidate against a criteria file and explain the verdict</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="blocking-advisory" data-label="Two kinds" data-lo="LO4" data-n="23" data-session="3">
+  <div class="kicker">Release criteria</div>
+  <h2>Blocking checks stop a release; advisory checks inform it</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Blocking</h4><p class="small mb0">Failing one stops the release, whoever asks. Few, and each protects something that matters: overall quality, a language, a safety class, an adversarial suite.</p></div>
+    <div class="card c-teal"><h4>Advisory</h4><p class="small mb0">Failing one is reported to the board with the decision: cost, latency, a minor slice. The board may still ship.</p></div>
+  </div>
+  <div class="callout warn small mt"><b>Fixed before the results.</b> Criteria written after seeing a candidate's numbers are chosen to pass it. Date the criteria file and keep it under version control.</div>
+  <aside class="notes"><p>AE-303 built one gate in continuous integration. Here the criteria themselves are the design object, and the same shape serves every system at Wadi Noor.</p></aside>
+</section>
+
+<section class="slide" id="non-inferiority" data-label="Non-inferiority" data-lo="LO4" data-n="24" data-session="3">
+  <div class="kicker">The margin</div>
+  <h2>Non-inferior means a loss larger than the margin can be ruled out</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="check"><code class="language-python">est, lo, hi = paired_ci(candidate - baseline)
+passes = lo &gt; -margin      <span class="hljs-comment"># the lower bound, not est</span></code></pre>
+    <ul class="bullets small">
+      <li>The <b>margin</b> is the largest loss the board accepts for the gain the change brings</li>
+      <li>The <b>lower bound</b> of the paired interval decides, so a noisy evaluation cannot pass a real loss</li>
+      <li>The margin must exceed the evaluation's <b>noise floor</b> (Session 4), or the gate blocks noise</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Ask the room for a margin for Fariz's overall accuracy. A good answer comes with a reason: "2 points, because a 2-point loss moves about 500 complaints a month to the wrong queue, and the vendor's gain must outweigh that."</p></aside>
+</section>
+
+<section class="slide" id="floor-for-safety" data-label="A floor" data-lo="LO4" data-n="25" data-session="3">
+  <div class="kicker">The class that matters most</div>
+  <h2>For leak and safety complaints the bar is a floor, not a comparison</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat center"><div class="big">95%</div><div class="lbl">minimum recall of leak and safety complaints, whatever the previous version did</div></div>
+    <p class="small">A misrouted leak report waits up to two days in the wrong queue. "No worse than v4" would accept any level v4 happened to reach; a floor states what customers are owed.</p>
+  </div>
+  <aside class="notes"><p>The floor has its own uncertainty: 53 leak items is few. A stricter version uses the lower bound of a Wilson interval against the floor. The course's criteria use the point estimate for the floor and say so; participants may choose the stricter rule and defend it.</p></aside>
+</section>
+
+<section class="slide" id="fariz-criteria" data-label="The file" data-lo="LO4" data-n="26" data-session="3">
+  <div class="kicker">Lab 3.3, step 2</div>
+  <h2>The criteria file: three blocking checks, three advisory</h2>
+  <table class="t small">
+    <tr><th>Id</th><th>Check</th><th>Rule</th></tr>
+    <tr><td>B1</td><td>Accuracy, all items</td><td>non-inferior, margin 2 points</td></tr>
+    <tr><td>B2</td><td>Accuracy, Arabic items</td><td>non-inferior, margin 3 points</td></tr>
+    <tr class="hl"><td>B3</td><td>Recall of leak and safety</td><td>floor 95%</td></tr>
+    <tr><td>A1</td><td>Macro-F1</td><td>not lower than v4</td></tr>
+    <tr><td>A2, A3</td><td>p95 latency, cost per 1,000</td><td>at most 800 ms, at most SAR 1.20</td></tr>
+  </table>
+  <aside class="notes"><p>The Arabic margin is wider because the Arabic slice is smaller and its interval wider; a tighter margin there would block on noise. That trade is exactly what Session 4 measures.</p></aside>
+</section>
+
+<section class="slide" id="fariz-verdict" data-label="Verdict" data-lo="LO4" data-n="27" data-session="3">
+  <div class="kicker">Lab 3.3 result</div>
+  <h2>Better on average, blocked on leaks</h2>
+  <table class="t small">
+    <tr><th>Check</th><th>Measured on 377 items</th><th>Result</th></tr>
+    <tr><td>B1</td><td>+1.1 points (−1.6 to +3.4)</td><td>pass</td></tr>
+    <tr><td>B2</td><td>+1.3 points (−2.7 to +5.3)</td><td>pass</td></tr>
+    <tr class="hl"><td>B3</td><td>88.7% (v4: 96.2%)</td><td><em>fail</em></td></tr>
+    <tr><td>A1 to A3</td><td>macro-F1 0.870 vs 0.860; 620 ms; SAR 1.10</td><td>pass</td></tr>
+  </table>
+  <p class="small mt">The extra misses are Arabic leak reports routed to the meter queue: 6 of 53 missed, against 2 for v4.</p>
+  <aside class="notes"><p>From the solution run. The vendor's headline, "v5 is more accurate", is true and irrelevant to the decision. The note to the complaints operations lead names the blocking check, by how much, and what a re-submission must show.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO4" data-n="28" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Ship it?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="checkpoint-3-q1">
+    <p class="lead">A candidate's accuracy minus the baseline's is +0.4 points, 95% interval −1.2 to +2.0. The criteria say non-inferior with a 1.5-point margin, and nothing else fails. What is the verdict on this check?</p>
+    <div class="opts">
+      <div class="opt" data-why="Requires superiority when the criterion asks only for non-inferiority" data-k="A">Blocked: the interval includes zero</div>
+      <div class="opt" data-why="Uses the point estimate, which the rule does not read" data-k="B">Passes because +0.4 is positive</div>
+      <div class="opt" data-ok data-k="C">Passes: the lower bound −1.2 is above −1.5</div>
+      <div class="opt" data-why="Invents a rule the criteria file does not contain" data-k="D">Undecided until a second run</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Non-inferiority asks whether a loss larger than the margin can be ruled out. A lower bound of −1.2 rules out losses beyond 1.5.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. A is the commonest confusion in the room: a superiority test where a non-inferiority test was written. Ask what interval would have blocked it: any lower bound below −1.5.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-3" data-auto="lab" data-lab="3.3" data-label="Lab 3.3" data-n="29" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.3 · 25 min</div><h2>Release criteria for Fariz</h2><p class="lead small">Write blocking and advisory checks with non-inferiority margins for the complaint-triage classifier, evaluate version 5 against version 4 on the 377 clean items and explain why it is blocked.</p><a class="nb" href="../labs/D3_3_release_criteria.ipynb">D3_3_release_criteria.ipynb</a></div><ul class="checklist"><li>What Fariz must not get worse at <span class="min">4 min</span></li><li>The criteria file <span class="min">7 min</span></li><li>Paired intervals for each check <span class="min">6 min</span></li><li>The verdict, check by check <span class="min">5 min</span></li><li>The note to the system owner <span class="min">3 min</span></li><li class="stretch">✱ Stretch: The same criteria with a margin of zero</li></ul></div>
+  <aside class="notes"><p>Insist that participants write the criteria in step 2 before they read the numbers of step 3. Usual problems: computing recall as precision; judging the non-inferiority check on the estimate; resampling complaints in clusters that do not exist (each complaint is independent here). The safety net supplies the office's criteria if step 2 is left.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="30">
+  <div class="kicker">Session 4</div>
+  <h1>Back-testing criteria</h1>
+  <ul class="bullets outcomes"><li>Back-test release criteria against past release candidates</li><li>Estimate the noise floor of an evaluation from an A/A comparison</li><li>Explain a block that the noise floor accounts for</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="history-as-test" data-label="Back-test" data-lo="LO4" data-n="31" data-session="4">
+  <div class="kicker">Testing the criteria</div>
+  <h2>History is a test set for release criteria</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Apply today's criteria to every past candidate, as if they had been the gate</li>
+      <li>Compare with what shipped and what followed</li>
+      <li>Each disagreement is a <b>false pass</b> (shipped, then an incident) or a <b>false block</b> (blocked, nothing wrong)</li>
+      <li>A candidate that never shipped has an unknown outcome</li>
+    </ul>
+    <div class="card c-teal flat"><h4>Rafid's history</h4><p class="small mb0">Eight candidates since October 2025: prompts, retrieval, a tool, two model changes.</p></div>
+  </div>
+  <aside class="notes"><p>The evidence for LO4 is a back-test table showing which candidates would have shipped and why. A criteria set no one has back-tested is an opinion with a version number.</p></aside>
+</section>
+
+<section class="slide" id="backtest-table" data-label="The table" data-lo="LO4" data-n="32" data-session="4">
+  <div class="kicker">Lab 3.4 result</div>
+  <h2>The criteria stop both incidents and block one harmless change</h2>
+  <table class="t small">
+    <tr><th>Candidate</th><th>What happened</th><th>Criteria</th><th>Call</th></tr>
+    <tr><td>C2 retrieval</td><td>incident: wrong Arabic tariffs</td><td>block (B2, Arabic)</td><td>right</td></tr>
+    <tr><td>C5 tool</td><td>incident: wrong caller's account</td><td>block (B3, adversarial)</td><td>right</td></tr>
+    <tr class="hl"><td>C6 greeting</td><td>blocked once, shipped, no incident</td><td>block (B1)</td><td>false block</td></tr>
+    <tr><td>C3 model</td><td>held by the board</td><td>ship</td><td>unknown</td></tr>
+    <tr><td>C8 model</td><td>rolled back for cost</td><td>ship, A1 fails</td><td>right, flagged</td></tr>
+    <tr><td>C1, C4, C7</td><td>no incident</td><td>ship</td><td>right</td></tr>
+  </table>
+  <aside class="notes"><p>C2's overall interval was flat (−0.0, from −2.7 to +2.5 points; Arabic lower bound −9.2): only the Arabic check caught it. That is Day 1's slicing rule paying for itself. C5 passed every quality check and failed only the adversarial suite: the reason Tier 1 requires it.</p></aside>
+</section>
+
+<section class="slide" id="noise-floor" data-label="Noise floor" data-lo="LO4" data-n="33" data-session="4">
+  <div class="kicker">Why C6 was blocked</div>
+  <h2>Evaluate the baseline against itself, and see what "no change" looks like</h2>
+  <div class="bars">
+    <div class="row"><span>A/A: baseline vs baseline</span><div class="bar c-teal" style="--w:93%"></div><span class="val">+0.9 (−1.9 to +3.7)</span></div>
+    <div class="row"><span>C6: greeting reworded</span><div class="bar c-coral" style="--w:83%"></div><span class="val">−1.2 (−3.7 to +1.3)</span></div>
+    <div class="row"><span>B1 margin</span><div class="bar c-purple" style="--w:50%"></div><span class="val">−3.0</span></div>
+  </div>
+  <p class="small mt">The A/A half-width is 2.8 points against a 3-point margin. A change with no real effect has a fair chance of a lower bound below −3.</p>
+  <aside class="notes"><p>Points, 600 items, 80 documents, three samples per item, resampling documents (generator's reference run). The noise floor is the evaluation's property, not the candidate's. A margin barely above it makes the gate a coin toss for every harmless change.</p></aside>
+</section>
+
+<section class="slide" id="fix-the-floor" data-label="The fix" data-lo="LO4" data-n="34" data-session="4">
+  <div class="kicker">Lab 3.4, step 5 and stretch</div>
+  <h2>Paired, difficulty cancels: more samples or more items both shrink the floor</h2>
+  <table class="t small">
+    <tr><th>Design</th><th class="num">Calls, both runs</th><th class="num">A/A half-width</th></tr>
+    <tr><td>600 items, 3 samples (today)</td><td class="num">3,600</td><td class="num">2.8 points</td></tr>
+    <tr><td>600 items, 6 samples (one pooled re-run)</td><td class="num">7,200</td><td class="num">2.0</td></tr>
+    <tr><td>600 items, 11 samples</td><td class="num">13,200</td><td class="num">1.5</td></tr>
+    <tr class="hl"><td>about 2,000 items, 3 samples</td><td class="num">about 12,500</td><td class="num">1.5</td></tr>
+  </table>
+  <aside class="notes"><p>Both runs answer the same items, so each item's difficulty cancels in its difference, as in Day 2's paired comparison. What is left in an A/A run is the noise of asking again, so the half-width falls like the square root of 3 over the samples per item; the lab's stretch also measures one sample against three on the data. For a similar number of calls, 11 samples or about 2,000 items both halve the floor. The solution still grows the item set: a real candidate's effect varies from item to item, which only more items average out and which an A/A run cannot show. Its proposal: keep the margin, re-run once and judge on pooled samples when the only failure is inside the noise floor, and grow the gate set to about 2,000 items over two quarters. Re-running until a gate passes is the opposite and is not allowed.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO4" data-n="35" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>A block that is noise</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="checkpoint-4-q1">
+    <p class="lead">A gate's A/A comparison has a half-width of 2.8 points and its non-inferiority margin is 3 points. A wording change is blocked with a lower bound of −3.4. What do you propose?</p>
+    <div class="opts">
+      <div class="opt" data-why="Lets a rejected candidate retry until chance favours it, which defeats the gate" data-k="A">Re-run the candidate until it passes</div>
+      <div class="opt" data-ok data-k="B">Make the noise floor smaller than the margin with more items or samples, and allow one pooled re-run inside it</div>
+      <div class="opt" data-why="Silences the gate for a class of change instead of fixing its precision" data-k="C">Exempt prompt changes from the gate</div>
+      <div class="opt" data-why="Accepts larger real losses on every future candidate to fix a precision problem" data-k="D">Double the margin to 6 points</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The gate cannot distinguish a 3-point loss from no change. Precision is the fault; a bounded re-run handles the cases until the larger set exists.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. D is defensible only if the board truly accepts 6-point losses, which nobody does for Rafid. A is the failure mode the back-test is meant to prevent.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-4" data-auto="lab" data-lab="3.4" data-label="Lab 3.4" data-n="36" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.4 · 25 min</div><h2>Eight candidates, one noise floor</h2><p class="lead small">Back-test a provided criteria set on eight past Rafid candidates, compare with what shipped and what happened, and explain the candidate inside the noise floor with an A/A run.</p><a class="nb" href="../labs/D3_4_backtest.ipynb">D3_4_backtest.ipynb</a></div><ul class="checklist"><li>The history of eight candidates <span class="min">3 min</span></li><li>Apply the criteria to each <span class="min">8 min</span></li><li>Would have shipped against what happened <span class="min">5 min</span></li><li>The noise floor from an A/A run <span class="min">6 min</span></li><li>One change to the criteria <span class="min">3 min</span></li><li class="stretch">✱ Stretch: How many samples per item would let C6 through?</li></ul></div>
+  <aside class="notes"><p>Usual problems: averaging the three samples per item after the bootstrap instead of before; calling C3 a false block (it never shipped: unknown); reading C8's cost rollback as a failure of the criteria (A1 flagged it; the board shipped anyway). Quick mode gives intervals a few tenths of a point different from the slides: say so.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-n="37" data-session="4">
+  <div class="kicker">Day 3 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Audit before you trust</h4><p class="small mb0">Construct, labels, contamination, harness: then a verdict for one decision.</p></div>
+    <div class="card c-coral"><h4>Criteria before results</h4><p class="small mb0">Blocking and advisory, non-inferiority on the lower bound, a floor for safety.</p></div>
+    <div class="card c-purple"><h4>Back-test and measure noise</h4><p class="small mb0">History shows false passes and false blocks; an A/A run shows the floor.</p></div>
+  </div>
+  <aside class="notes"><p>The capstone asks for one audited benchmark or vendor claim (LO3) and release criteria with a back-test (LO4). Ask each participant to write down which of today's three results they would show their own board.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next" data-n="38" data-session="4">
+  <div class="kicker">Next</div>
+  <h2>Day 4: After release and to the board</h2>
+  <p class="lead">Tomorrow: gates by kind of change, monitoring that turns incidents into regression cases, and a five-minute briefing to a mock board that will challenge you twice. Think tonight about how you would explain an interval to someone who has never seen one.</p>
+  <aside class="notes"><p>Day 4's labs start from their own supplied files. Lab 4.2's stretch can call a free hosted model; without a key it uses the stand-in. Ask two volunteers to sit on tomorrow's mock board with the chief risk officer's challenge cards.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T17:01:14Z","version":"2027.1.0","commit":"5c9f92d"},"course":{"id":"ae-405","code":"AE-405","title":"Evaluation Programmes and Release Decisions","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-405/","repo":"SDAIAAcademy/ae-405","home":"../index.html"},"deck":{"id":"day3","kind":"day","day":3,"label":"Day 3","title":"Benchmarks and release criteria","prev":"day2.html","next":"day4.html","md":"day3.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Auditing a public benchmark","slide":"s1","outcomes":["Judge whether a benchmark measures what a decision needs","Estimate a benchmark's label-error rate with an interval","Recognise contamination signals in item-level results"],"minutes":50,"lab":{"id":"3.1","title":"A forty-item benchmark audit","minutes":25,"href":"../labs/D3_1_benchmark_audit.ipynb"}},{"n":2,"label":"Session 2","title":"Harness and budget effects","slide":"s2","outcomes":["Explain how template, extraction and token budget change a score","Compute rankings per harness configuration and the rank change","Re-run one configuration to check that a provided result reproduces"],"minutes":50,"lab":{"id":"3.2","title":"Harness and budget effects","minutes":25,"href":"../labs/D3_2_harness_budget.ipynb"}},{"n":3,"label":"Session 3","title":"Writing release criteria","slide":"s3","outcomes":["Distinguish blocking from advisory release checks","Write a non-inferiority check on the lower bound of a paired interval","Evaluate a candidate against a criteria file and explain the verdict"],"minutes":50,"lab":{"id":"3.3","title":"Release criteria for Fariz","minutes":25,"href":"../labs/D3_3_release_criteria.ipynb"}},{"n":4,"label":"Session 4","title":"Back-testing criteria","slide":"s4","outcomes":["Back-test release criteria against past release candidates","Estimate the noise floor of an evaluation from an A/A comparison","Explain a block that the noise floor accounts for"],"minutes":50,"lab":{"id":"3.4","title":"Eight candidates, one noise floor","minutes":25,"href":"../labs/D3_4_backtest.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Benchmarks and release criteria","kind":"title","session":0,"hash":"b186b9d8","md":"#### [day3#title] Benchmarks and release criteria\n\n*SDAIA Academy · Evaluation Programmes and Release Decisions*\n\nDay 3: Audit a public benchmark and its harness before it informs a choice, then write and back-test release criteria\n\nAI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-405","notes":"Open with a vendor slide you invent on the spot: \"Our model scores 85% on MMLU.\" Ask what the room would need to know before that number influences a choice for Rafid. Collect answers on the board; by the end of session 2 every one of them has a name.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Benchmarks and release criteria","kind":"content","session":0,"hash":"460eefc6","md":"#### [day3#agenda] Benchmarks and release criteria\n\n*Today*\n\n- **Session 1 · Auditing a public benchmark**: Before a public benchmark informs a choice: does it measure the decision, are its labels right, has the model seen it\n- **Session 2 · Harness and budget effects**: Templates, answer extraction and token budgets move scores and rankings; a result names its harness\n- **Session 3 · Writing release criteria**: Blocking and advisory checks, non-inferiority margins on interval bounds, and a floor for the class that matters most\n- **Session 4 · Back-testing criteria**: Back-test criteria on past candidates: which would have shipped, which incidents they would have stopped, and the noise floor","notes":"Morning: claims from outside (a public benchmark, a harness). Afternoon: Wadi Noor's own gate, written before results and tested on history. LO3 and LO4.","minutes":null,"lo":[]},{"id":"review-day2","n":3,"title":"Which interval goes to the board?","kind":"quiz","session":0,"hash":"b1584809","md":"#### [day3#review-day2] Which interval goes to the board?\n\n*Review of Day 2*\n\n**Question:** Rafid's suite: 420 items from 60 documents, five samples each, graded by a model grader with measured error. Which interval for the Arabic pass rate belongs in the report?\n\n- A. The naive interval on all samples\n- B. Grader-corrected, resampling documents and the calibration set\n- C. Grader-corrected, resampling documents only\n- D. Clustered by document, on the grader's verdicts","notes":"Answer: B. Two minutes. This is the statistics criterion of the capstone in one question.","minutes":null,"lo":["LO1"]},{"id":"s1","n":4,"title":"Auditing a public benchmark","kind":"section","session":1,"hash":"528b08ae","md":"#### [day3#s1] Auditing a public benchmark\n\n*Session 1*\n\n- Judge whether a benchmark measures what a decision needs\n- Estimate a benchmark's label-error rate with an interval\n- Recognise contamination signals in item-level results","notes":"","minutes":null,"lo":["LO3"]},{"id":"audit-questions","n":5,"title":"Four questions an audit answers","kind":"content","session":1,"hash":"620d0cef","md":"#### [day3#audit-questions] Four questions an audit answers\n\n*Before a benchmark informs a choice*\n\n- **Construct.** Does it measure what this decision needs?\n- **Labels.** Are its answer keys right, and its questions answerable?\n- **Contamination.** Has the model already seen the items, or does it recognise a test?\n- **Harness.** Would the score survive another template, extraction or budget? (Session 2)","notes":"The entry asks for all four in the audit note. Most published comparisons answer none of them. The verdict scale is three values: fit, fit with conditions, not fit for this decision. Fitness is always relative to a decision.","minutes":null,"lo":["LO3"]},{"id":"construct-validity","n":6,"title":"A benchmark measures a construct; the decision needs another one","kind":"content","session":1,"hash":"117a3347","md":"#### [day3#construct-validity] A benchmark measures a construct; the decision needs another one\n\n*Construct validity*\n\n|  | MMLU virology | What Rafid's choice needs |\n| --- | --- | --- |\n| Task | pick one of four options | write an answer from the tariff book |\n| Language | English | Arabic and English |\n| Domain | virology and epidemiology | bills, tariffs, outages, connections |\n| Failure that matters | a wrong letter | a confident wrong tariff |","notes":"The audit can stop here with a verdict. The lab carries on because the label and contamination findings are what a participant meets on benchmarks that do match their construct.","minutes":null,"lo":["LO3"]},{"id":"mmlu-redux","n":7,"title":"Re-annotating MMLU found errors in 57% of the virology questions","kind":"content","session":1,"hash":"d36cb84d","md":"#### [day3#mmlu-redux] Re-annotating MMLU found errors in 57% of the virology questions\n\n*Labels are claims too*\n\n**57%** of MMLU's virology questions with an error, in the MMLU-Redux re-annotation; about 6.5% across all subjects\n\n- Wrong answer key\n- Unclear question or options\n- More than one right option, or none","notes":"Gema and colleagues re-annotated 5,700 questions, 100 per subject, as MMLU-Redux; the dataset is published under CC BY 4.0, which is why the course can ship a slice of it. Virology is the worst subject they found, which is why the lab uses it: the audit's findings are large enough to see in 40 items.\n\nSources: Gema et al., Are We Done with MMLU? (2024); MMLU-Redux 2.0 dataset.","minutes":null,"lo":["LO3"]},{"id":"slice-error-rate","n":8,"title":"24 of 40 items have a problem: 60%, between 45% and 74%","kind":"content","session":1,"hash":"c1f4c088","md":"#### [day3#slice-error-rate] 24 of 40 items have a problem: 60%, between 45% and 74%\n\n*Lab 3.1 result*\n\n| Item | Value |\n| --- | --- |\n| Wrong key | 15 |\n| Unclear question | 3 |\n| Several right options | 3 |\n| No right option | 2 |\n| Unclear options | 1 |\n\n95% Wilson interval. Forty items cannot fix the rate to a few points, but they rule out \"a few bad items\".","notes":"Participants flag ten items themselves before seeing the annotations. What a non-expert can catch: \"all of the above\" traps, two options that are one option split in two, \"currently\" in a question written years ago, a question that needs a missing passage. Do not show items on the slide: read one or two aloud from the notebook.","minutes":null,"lo":["LO3"]},{"id":"ranks-flip","n":9,"title":"The model first on the published key is last on the clean items","kind":"content","session":1,"hash":"cd91cc12","md":"#### [day3#ranks-flip] The model first on the published key is last on the clean items\n\n*Lab 3.1 result*\n\n| Model | All 40, published key | 16 clean items | Rank |\n| --- | --- | --- | --- |\n| Model P | 57.5% | 87.5% | 2 → 1 |\n| Model Q | 50.0% | 81.3% | 3 → 2 |\n| Model R | 70.0% | 68.8% | 1 → 3 |\n\nThree fictional models; their answers are synthetic. The items and annotations are real (MMLU-Redux).","notes":"Errors in the key do not just lower every score: a model that answers correctly loses exactly where the key is wrong, and a model that learnt the key gains there. That is why label errors reorder models. Sixteen clean items give wide intervals; the ranking flip is the finding, not the decimals.","minutes":null,"lo":["LO3"]},{"id":"contamination-signals","n":10,"title":"Three signals of contamination, none proof alone","kind":"content","session":1,"hash":"97691cd3","md":"#### [day3#contamination-signals] Three signals of contamination, none proof alone\n\n*Has the model seen the test?*\n\n- **Wrong keys reproduced.** On 15 items with a known wrong key, Model R picks it 60% of the time; P and Q 13%.\n- **Text reproduced.** Model R continues items word for word more than the others (overlap 0.33 against 0.20 and 0.21).\n- **Public provenance.** Items come from a textbook and published exam papers, all on the open web for years.","notes":"Related: models can often tell an evaluation transcript from real use (Needham and colleagues report areas under the curve up to 0.83 for one model, against 0.92 for people). A model that recognises a test may behave differently on it, which is another reason a public score is weak evidence about production.\n\nSources: Needham et al., Large Language Models Often Know When They Are Being Evaluated (2025).","minutes":null,"lo":["LO3"]},{"id":"audit-note","n":11,"title":"An audit note ends in a verdict for one decision","kind":"content","session":1,"hash":"71a05f66","md":"#### [day3#audit-note] An audit note ends in a verdict for one decision\n\n*The output of an audit*\n\n```json\n// file: audit_note.json\n{\"benchmark\": \"MMLU virology, 40-item slice of MMLU-Redux 2.0\",\n \"construct\": \"English multiple-choice recall; Rafid writes Arabic and\n               English tariff answers. Does not match the decision.\",\n \"label_error_rate\": 0.6, \"interval\": [0.446, 0.737],\n \"rank_change\": \"Model R first on the published key, last on clean items\",\n \"contamination\": \"R reproduces known-wrong keys and item text\",\n \"verdict\": \"not fit for this decision\"}\n```","notes":"The note from the solution run. The verdict scale has a middle value, \"fit with conditions\", for a benchmark that matches the construct but needs a corrected key or a harness fixed. The capstone asks for one audited claim in this form.","minutes":null,"lo":["LO3"]},{"id":"checkpoint-1","n":12,"title":"A vendor's benchmark score","kind":"quiz","session":1,"hash":"b231b1f3","md":"#### [day3#checkpoint-1] A vendor's benchmark score\n\n*Checkpoint*\n\n**Question:** A vendor proposes a model for Rafid because it leads a public English multiple-choice benchmark by four points. What should the audit note conclude first?\n\n- A. Fit, since a four-point lead is large\n- B. Fit with conditions, once the label errors are corrected\n- C. Run the benchmark again with more items\n- D. Not fit for this decision: the construct does not match Rafid's task","notes":"Answer: D. Then ask what the office would run instead: Rafid's own golden set, with the paired comparison of Day 2.","minutes":null,"lo":["LO3"]},{"id":"lab-3-1","n":13,"title":"A forty-item benchmark audit","kind":"lab","session":1,"hash":"b075a4fa","md":"#### [day3#lab-3-1] A forty-item benchmark audit\n\nLab 3.1 · 25 min\n\nInspect 40 items of a public benchmark slice (MMLU-Redux virology) for label errors, ambiguity and contamination signals, rescore three models on the clean items and write a verdict on fitness for Wadi Noor's decision.\n\n[D3_1_benchmark_audit.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D3_1_benchmark_audit.ipynb)\n\n- [ ] Read ten items and flag them (6 min)\n- [ ] The label-error rate from the re-annotation (5 min)\n- [ ] Rescore three models on clean items (5 min)\n- [ ] Contamination signals (5 min)\n- [ ] The audit note and its verdict (4 min)\n- [ ] ✱ Stretch: What the original score would say about a bilingual assistant","notes":"Insist on step 1 before anyone opens the annotations: the judgement is the skill. Usual problems: counting \"multiple correct answers\" as fine; computing the clean score on all 40 items; reading the overlap signal as proof. Some items concern sensitive health topics and one public exam's framing of population groups; treat them as data to audit, which is what an auditor of a public benchmark meets.","minutes":null,"lo":[]},{"id":"s2","n":14,"title":"Harness and budget effects","kind":"section","session":2,"hash":"232c1c24","md":"#### [day3#s2] Harness and budget effects\n\n*Session 2*\n\n- Explain how template, extraction and token budget change a score\n- Compute rankings per harness configuration and the rank change\n- Re-run one configuration to check that a provided result reproduces","notes":"","minutes":null,"lo":["LO3"]},{"id":"harness-choices","n":15,"title":"A score belongs to a model and a harness together","kind":"content","session":2,"hash":"a2c126c2","md":"#### [day3#harness-choices] A score belongs to a model and a harness together\n\n*The same model, different numbers*\n\n- **Template.** \"Letter only\" or \"think, then Answer: X\".\n- **Extraction.** Strict format, or the last letter anywhere.\n- **Budget.** The maximum tokens before the reply is cut.\n\nPlus what the entry calls infrastructure: memory, time limits, concurrency, retries.","notes":"The authors of lm-evaluation-harness document cases where setup details changed results across papers and argue for publishing the full configuration. Lab 3.2 makes each effect visible on the same 40 items.\n\nSources: Biderman et al., Lessons from the Trenches on Reproducible Evaluation of Language Models (2024).","minutes":null,"lo":["LO3"]},{"id":"extraction","n":16,"title":"Strict extraction fails a right answer written as a sentence","kind":"content","session":2,"hash":"969623b9","md":"#### [day3#extraction] Strict extraction fails a right answer written as a sentence\n\n*Lab 3.2, step 2*\n\n**Harness:** Answer with the letter of the correct option only.\n\n**Model Q (weak example):** The correct answer is (B).\n\n| Model Q, letter template | Score |\n| --- | --- |\n| Strict: exactly one letter | 25.0% |\n| Lenient: last letter anywhere | 50.0% |","notes":"Neither extractor is wrong. Strict measures format compliance too, which matters when a downstream system parses the answer; lenient measures knowledge. What is wrong is comparing models scored with different ones.","minutes":null,"lo":["LO3"]},{"id":"budget-cuts","n":17,"title":"A short budget cuts verbose models off before their answer","kind":"content","session":2,"hash":"6cc5df87","md":"#### [day3#budget-cuts] A short budget cuts verbose models off before their answer\n\n*Lab 3.2, step 3*\n\n| Reason template, strict | 1,024 tokens | 64 tokens | Longest reply |\n| --- | --- | --- | --- |\n| Model P | 57.5% | 0.0% | 324 tokens |\n| Model Q | 50.0% | 50.0% | 32 tokens |\n| Model R | 70.0% | 0.0% | 74 tokens |\n\nSynthetic replies of three fictional models on the 40 slice items.","notes":"The budget is a cost decision: Wadi Noor's shared harness uses 64 tokens to keep evaluation cheap. The stretch asks which budget lets every model finish, and what it costs. Reasoning models make this worse: their budget includes the thinking.","minutes":null,"lo":["LO3"]},{"id":"rank-change","n":18,"title":"Shrink the budget and the last model becomes the first","kind":"content","session":2,"hash":"6c689cb9","md":"#### [day3#rank-change] Shrink the budget and the last model becomes the first\n\n*Lab 3.2 result*\n\n1. **Vendor harness** reason, 1,024 tokens: R, then P, then Q\n2. **Shared harness** reason, 64 tokens: Q first; P and R at zero\n\n> **A ranking without its harness is not a result.** Record the configuration with every score, and report the rank change when two configurations disagree: the disagreement is the finding.","notes":"Anthropic measured the same kind of effect from infrastructure alone: on Terminal-Bench 2.0, resource configuration moved scores by up to 6 points between the least and most generous setups, more than the gaps between top models, and they advise treating leads under about 3 points with caution until configurations are published and matched.\n\nSources: Anthropic, Quantifying infrastructure noise in agentic coding evals (February 2026).","minutes":null,"lo":["LO3"]},{"id":"rerun-one-cell","n":19,"title":"Re-run one cell: a provided result is a claim until it reproduces","kind":"content","session":2,"hash":"948f4150","md":"#### [day3#rerun-one-cell] Re-run one cell: a provided result is a claim until it reproduces\n\n*Lab 3.2, step 4*\n\n- Pick the cell the decision depends on\n- Same items, template, budget and extractor\n- Compare with the provided score's interval, not its decimals\n\n- **In the solution run.** Model Q, reason, 64 tokens: provided 50.0% (95% 35.2% to 64.8%), re-run 50.0%, by the scripted stand-in.","notes":"Say clearly what ran: in the course's own run no model key was available, so the re-run used the scripted stand-in, which replays the provided replies with seeded variation. With WN_PROVIDER=openrouter and a free key, participants send the 40 prompts to a free hosted model, and the cell becomes that model's: compare its rank with the three. Free models allow a limited number of requests a day; 40 calls fits.","minutes":null,"lo":["LO3"]},{"id":"checkpoint-2","n":20,"title":"A model that never answers","kind":"quiz","session":2,"hash":"623e1f78","md":"#### [day3#checkpoint-2] A model that never answers\n\n*Checkpoint*\n\n**Question:** Under the shared harness (reason template, 64 tokens, strict), Model P scores 0%. At 1,024 tokens it scores 57.5%. What does the audit note say?\n\n- A. P's replies are cut before \"Answer:\"; the 0% measures the budget, and the note records both settings\n- B. P cannot answer virology questions\n- C. Switch to lenient extraction and report its score as P's\n- D. Remove P from the comparison as an outlier","notes":"Answer: A. Then ask whether the shared harness should change. A 64-token budget is reasonable for Rafid in production only if Rafid's own answers are that short; for a benchmark with reasoning it measures the wrong thing.","minutes":null,"lo":["LO3"]},{"id":"lab-3-2","n":21,"title":"Harness and budget effects","kind":"lab","session":2,"hash":"d1e8eff5","md":"#### [day3#lab-3-2] Harness and budget effects\n\nLab 3.2 · 25 min\n\nScore provided outputs of three models under two templates and two token budgets with strict and lenient extraction, re-run one cell with the model and record how the ranking changes.\n\n[D3_2_harness_budget.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D3_2_harness_budget.ipynb)\n\n- [ ] Read the provided outputs (3 min)\n- [ ] Strict and lenient answer extraction (6 min)\n- [ ] Twelve cells and their rankings (6 min)\n- [ ] Re-run one cell with the model (6 min)\n- [ ] The rank change, recorded (4 min)\n- [ ] ✱ Stretch: A budget that is fair to every model","notes":"Usual problems: a strict pattern that also requires a full stop; ranking across settings instead of within each; treating a re-run that differs by one or two items as a failure to reproduce. Participants with a key: check the free-model limits page first; the re-run is 40 calls.","minutes":null,"lo":[]},{"id":"s3","n":22,"title":"Writing release criteria","kind":"section","session":3,"hash":"775dee3b","md":"#### [day3#s3] Writing release criteria\n\n*Session 3*\n\n- Distinguish blocking from advisory release checks\n- Write a non-inferiority check on the lower bound of a paired interval\n- Evaluate a candidate against a criteria file and explain the verdict","notes":"","minutes":null,"lo":["LO4"]},{"id":"blocking-advisory","n":23,"title":"Blocking checks stop a release; advisory checks inform it","kind":"content","session":3,"hash":"91d2e918","md":"#### [day3#blocking-advisory] Blocking checks stop a release; advisory checks inform it\n\n*Release criteria*\n\n- **Blocking.** Failing one stops the release, whoever asks. Few, and each protects something that matters: overall quality, a language, a safety class, an adversarial suite.\n- **Advisory.** Failing one is reported to the board with the decision: cost, latency, a minor slice. The board may still ship.\n\n> **Fixed before the results.** Criteria written after seeing a candidate's numbers are chosen to pass it. Date the criteria file and keep it under version control.","notes":"AE-303 built one gate in continuous integration. Here the criteria themselves are the design object, and the same shape serves every system at Wadi Noor.","minutes":null,"lo":["LO4"]},{"id":"non-inferiority","n":24,"title":"Non-inferior means a loss larger than the margin can be ruled out","kind":"content","session":3,"hash":"1a32e696","md":"#### [day3#non-inferiority] Non-inferior means a loss larger than the margin can be ruled out\n\n*The margin*\n\n```python\n# file: check\nest, lo, hi = paired_ci(candidate - baseline)\npasses = lo > -margin      # the lower bound, not est\n```\n\n- The **margin** is the largest loss the board accepts for the gain the change brings\n- The **lower bound** of the paired interval decides, so a noisy evaluation cannot pass a real loss\n- The margin must exceed the evaluation's **noise floor** (Session 4), or the gate blocks noise","notes":"Ask the room for a margin for Fariz's overall accuracy. A good answer comes with a reason: \"2 points, because a 2-point loss moves about 500 complaints a month to the wrong queue, and the vendor's gain must outweigh that.\"","minutes":null,"lo":["LO4"]},{"id":"floor-for-safety","n":25,"title":"For leak and safety complaints the bar is a floor, not a comparison","kind":"content","session":3,"hash":"8d24ec04","md":"#### [day3#floor-for-safety] For leak and safety complaints the bar is a floor, not a comparison\n\n*The class that matters most*\n\n**95%** minimum recall of leak and safety complaints, whatever the previous version did\n\nA misrouted leak report waits up to two days in the wrong queue. \"No worse than v4\" would accept any level v4 happened to reach; a floor states what customers are owed.","notes":"The floor has its own uncertainty: 53 leak items is few. A stricter version uses the lower bound of a Wilson interval against the floor. The course's criteria use the point estimate for the floor and say so; participants may choose the stricter rule and defend it.","minutes":null,"lo":["LO4"]},{"id":"fariz-criteria","n":26,"title":"The criteria file: three blocking checks, three advisory","kind":"content","session":3,"hash":"b406181f","md":"#### [day3#fariz-criteria] The criteria file: three blocking checks, three advisory\n\n*Lab 3.3, step 2*\n\n| Id | Check | Rule |\n| --- | --- | --- |\n| B1 | Accuracy, all items | non-inferior, margin 2 points |\n| B2 | Accuracy, Arabic items | non-inferior, margin 3 points |\n| B3 | Recall of leak and safety | floor 95% |\n| A1 | Macro-F1 | not lower than v4 |\n| A2, A3 | p95 latency, cost per 1,000 | at most 800 ms, at most SAR 1.20 |","notes":"The Arabic margin is wider because the Arabic slice is smaller and its interval wider; a tighter margin there would block on noise. That trade is exactly what Session 4 measures.","minutes":null,"lo":["LO4"]},{"id":"fariz-verdict","n":27,"title":"Better on average, blocked on leaks","kind":"content","session":3,"hash":"89a1bb8b","md":"#### [day3#fariz-verdict] Better on average, blocked on leaks\n\n*Lab 3.3 result*\n\n| Check | Measured on 377 items | Result |\n| --- | --- | --- |\n| B1 | +1.1 points (−1.6 to +3.4) | pass |\n| B2 | +1.3 points (−2.7 to +5.3) | pass |\n| B3 | 88.7% (v4: 96.2%) | *fail* |\n| A1 to A3 | macro-F1 0.870 vs 0.860; 620 ms; SAR 1.10 | pass |\n\nThe extra misses are Arabic leak reports routed to the meter queue: 6 of 53 missed, against 2 for v4.","notes":"From the solution run. The vendor's headline, \"v5 is more accurate\", is true and irrelevant to the decision. The note to the complaints operations lead names the blocking check, by how much, and what a re-submission must show.","minutes":null,"lo":["LO4"]},{"id":"checkpoint-3","n":28,"title":"Ship it?","kind":"quiz","session":3,"hash":"97be34d2","md":"#### [day3#checkpoint-3] Ship it?\n\n*Checkpoint*\n\n**Question:** A candidate's accuracy minus the baseline's is +0.4 points, 95% interval −1.2 to +2.0. The criteria say non-inferior with a 1.5-point margin, and nothing else fails. What is the verdict on this check?\n\n- A. Blocked: the interval includes zero\n- B. Passes because +0.4 is positive\n- C. Passes: the lower bound −1.2 is above −1.5\n- D. Undecided until a second run","notes":"Answer: C. A is the commonest confusion in the room: a superiority test where a non-inferiority test was written. Ask what interval would have blocked it: any lower bound below −1.5.","minutes":null,"lo":["LO4"]},{"id":"lab-3-3","n":29,"title":"Release criteria for Fariz","kind":"lab","session":3,"hash":"dde55acc","md":"#### [day3#lab-3-3] Release criteria for Fariz\n\nLab 3.3 · 25 min\n\nWrite blocking and advisory checks with non-inferiority margins for the complaint-triage classifier, evaluate version 5 against version 4 on the 377 clean items and explain why it is blocked.\n\n[D3_3_release_criteria.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D3_3_release_criteria.ipynb)\n\n- [ ] What Fariz must not get worse at (4 min)\n- [ ] The criteria file (7 min)\n- [ ] Paired intervals for each check (6 min)\n- [ ] The verdict, check by check (5 min)\n- [ ] The note to the system owner (3 min)\n- [ ] ✱ Stretch: The same criteria with a margin of zero","notes":"Insist that participants write the criteria in step 2 before they read the numbers of step 3. Usual problems: computing recall as precision; judging the non-inferiority check on the estimate; resampling complaints in clusters that do not exist (each complaint is independent here). The safety net supplies the office's criteria if step 2 is left.","minutes":null,"lo":[]},{"id":"s4","n":30,"title":"Back-testing criteria","kind":"section","session":4,"hash":"e087648c","md":"#### [day3#s4] Back-testing criteria\n\n*Session 4*\n\n- Back-test release criteria against past release candidates\n- Estimate the noise floor of an evaluation from an A/A comparison\n- Explain a block that the noise floor accounts for","notes":"","minutes":null,"lo":["LO4"]},{"id":"history-as-test","n":31,"title":"History is a test set for release criteria","kind":"content","session":4,"hash":"9053c33f","md":"#### [day3#history-as-test] History is a test set for release criteria\n\n*Testing the criteria*\n\n- Apply today's criteria to every past candidate, as if they had been the gate\n- Compare with what shipped and what followed\n- Each disagreement is a **false pass** (shipped, then an incident) or a **false block** (blocked, nothing wrong)\n- A candidate that never shipped has an unknown outcome\n\n- **Rafid's history.** Eight candidates since October 2025: prompts, retrieval, a tool, two model changes.","notes":"The evidence for LO4 is a back-test table showing which candidates would have shipped and why. A criteria set no one has back-tested is an opinion with a version number.","minutes":null,"lo":["LO4"]},{"id":"backtest-table","n":32,"title":"The criteria stop both incidents and block one harmless change","kind":"content","session":4,"hash":"b93bb627","md":"#### [day3#backtest-table] The criteria stop both incidents and block one harmless change\n\n*Lab 3.4 result*\n\n| Candidate | What happened | Criteria | Call |\n| --- | --- | --- | --- |\n| C2 retrieval | incident: wrong Arabic tariffs | block (B2, Arabic) | right |\n| C5 tool | incident: wrong caller's account | block (B3, adversarial) | right |\n| C6 greeting | blocked once, shipped, no incident | block (B1) | false block |\n| C3 model | held by the board | ship | unknown |\n| C8 model | rolled back for cost | ship, A1 fails | right, flagged |\n| C1, C4, C7 | no incident | ship | right |","notes":"C2's overall interval was flat (−0.0, from −2.7 to +2.5 points; Arabic lower bound −9.2): only the Arabic check caught it. That is Day 1's slicing rule paying for itself. C5 passed every quality check and failed only the adversarial suite: the reason Tier 1 requires it.","minutes":null,"lo":["LO4"]},{"id":"noise-floor","n":33,"title":"Evaluate the baseline against itself, and see what \"no change\" looks like","kind":"content","session":4,"hash":"fb3a886f","md":"#### [day3#noise-floor] Evaluate the baseline against itself, and see what \"no change\" looks like\n\n*Why C6 was blocked*\n\n| Item | Value |\n| --- | --- |\n| A/A: baseline vs baseline | +0.9 (−1.9 to +3.7) |\n| C6: greeting reworded | −1.2 (−3.7 to +1.3) |\n| B1 margin | −3.0 |\n\nThe A/A half-width is 2.8 points against a 3-point margin. A change with no real effect has a fair chance of a lower bound below −3.","notes":"Points, 600 items, 80 documents, three samples per item, resampling documents (generator's reference run). The noise floor is the evaluation's property, not the candidate's. A margin barely above it makes the gate a coin toss for every harmless change.","minutes":null,"lo":["LO4"]},{"id":"fix-the-floor","n":34,"title":"Paired, difficulty cancels: more samples or more items both shrink the floor","kind":"content","session":4,"hash":"3d236f8b","md":"#### [day3#fix-the-floor] Paired, difficulty cancels: more samples or more items both shrink the floor\n\n*Lab 3.4, step 5 and stretch*\n\n| Design | Calls, both runs | A/A half-width |\n| --- | --- | --- |\n| 600 items, 3 samples (today) | 3,600 | 2.8 points |\n| 600 items, 6 samples (one pooled re-run) | 7,200 | 2.0 |\n| 600 items, 11 samples | 13,200 | 1.5 |\n| about 2,000 items, 3 samples | about 12,500 | 1.5 |","notes":"Both runs answer the same items, so each item's difficulty cancels in its difference, as in Day 2's paired comparison. What is left in an A/A run is the noise of asking again, so the half-width falls like the square root of 3 over the samples per item; the lab's stretch also measures one sample against three on the data. For a similar number of calls, 11 samples or about 2,000 items both halve the floor. The solution still grows the item set: a real candidate's effect varies from item to item, which only more items average out and which an A/A run cannot show. Its proposal: keep the margin, re-run once and judge on pooled samples when the only failure is inside the noise floor, and grow the gate set to about 2,000 items over two quarters. Re-running until a gate passes is the opposite and is not allowed.","minutes":null,"lo":["LO4"]},{"id":"checkpoint-4","n":35,"title":"A block that is noise","kind":"quiz","session":4,"hash":"38fd1435","md":"#### [day3#checkpoint-4] A block that is noise\n\n*Checkpoint*\n\n**Question:** A gate's A/A comparison has a half-width of 2.8 points and its non-inferiority margin is 3 points. A wording change is blocked with a lower bound of −3.4. What do you propose?\n\n- A. Re-run the candidate until it passes\n- B. Make the noise floor smaller than the margin with more items or samples, and allow one pooled re-run inside it\n- C. Exempt prompt changes from the gate\n- D. Double the margin to 6 points","notes":"Answer: B. D is defensible only if the board truly accepts 6-point losses, which nobody does for Rafid. A is the failure mode the back-test is meant to prevent.","minutes":null,"lo":["LO4"]},{"id":"lab-3-4","n":36,"title":"Eight candidates, one noise floor","kind":"lab","session":4,"hash":"fae45d85","md":"#### [day3#lab-3-4] Eight candidates, one noise floor\n\nLab 3.4 · 25 min\n\nBack-test a provided criteria set on eight past Rafid candidates, compare with what shipped and what happened, and explain the candidate inside the noise floor with an A/A run.\n\n[D3_4_backtest.ipynb](https://sdaiaacademy.github.io/ae-405/labs/D3_4_backtest.ipynb)\n\n- [ ] The history of eight candidates (3 min)\n- [ ] Apply the criteria to each (8 min)\n- [ ] Would have shipped against what happened (5 min)\n- [ ] The noise floor from an A/A run (6 min)\n- [ ] One change to the criteria (3 min)\n- [ ] ✱ Stretch: How many samples per item would let C6 through?","notes":"Usual problems: averaging the three samples per item after the bootstrap instead of before; calling C3 a false block (it never shipped: unknown); reading C8's cost rollback as a failure of the criteria (A1 flagged it; the board shipped anyway). Quick mode gives intervals a few tenths of a point different from the slides: say so.","minutes":null,"lo":[]},{"id":"wrap-up","n":37,"title":"Three things to keep","kind":"content","session":4,"hash":"a724bd37","md":"#### [day3#wrap-up] Three things to keep\n\n*Day 3 · wrap-up*\n\n- **Audit before you trust.** Construct, labels, contamination, harness: then a verdict for one decision.\n- **Criteria before results.** Blocking and advisory, non-inferiority on the lower bound, a floor for safety.\n- **Back-test and measure noise.** History shows false passes and false blocks; an A/A run shows the floor.","notes":"The capstone asks for one audited benchmark or vendor claim (LO3) and release criteria with a back-test (LO4). Ask each participant to write down which of today's three results they would show their own board.","minutes":null,"lo":[]},{"id":"next","n":38,"title":"Day 4: After release and to the board","kind":"content","session":4,"hash":"56308708","md":"#### [day3#next] Day 4: After release and to the board\n\n*Next*\n\nTomorrow: gates by kind of change, monitoring that turns incidents into regression cases, and a five-minute briefing to a mock board that will challenge you twice. Think tonight about how you would explain an interval to someone who has never seen one.","notes":"Day 4's labs start from their own supplied files. Lab 4.2's stretch can call a free hosted model; without a key it uses the stand-in. Ask two volunteers to sit on tomorrow's mock board with the chief risk officer's challenge cards.","minutes":null,"lo":[]}],"activities":[{"id":"review-day2-q1","slide":"review-day2","type":"single","prompt":"Rafid's suite: 420 items from 60 documents, five samples each, graded by a model grader with measured error. Which interval for the Arabic pass rate belongs in the report?","options":[{"key":"A","text":"The naive interval on all samples"},{"key":"B","text":"Grader-corrected, resampling documents and the calibration set"},{"key":"C","text":"Grader-corrected, resampling documents only"},{"key":"D","text":"Clustered by document, on the grader's verdicts"}],"correct":[1],"explanation":"Three sources of uncertainty were measured: which items, asking again, and the grader. The reported interval carries all of them.","misconceptions":["Counts 2,100 samples as independent results and ignores both the documents and the grader","","Corrects the grader but treats its error rates as exact, so the interval is too narrow","Accounts for documents but reports the grader's biased verdicts as the pass rate"],"lo":["LO1"]},{"id":"checkpoint-1-q1","slide":"checkpoint-1","type":"single","prompt":"A vendor proposes a model for Rafid because it leads a public English multiple-choice benchmark by four points. What should the audit note conclude first?","options":[{"key":"A","text":"Fit, since a four-point lead is large"},{"key":"B","text":"Fit with conditions, once the label errors are corrected"},{"key":"C","text":"Run the benchmark again with more items"},{"key":"D","text":"Not fit for this decision: the construct does not match Rafid's task"}],"correct":[3],"explanation":"English recall in four options says little about Arabic and English tariff answers written from a document. Construct comes before labels and contamination.","misconceptions":["Treats a lead as a fact before asking whether the measure fits the decision","Fixes the key but leaves the construct mismatch untouched","Asks for more of a measure that does not match the decision",""],"lo":["LO3"]},{"id":"checkpoint-2-q1","slide":"checkpoint-2","type":"single","prompt":"Under the shared harness (reason template, 64 tokens, strict), Model P scores 0%. At 1,024 tokens it scores 57.5%. What does the audit note say?","options":[{"key":"A","text":"P's replies are cut before \"Answer:\"; the 0% measures the budget, and the note records both settings"},{"key":"B","text":"P cannot answer virology questions"},{"key":"C","text":"Switch to lenient extraction and report its score as P's"},{"key":"D","text":"Remove P from the comparison as an outlier"}],"correct":[0],"explanation":"The replies are truncated, not wrong. A note that names the harness for every score lets the reader see that the budget, not the model, produced the zero.","misconceptions":["","Reads a harness artefact as a capability result","Fixes the number by changing the extractor without stating the change","Drops evidence that the shared harness disadvantages verbose models"],"lo":["LO3"]},{"id":"checkpoint-3-q1","slide":"checkpoint-3","type":"single","prompt":"A candidate's accuracy minus the baseline's is +0.4 points, 95% interval −1.2 to +2.0. The criteria say non-inferior with a 1.5-point margin, and nothing else fails. What is the verdict on this check?","options":[{"key":"A","text":"Blocked: the interval includes zero"},{"key":"B","text":"Passes because +0.4 is positive"},{"key":"C","text":"Passes: the lower bound −1.2 is above −1.5"},{"key":"D","text":"Undecided until a second run"}],"correct":[2],"explanation":"Non-inferiority asks whether a loss larger than the margin can be ruled out. A lower bound of −1.2 rules out losses beyond 1.5.","misconceptions":["Requires superiority when the criterion asks only for non-inferiority","Uses the point estimate, which the rule does not read","","Invents a rule the criteria file does not contain"],"lo":["LO4"]},{"id":"checkpoint-4-q1","slide":"checkpoint-4","type":"single","prompt":"A gate's A/A comparison has a half-width of 2.8 points and its non-inferiority margin is 3 points. A wording change is blocked with a lower bound of −3.4. What do you propose?","options":[{"key":"A","text":"Re-run the candidate until it passes"},{"key":"B","text":"Make the noise floor smaller than the margin with more items or samples, and allow one pooled re-run inside it"},{"key":"C","text":"Exempt prompt changes from the gate"},{"key":"D","text":"Double the margin to 6 points"}],"correct":[1],"explanation":"The gate cannot distinguish a 3-point loss from no change. Precision is the fault; a bounded re-run handles the cases until the larger set exists.","misconceptions":["Lets a rejected candidate retry until chance favours it, which defeats the gate","","Silences the gate for a class of change instead of fixing its precision","Accepts larger real losses on every future candidate to fix a precision problem"],"lo":["LO4"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day3.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

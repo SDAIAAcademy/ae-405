@@ -1,0 +1,1525 @@
+{
+  "v": 1,
+  "engine": "1.0.0",
+  "build": {
+    "at": "2026-12-09T17:01:14Z",
+    "version": "2027.1.0",
+    "commit": "5c9f92d"
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "slides": [
+    {
+      "deck": "day1",
+      "id": "title",
+      "n": 1,
+      "session": 0,
+      "title": "Evaluation as a system",
+      "text": "SDAIA Academy · Evaluation Programmes and Release Decisions Evaluation as a system Day 1: An inventory, a tier rule from the national matrix, the evidence each tier needs, and one registry for every golden set AI Engineering Track4 teaching days + capstone day4 sessions · 4 labsAE-405",
+      "href": "../slides/day1.html#title"
+    },
+    {
+      "deck": "day1",
+      "id": "agenda",
+      "n": 2,
+      "session": 0,
+      "title": "Evaluation as a system",
+      "text": "Today Evaluation as a system Session 1 · An inventory comes before a suite Why an evaluation programme starts with a list of systems, owners and change rates, not with a suite Session 2 · Tiering by impact, autonomy and reach Likelihood and impact on the national four-level scales, and a tier rule that adds autonomy and reach Session 3 · The evidence each tier needs An evidence matrix: which evidence each tier needs before release and after it, written so a second reviewer reaches the same result Session 4 · A shared harness and dataset registry One harness for every system, and a registry record for every golden set: version, owner, licence, language mix, leakage",
+      "href": "../slides/day1.html#agenda"
+    },
+    {
+      "deck": "day1",
+      "id": "setup-check",
+      "n": 3,
+      "session": 0,
+      "title": "One notebook proves your setup",
+      "text": "Before the first lab One notebook proves your setup Colab Open 00_setup_check.ipynb from the course page and run every cell. Its first cell clones the course repository. A laptop uv sync in labs/, then uv run jupyter lab. A laptop processor is enough; nothing downloads a model. No key needed. Fourteen labs are plain code on supplied data. Labs 3.2 and 4.2 call a free hosted model if you set one, and a scripted stand-in otherwise. Quick mode. WN_QUICK=1 uses fewer bootstrap draws when time is short.",
+      "href": "../slides/day1.html#setup-check"
+    },
+    {
+      "deck": "day1",
+      "id": "case-wadi-noor",
+      "n": 4,
+      "session": 0,
+      "title": "Wadi Noor Utilities has four AI systems and no programme",
+      "text": "The case for four days Wadi Noor Utilities has four AI systems and no programme Rafid Bilingual customer assistant: bills, tariffs, outages. 180,000 conversations a month. Fariz Complaint triage: six queues, and leaks go to the emergency desk. Raqeeb Meter anomalies: a flag holds the bill and books a field visit. Bannaa Internal coding agent: pull requests on 14 repositories. You are the evaluation analyst in the new evaluation office. The chief risk officer chairs the release board you brief on Day 4.",
+      "href": "../slides/day1.html#case-wadi-noor"
+    },
+    {
+      "deck": "day1",
+      "id": "s1",
+      "n": 5,
+      "session": 1,
+      "title": "An inventory comes before a suite",
+      "text": "Session 1 An inventory comes before a suite Explain what an evaluation programme decides that a single suite cannot Reconcile inconsistent records into one inventory row per system Identify the evidence a system lacks against a stated baseline 01",
+      "href": "../slides/day1.html#s1"
+    },
+    {
+      "deck": "day1",
+      "id": "programme-not-suite",
+      "n": 6,
+      "session": 1,
+      "title": "A suite answers \"how good is it\"; a programme answers \"is it good enough to release\"",
+      "text": "What a programme decides A suite answers \"how good is it\"; a programme answers \"is it good enough to release\" An evaluation suite An evaluation programme Scope one system every system the organisation runs Question how well does it do these tasks what evidence is enough, for which risk Owner the system's team an office that answers to a board Output scores tiers, criteria, decisions, a record of why",
+      "href": "../slides/day1.html#programme-not-suite"
+    },
+    {
+      "deck": "day1",
+      "id": "inventory-first",
+      "n": 7,
+      "session": 1,
+      "title": "You cannot tier, gate or monitor a system nobody has listed",
+      "text": "Order of work You cannot tier, gate or monitor a system nobody has listed 1 · Inventory every system, owner, user, change rate → 2 · Tier likelihood, impact, autonomy, reach → 3 · Evidence what each tier needs → 4 · Gate and watch criteria, monitoring, board What goes wrong. Teams start at step 4 for the system they know best. The system nobody listed is the one that changes eleven times a quarter with no evidence at all.",
+      "href": "../slides/day1.html#inventory-first"
+    },
+    {
+      "deck": "day1",
+      "id": "inventory-fields",
+      "n": 8,
+      "session": 1,
+      "title": "Six fields decide how much evaluation a system needs",
+      "text": "One row per system Six fields decide how much evaluation a system needs Owner A named person who answers for it today, not the one who bought it. Users and reach Who is affected, and how many a month. Autonomy Suggests, acts with review, or acts alone. Change rate Changes in the last 90 days, by class. Languages and groups Which slices its results must be reported on. Evidence on record What exists, and whether it is newer than the last change.",
+      "href": "../slides/day1.html#inventory-fields"
+    },
+    {
+      "deck": "day1",
+      "id": "three-sources-disagree",
+      "n": 9,
+      "session": 1,
+      "title": "Procurement, IT and the teams describe three different estates",
+      "text": "Lab 1.1 data Procurement, IT and the teams describe three different estates Source Fariz is called Raqeeb's owner Bannaa Procurement register Complaint Router v2 someone who left in 2026 \"Developer tools API subscription\" IT asset list FARIZ-PROD (team only) absent Team survey the complaint router Metering analytics lead coding agent, 22 developers An alias table turns eleven names into four systems. A name it cannot map is a question for an owner.",
+      "href": "../slides/day1.html#three-sources-disagree"
+    },
+    {
+      "deck": "day1",
+      "id": "change-rate-load",
+      "n": 10,
+      "session": 1,
+      "title": "The system with no evidence changes most often",
+      "text": "Lab 1.1 result The system with no evidence changes most often Bannaa 11 changes Rafid 7 Raqeeb 3 Fariz 1 Changes in the 90 days to 2026-11-01, from the change log (Lab 1.1, synthetic).",
+      "href": "../slides/day1.html#change-rate-load"
+    },
+    {
+      "deck": "day1",
+      "id": "evidence-gaps",
+      "n": 11,
+      "session": 1,
+      "title": "Evidence older than the last change is not evidence about production",
+      "text": "Lab 1.1 result Evidence older than the last change is not evidence about production System Capability Regression Subgroup Monitoring Rafid yes yes English only yes Fariz 2025 vendor test none none none Raqeeb yes June; retrained since n/a yes Bannaa none none n/a none",
+      "href": "../slides/day1.html#evidence-gaps"
+    },
+    {
+      "deck": "day1",
+      "id": "checkpoint-1",
+      "n": 12,
+      "session": 1,
+      "title": "A strong score and no owner",
+      "text": "Checkpoint A strong score and no owner A team shows you a meter-anomaly model with a 94% capability score from June. Its listed owner left in July and it was retrained in October. What goes into the inventory row? The 94% score, marked as current evidence The current owner from the team, and regression marked missing since the October retrain The owner from the procurement register, and the score as it stands Nothing until the team sends a complete record",
+      "href": "../slides/day1.html#checkpoint-1"
+    },
+    {
+      "deck": "day1",
+      "id": "lab-1-1",
+      "n": 13,
+      "session": 1,
+      "title": "An inventory of four systems",
+      "text": "Lab 1.1 · 25 min An inventory of four systems Reconcile the procurement register, the IT asset list and a team survey into one row per Wadi Noor system, with owners, users, reach and change rate, and mark the evidence each lacks. D1_1_inventory.ipynb Read the three exports 4 min One row per system: an alias table 7 min Owners, users, reach and change rate 5 min The evidence each system lacks 6 min The gap table for the head of the evaluation office 3 min ✱ Stretch: Estimate the evaluation load of a quarter",
+      "href": "../slides/day1.html#lab-1-1"
+    },
+    {
+      "deck": "day1",
+      "id": "s2",
+      "n": 14,
+      "session": 2,
+      "title": "Tiering by impact, autonomy and reach",
+      "text": "Session 2 Tiering by impact, autonomy and reach Rate a system's likelihood and impact on the national four-level scales Apply a tier rule that adds autonomy and reach to the national risk level Resolve a rating disagreement by the fact that decides it 02",
+      "href": "../slides/day1.html#s2"
+    },
+    {
+      "deck": "day1",
+      "id": "national-framework",
+      "n": 15,
+      "session": 2,
+      "title": "Identify, assess, treat, monitor: tiering is the assessment step",
+      "text": "National AI Risk Management Framework Identify, assess, treat, monitor: tiering is the assessment step Identify the risks in context → Assess likelihood and impact → Treat controls proportionate to the level → Monitor and review SDAIA issued the framework in April 2026 as advisory guidance for government and private entities. An evaluation programme is one of the treatments, and its monitoring feeds the last step.",
+      "href": "../slides/day1.html#national-framework"
+    },
+    {
+      "deck": "day1",
+      "id": "likelihood-scale",
+      "n": 16,
+      "session": 2,
+      "title": "Four levels of likelihood, judged from exposure, controls, ease and precedent",
+      "text": "The framework's likelihood scale Four levels of likelihood, judged from exposure, controls, ease and precedent Level Meaning 1 rare very unlikely to happen 2 unlikely possible, not expected in normal use 3 likely a real possibility given the system and its use 4 almost certain expected unless effective controls exist Exposure up, likelihood up Preventive controls stronger, likelihood down Ease of the failure up, likelihood up Precedents in the entity or sector, likelihood up",
+      "href": "../slides/day1.html#likelihood-scale"
+    },
+    {
+      "deck": "day1",
+      "id": "impact-scale",
+      "n": 17,
+      "session": 2,
+      "title": "Four levels of impact, judged from severity, scale, sensitivity and recovery",
+      "text": "The framework's impact scale Four levels of impact, judged from severity, scale, sensitivity and recovery Level Meaning 1 low limited, local, quickly contained 2 medium noticeable but limited in scope, containable 3 high significant, needs a clear organisational response 4 catastrophic severe and wide, possibly irreversible Catastrophic is for extremes. The framework reserves it for cases such as direct threats to human safety, denial of vital services that cannot easily be restored, or large leaks of highly sensitive data such as health data.",
+      "href": "../slides/day1.html#impact-scale"
+    },
+    {
+      "deck": "day1",
+      "id": "level-and-bands",
+      "n": 18,
+      "session": 2,
+      "title": "Level is likelihood times impact, from 1 to 16, in four bands",
+      "text": "Risk level Level is likelihood times impact, from 1 to 16, in four bands Likelihood \\ Impact 1 2 3 4 4 almost certain 4 8 12 16 3 likely 3 6 9 12 2 unlikely 2 4 6 8 1 rare 1 2 3 4 Band Level Evaluation tier here Low 1 to 2 Tier 3 Medium 3 to 6 Tier 2 High 8 to 12 Tier 1 Catastrophic 16 Tier 1",
+      "href": "../slides/day1.html#level-and-bands"
+    },
+    {
+      "deck": "day1",
+      "id": "autonomy-reach",
+      "n": 19,
+      "session": 2,
+      "title": "A system that acts alone on many people moves up one tier",
+      "text": "The office's own rule A system that acts alone on many people moves up one tier Fariz Likelihood 2, impact 3: level 6, medium, Tier 2. It routes 25,000 complaints a month with nobody checking: Tier 1. Raqeeb Also level 6. An analyst confirms every hold within a day: stays Tier 2. Say whose rule it is. The national matrix sets the level. Autonomy and reach are the evaluation office's addition, with a threshold of 10,000 people a month. A rationale that hides that is not one a second reviewer can apply.",
+      "href": "../slides/day1.html#autonomy-reach"
+    },
+    {
+      "deck": "day1",
+      "id": "twelve-tiers",
+      "n": 20,
+      "session": 2,
+      "title": "Four of twelve systems need Tier 1 evidence",
+      "text": "Lab 1.2 reference Four of twelve systems need Tier 1 evidence Tier 1 Tier 2 Tier 3 Rafid (9) Raqeeb (6), Bannaa (6) Meeting summariser (2) Fariz (6, acts alone at reach) Outage notice drafter (4), field routes (4) Supplier invoice reader (2) Priority-care eligibility (9) Call transcription (3), CV screener (6) Pump schedule forecaster (8) Risk level in brackets. The evaluation office's reference ratings (synthetic).",
+      "href": "../slides/day1.html#twelve-tiers"
+    },
+    {
+      "deck": "day1",
+      "id": "disagreement-is-data",
+      "n": 21,
+      "session": 2,
+      "title": "A disagreement is settled by a fact in the description, not by seniority",
+      "text": "Two readers, one description A disagreement is settled by a fact in the description, not by seniority S07 Priority-care eligibility Neighbour: impact 2, \"a case officer approves\". You: impact 3. Deciding fact: \"Health data\", and approvals of 92% within a minute are weak control. S10 Call transcription Neighbour: likelihood 2. You: 3. Deciding fact: three precedents last year and \"the vendor changes the model without notice\". Each resolution names the system, both ratings, the quoted fact and the agreed rating. The lab checks that the fact is quoted from the description.",
+      "href": "../slides/day1.html#disagreement-is-data"
+    },
+    {
+      "deck": "day1",
+      "id": "checkpoint-2",
+      "n": 22,
+      "session": 2,
+      "title": "Two reviewers, two impacts",
+      "text": "Checkpoint Two reviewers, two impacts You rate a CV screener's impact 3; your neighbour rates it 2 because \"recruiters make the final decision\". Which settles it? The rating of the more senior reviewer The mean, rounded up to 3 Recruiters decide, so impact is 2 The description's facts: employment decisions on personal data, and recruiters only see the top 30",
+      "href": "../slides/day1.html#checkpoint-2"
+    },
+    {
+      "deck": "day1",
+      "id": "lab-1-2",
+      "n": 23,
+      "session": 2,
+      "title": "Twelve systems, one matrix",
+      "text": "Lab 1.2 · 25 min Twelve systems, one matrix Rate twelve Wadi Noor systems on the national likelihood and impact scales, apply the evaluation office's tier rule, compare with a neighbour and settle two disagreements in writing. D1_2_tiering.ipynb Read the twelve descriptions 5 min Rate likelihood and impact 8 min The tier rule: level, band, then autonomy and reach 4 min Compare with a neighbour 4 min Two disagreements resolved in writing 4 min ✱ Stretch: Move the reach threshold and see who changes tier",
+      "href": "../slides/day1.html#lab-1-2"
+    },
+    {
+      "deck": "day1",
+      "id": "s3",
+      "n": 24,
+      "session": 3,
+      "title": "The evidence each tier needs",
+      "text": "Session 3 The evidence each tier needs Name the evidence types a release decision draws on, before and after release Write an evidence matrix that keeps four consistency rules Apply the matrix to new systems with the same result as a second reviewer 03",
+      "href": "../slides/day1.html#s3"
+    },
+    {
+      "deck": "day1",
+      "id": "evidence-types",
+      "n": 25,
+      "session": 3,
+      "title": "Six kinds of evidence, each answering a different question",
+      "text": "What a release decision draws on Six kinds of evidence, each answering a different question Capability Does it do the task, on a frozen golden set? Regression Did anything that worked break? Adversarial Misuse, injection, unsafe requests. Subgroup Results by language and customer group. Human review People grade what graders cannot. Monitoring A production signal with an owner.",
+      "href": "../slides/day1.html#evidence-types"
+    },
+    {
+      "deck": "day1",
+      "id": "before-after",
+      "n": 26,
+      "session": 3,
+      "title": "Some evidence is collected before release, some only exists after it",
+      "text": "Two phases Some evidence is collected before release, some only exists after it Evidence Before release After release Capability a golden set, frozen and registered a periodic re-run Regression the suite on the candidate the suite on every change Adversarial known attacks new attacks from incidents Subgroup slices of every result the same slices in monitoring Human review a graded sample a sampled review queue Monitoring (the plan only) signals, thresholds, owners",
+      "href": "../slides/day1.html#before-after"
+    },
+    {
+      "deck": "day1",
+      "id": "matrix-shape",
+      "n": 27,
+      "session": 3,
+      "title": "Each tier adds evidence to the one below it",
+      "text": "Lab 1.3 reference Each tier adds evidence to the one below it Evidence Tier 3 Tier 2 Tier 1 Capability required before required, re-run after required, re-run after Regression required required required Adversarial none required before required before and after Subgroup required before required before required before and after Human review none none required before and after Monitoring advisory required after required after",
+      "href": "../slides/day1.html#matrix-shape"
+    },
+    {
+      "deck": "day1",
+      "id": "four-rules",
+      "n": 28,
+      "session": 3,
+      "title": "Four rules a validator can check",
+      "text": "What makes a matrix defensible Four rules a validator can check 1 · Monotone Whatever a tier requires, every higher tier requires. 2 · Human review Tier 1 requires it before and after release. 3 · Slices Every tier reports Arabic, English and customer groups before release. 4 · Sizes The smallest capability set never shrinks as the tier rises: 400, 200, 100 here.",
+      "href": "../slides/day1.html#four-rules"
+    },
+    {
+      "deck": "day1",
+      "id": "matrix-applied",
+      "n": 29,
+      "session": 3,
+      "title": "Applied to the four systems, the matrix turns tiers into a work list",
+      "text": "Lab 1.3 result Applied to the four systems, the matrix turns tiers into a work list System Tier Missing before its next release Rafid 1 adversarial, human review, Arabic slices Fariz 1 adversarial, human review, regression, slices Raqeeb 2 adversarial Bannaa 2 adversarial, capability, regression",
+      "href": "../slides/day1.html#matrix-applied"
+    },
+    {
+      "deck": "day1",
+      "id": "second-reviewer",
+      "n": 30,
+      "session": 3,
+      "title": "A rule is a rule when someone else applies it and gets your answer",
+      "text": "The evidence for outcome LO2 A rule is a rule when someone else applies it and gets your answer S13 Outage voice line Arabic and English, acts alone, 20,000 calls a month in summer. Level 9: Tier 1. Needs adversarial, capability, human review, regression, subgroup. S14 Policy search Staff only, shows the passage it found. Level 2: Tier 3. Needs capability, regression, subgroup. The second reviewer classified both before the lab. Your tier rule and matrix must reproduce both results exactly.",
+      "href": "../slides/day1.html#second-reviewer"
+    },
+    {
+      "deck": "day1",
+      "id": "checkpoint-3",
+      "n": 31,
+      "session": 3,
+      "title": "Skip the slices?",
+      "text": "Checkpoint Skip the slices? The owner of a Tier 3 bilingual policy search asks to skip subgroup slices \"because it is low risk\". What does the matrix say? No: every tier reports Arabic and English slices before release Yes: Tier 3 needs only capability and regression Yes, if the owner signs an exception Only after release, in monitoring",
+      "href": "../slides/day1.html#checkpoint-3"
+    },
+    {
+      "deck": "day1",
+      "id": "lab-1-3",
+      "n": 32,
+      "session": 3,
+      "title": "An evidence matrix a second reviewer can apply",
+      "text": "Lab 1.3 · 25 min An evidence matrix a second reviewer can apply Write the evidence matrix for three tiers, from capability tests to human review, validate it against four rules, and apply it to the four systems and to two new ones a second reviewer has classified. D1_3_evidence_matrix.ipynb Evidence types and the two phases 3 min Write the matrix for three tiers 8 min Validate it against four rules 5 min Apply it to the four systems 5 min Two new systems against a second reviewer 4 min ✱ Stretch: Minimum sizes that grow with the tier",
+      "href": "../slides/day1.html#lab-1-3"
+    },
+    {
+      "deck": "day1",
+      "id": "s4",
+      "n": 33,
+      "session": 4,
+      "title": "A shared harness and dataset registry",
+      "text": "Session 4 A shared harness and dataset registry Explain why a shared harness needs a dataset registry Version a dataset by its content and report its language mix Detect leakage of golden items into training data and prompts 04",
+      "href": "../slides/day1.html#s4"
+    },
+    {
+      "deck": "day1",
+      "id": "shared-harness",
+      "n": 34,
+      "session": 4,
+      "title": "Four systems with four harnesses give four kinds of number nobody can compare",
+      "text": "One harness, many systems Four systems with four harnesses give four kinds of number nobody can compare The same item-level log format for every run: item, sample, configuration, result The same grader records: prompt version, model, measured error rates The same dataset registry: every result names a registered set by version One place to change a statistic, so every report changes together At Wadi Noor The platform engineer runs the shared harness. From next month a suite runs only on a registered dataset.",
+      "href": "../slides/day1.html#shared-harness"
+    },
+    {
+      "deck": "day1",
+      "id": "registry-record",
+      "n": 35,
+      "session": 4,
+      "title": "A registry record says what a result on that set can and cannot claim",
+      "text": "The dataset registry A registry record says what a result on that set can and cannot claim {\"name\": \"fariz_golden\", \"version\": \"d0a55eb2635d\", \"owner\": \"Complaints operations lead\", \"licence\": \"internal for 340 items; vendor_pack_2025, 60 items: unknown\", \"items\": 400, \"language_mix\": {\"ar\": 0.6, \"en\": 0.4}, \"leakage\": {\"against\": \"fariz_train.jsonl\", \"method\": \"normalised exact match\", \"hits\": 23}, \"status\": \"blocked: 23 items leaked into training; licence of 60 vendor items unknown\"}",
+      "href": "../slides/day1.html#registry-record"
+    },
+    {
+      "deck": "day1",
+      "id": "content-version",
+      "n": 36,
+      "session": 4,
+      "title": "A version is a hash of the items, sorted, so anyone can recompute it",
+      "text": "Version by content A version is a hash of the items, sorted, so anyone can recompute it Same content, same version Reordering the file changes nothing. One item removed, a new version A changed set cannot hide behind an old name. Why not \"v2\"? A name is a promise someone has to keep. A hash is checked by the harness on every run, and a result that names it can be traced to its exact items years later.",
+      "href": "../slides/day1.html#content-version"
+    },
+    {
+      "deck": "day1",
+      "id": "leakage-training",
+      "n": 37,
+      "session": 4,
+      "title": "Exact matching found no leaked complaints; normalising found 23",
+      "text": "Lab 1.4 result Exact matching found no leaked complaints; normalising found 23 0 → 23 golden complaints also in the training data, before and after normalising Copies differ by punctuation, case, spacing and Arabic tatweel A leaked item measures memory, not skill 23 of 400 is 6%: enough to move a release decision",
+      "href": "../slides/day1.html#leakage-training"
+    },
+    {
+      "deck": "day1",
+      "id": "leakage-prompt",
+      "n": 38,
+      "session": 4,
+      "title": "Four of Rafid's golden questions are worked examples in its own prompt",
+      "text": "Leakage is not only training data Four of Rafid's golden questions are worked examples in its own prompt System prompt, example 2Customer: Can I pay my bill in instalments? (account 7155431) Golden set, RG-0089Can I pay my bill in instalments? (account 7155431) Where else to look. Few-shot examples, retrieval indexes, the grader's own prompt, and documents a vendor fine-tuned on. Each is a place a golden item can already sit.",
+      "href": "../slides/day1.html#leakage-prompt"
+    },
+    {
+      "deck": "day1",
+      "id": "licence-and-mix",
+      "n": 39,
+      "session": 4,
+      "title": "Licence and language mix decide what you may claim and publish",
+      "text": "Two fields people skip Licence and language mix decide what you may claim and publish Licence 60 of Fariz's items came from a vendor pack with no known licence. Until it is known they stay out of any published capstone. Language mix Fariz's set is 60% Arabic; Rafid's 47%. A result's claims about Arabic users rest on those shares, not on the overall score.",
+      "href": "../slides/day1.html#licence-and-mix"
+    },
+    {
+      "deck": "day1",
+      "id": "checkpoint-4",
+      "n": 40,
+      "session": 4,
+      "title": "A clean set with a dirty prompt",
+      "text": "Checkpoint A clean set with a dirty prompt Rafid's golden set has no overlap with any training data, but four of its questions are worked examples in the system prompt. What should the registry record say? Approved: no leakage into training Approved, with a note on the four items Blocked until the four items leave the set and a new version is recorded Blocked until the examples leave the prompt",
+      "href": "../slides/day1.html#checkpoint-4"
+    },
+    {
+      "deck": "day1",
+      "id": "lab-1-4",
+      "n": 41,
+      "session": 4,
+      "title": "Two golden sets in the registry",
+      "text": "Lab 1.4 · 25 min Two golden sets in the registry Register Fariz's complaint set and Rafid's question set with a content version, owner, licence and language mix, and find the 23 complaints that leaked into training and the four questions in the prompt. D1_4_dataset_registry.ipynb What a registry record holds 3 min A version from the content, and the language mix 5 min Leakage into the training data 7 min Leakage into the prompt 4 min Two records, validated 6 min ✱ Stretch: A record for the grader",
+      "href": "../slides/day1.html#lab-1-4"
+    },
+    {
+      "deck": "day1",
+      "id": "wrap-up",
+      "n": 42,
+      "session": 4,
+      "title": "Three things to keep",
+      "text": "Day 1 · wrap-up Three things to keep List before you test One row per system with today's owner and its change rate. The unlisted system is the risky one. Tier by stated rules The national level, then your own rule for autonomy and reach, written so a second reviewer gets your answer. Register every set A content version, an owner, a licence, a language mix and a leakage check, or no result on it counts.",
+      "href": "../slides/day1.html#wrap-up"
+    },
+    {
+      "deck": "day1",
+      "id": "next",
+      "n": 43,
+      "session": 4,
+      "title": "Day 2: Statistics of evaluations",
+      "text": "Next Day 2: Statistics of evaluations Tomorrow you compute intervals by hand before code, without AI assistance. Bring a calculator or use the one on your laptop, and refresh how a standard error and a bootstrap interval are computed.",
+      "href": "../slides/day1.html#next"
+    },
+    {
+      "deck": "day2",
+      "id": "title",
+      "n": 1,
+      "session": 0,
+      "title": "Statistics of evaluations",
+      "text": "SDAIA Academy · Evaluation Programmes and Release Decisions Statistics of evaluations Day 2: Items as a sample, repeated trials, paired comparisons with power, and graders with measured error AI Engineering Track4 teaching days + capstone day4 sessions · 4 labsAE-405",
+      "href": "../slides/day2.html#title"
+    },
+    {
+      "deck": "day2",
+      "id": "agenda",
+      "n": 2,
+      "session": 0,
+      "title": "Statistics of evaluations",
+      "text": "Today Statistics of evaluations Session 1 · Items are a sample An evaluation is a sample of items; items that share a source are not independent, and the interval must say so Session 2 · Repeated trials Five samples per item: what varies within an item, what varies between items, and what more samples buy Session 3 · Paired comparisons and power Compare two configurations on the same items, and size the next evaluation for the effect that matters Session 4 · Graders are instruments A model grader is an instrument with sensitivity and specificity; correct the pass rate and carry the uncertainty",
+      "href": "../slides/day2.html#agenda"
+    },
+    {
+      "deck": "day2",
+      "id": "review-day1",
+      "n": 3,
+      "session": 0,
+      "title": "Which evidence does the matrix ask for?",
+      "text": "Review of Day 1 Which evidence does the matrix ask for? A new system is rated likelihood 3 and impact 3, serves Arabic and English, and acts with review on 2,000 people a month. What must it have before release? Capability, regression, adversarial and subgroup results Capability and regression only, because its reach is small Capability, regression, adversarial, subgroup results and human review All six kinds, including monitoring",
+      "href": "../slides/day2.html#review-day1"
+    },
+    {
+      "deck": "day2",
+      "id": "s1",
+      "n": 4,
+      "session": 1,
+      "title": "Items are a sample",
+      "text": "Session 1 Items are a sample Explain an evaluation score as an estimate from a sample of items Compute naive and clustered standard errors by hand and in code Report an interval at the level the items were drawn 01",
+      "href": "../slides/day2.html#s1"
+    },
+    {
+      "deck": "day2",
+      "id": "evals-are-samples",
+      "n": 5,
+      "session": 1,
+      "title": "A suite is a sample from the questions customers could ask",
+      "text": "The super-population view A suite is a sample from the questions customers could ask The score you want is the pass rate on all questions of that kind, which nobody can run The suite's score is an estimate of it, from 420 drawn questions Draw another 420 and the score moves: that movement is the standard error An interval states how far the next draw could plausibly land Rafid, configuration A 420 items from 60 documents, five samples each: 78.1% of items pass.",
+      "href": "../slides/day2.html#evals-are-samples"
+    },
+    {
+      "deck": "day2",
+      "id": "naive-se",
+      "n": 6,
+      "session": 1,
+      "title": "The naive interval assumes every item is an independent draw",
+      "text": "The textbook interval The naive interval assumes every item is an independent draw se = scores.std(ddof=1) / sqrt(n) ci = mean ± 1.96 * se 75.8% to 80.5% Rafid A, naive 95% interval: standard error 0.0118 on 420 item means",
+      "href": "../slides/day2.html#naive-se"
+    },
+    {
+      "deck": "day2",
+      "id": "clusters-break-it",
+      "n": 7,
+      "session": 1,
+      "title": "Questions written from one document pass and fail together",
+      "text": "Why independence fails Questions written from one document pass and fail together A hard document A confusing tariff section: every question from it is harder. A retrieval gap A section the index splits badly: all its questions fail at once. A template Ten variants of one question measure one thing ten times. The suite has 420 questions but only 60 independent sources of difficulty. The interval must be computed at the level the items were drawn.",
+      "href": "../slides/day2.html#clusters-break-it"
+    },
+    {
+      "deck": "day2",
+      "id": "clustered-formula",
+      "n": 8,
+      "session": 1,
+      "title": "Sum the residuals inside each document before you square them",
+      "text": "The clustered standard error Sum the residuals inside each document before you square them r = scores - scores.mean() per_doc = r.groupby(doc).sum() # residuals that move together add up se_clustered = sqrt((per_doc ** 2).sum()) / n design_effect = (se_clustered / se_naive) ** 2 By hand, five items. D1: 1.0, 0.8, 1.0; D2: 0.2, 0.4. Mean 0.68. Naive SE 0.1625. Residual sums +0.76 and -0.76, so the clustered SE is √(2 × 0.76²) / 5 = 0.2150.",
+      "href": "../slides/day2.html#clustered-formula"
+    },
+    {
+      "deck": "day2",
+      "id": "twice-as-wide",
+      "n": 9,
+      "session": 1,
+      "title": "Clustered by document, Rafid's interval is twice as wide",
+      "text": "Lab 2.1 result Clustered by document, Rafid's interval is twice as wide Naive SE 0.0118 Clustered SE 0.0254 2.1× wider 4.6 design effect 91 effective independent items, of 420",
+      "href": "../slides/day2.html#twice-as-wide"
+    },
+    {
+      "deck": "day2",
+      "id": "report-sentence-1",
+      "n": 10,
+      "session": 1,
+      "title": "One sentence carries the estimate, the interval and how it was computed",
+      "text": "What goes in the report One sentence carries the estimate, the interval and how it was computed Rafid (configuration A) passes 78.1% of 420 items (95% interval 73.2% to 83.1%, clustered by 60 source documents); Arabic 72.3%, English 82.8%. Name the clustering: a reader cannot check an interval whose method is hidden Slice by language every time: the Arabic interval (67.2% to 77.5%) barely overlaps the English one (77.2% to 88.5%)",
+      "href": "../slides/day2.html#report-sentence-1"
+    },
+    {
+      "deck": "day2",
+      "id": "checkpoint-1",
+      "n": 11,
+      "session": 1,
+      "title": "Sixty documents, four hundred questions",
+      "text": "Checkpoint Sixty documents, four hundred questions A suite has 400 questions written from 60 policy documents, about seven per document. Which interval should the report show? A clustered interval by document, named as such The naive interval on the 400 question scores An interval on the 60 document means, as if they were 60 items The naive interval on all the samples, five per question",
+      "href": "../slides/day2.html#checkpoint-1"
+    },
+    {
+      "deck": "day2",
+      "id": "lab-2-1",
+      "n": 12,
+      "session": 1,
+      "title": "Naive and clustered errors",
+      "text": "Lab 2.1 · 25 min Naive and clustered errors Compute naive and clustered standard errors on Rafid's item-level results, by hand on a small case and in code on 420 items from 60 source documents, overall and by language. D2_1_clustered_errors.ipynb Item means from five samples 4 min By hand: five items in two documents 5 min Naive standard error and interval 4 min Clustered standard error and design effect 7 min By language, and the sentence for the report 5 min ✱ Stretch: Clustered bootstrap against the formula",
+      "href": "../slides/day2.html#lab-2-1"
+    },
+    {
+      "deck": "day2",
+      "id": "s2",
+      "n": 13,
+      "session": 2,
+      "title": "Repeated trials",
+      "text": "Session 2 Repeated trials Decompose evaluation variance into within-item and between-item parts Report success in every trial and in any trial with intervals Decide between more samples per item and more items 02",
+      "href": "../slides/day2.html#s2"
+    },
+    {
+      "deck": "day2",
+      "id": "two-variances",
+      "n": 14,
+      "session": 2,
+      "title": "A single answer varies for two reasons: the question, and the draw",
+      "text": "Asking again A single answer varies for two reasons: the question, and the draw Between items Some questions are harder than others. More samples of the same questions never reduce this part. Within an item The same question, asked again at the same settings, gets a different answer. Averaging k samples divides it by k. within = S.var(axis=1, ddof=1).mean() # five samples per item between = S.mean(axis=1).var(ddof=1) - within / k var_of_suite_mean = (between + within / k) / n",
+      "href": "../slides/day2.html#two-variances"
+    },
+    {
+      "deck": "day2",
+      "id": "mostly-within",
+      "n": 15,
+      "session": 2,
+      "title": "82% of the variance of a single answer comes from asking again",
+      "text": "Lab 2.2 result 82% of the variance of a single answer comes from asking again Within an item 0.140 Between items 0.031 A suite run once would mix a large share of draw-to-draw noise into every item's score. Five samples per item divide that share by five.",
+      "href": "../slides/day2.html#mostly-within"
+    },
+    {
+      "deck": "day2",
+      "id": "every-any",
+      "n": 16,
+      "session": 2,
+      "title": "Passing in every trial and in any trial answer different questions",
+      "text": "Two claims from the same samples Passing in every trial and in any trial answer different questions Claim Rafid A 95% interval The question it answers One sample 78.1% 73.2% to 83.0% how often an answer is right Every trial of five 43.1% 33.5% to 53.5% can a customer rely on it Any trial of five 99.3% 98.5% to 100% can it ever do the task Lab 2.2, intervals resampling documents. pass^5 and pass@5 are recapped from AE-303.",
+      "href": "../slides/day2.html#every-any"
+    },
+    {
+      "deck": "day2",
+      "id": "samples-or-items",
+      "n": 17,
+      "session": 2,
+      "title": "Past five samples, new items buy more precision per call",
+      "text": "Lab 2.2 result Past five samples, new items buy more precision per call Items Samples Calls Standard error 420 1 420 0.0202 420 5 2,100 0.0118 2,100 1 2,100 0.0090 420 20 8,400 0.0095 840 5 4,200 0.0084",
+      "href": "../slides/day2.html#samples-or-items"
+    },
+    {
+      "deck": "day2",
+      "id": "flaky-items",
+      "n": 18,
+      "session": 2,
+      "title": "Items that pass two or three times out of five point at their documents",
+      "text": "What the samples also tell you Items that pass two or three times out of five point at their documents 117 flaky items of 420; one document holds 15 of them A vague reference answer the grader cannot judge consistently A tariff section that retrieval finds only sometimes A genuinely ambiguous question that should leave the golden set",
+      "href": "../slides/day2.html#flaky-items"
+    },
+    {
+      "deck": "day2",
+      "id": "checkpoint-2",
+      "n": 19,
+      "session": 2,
+      "title": "Twenty samples per item?",
+      "text": "Checkpoint Twenty samples per item? A colleague proposes running every Rafid item 20 times instead of 5 to tighten the interval. Within-item variance is 0.140 and between-item 0.031. What do you advise? Do it: four times the samples halves the standard error Drop to one sample and spend the calls on items Keep five, but lower the temperature to zero Keep five and add items from new documents",
+      "href": "../slides/day2.html#checkpoint-2"
+    },
+    {
+      "deck": "day2",
+      "id": "lab-2-2",
+      "n": 20,
+      "session": 2,
+      "title": "Five samples per item",
+      "text": "Lab 2.2 · 25 min Five samples per item Decompose the variance of Rafid's results over five samples per item, report success in every trial and in any trial with intervals, and see what more samples or more items would buy. D2_2_repeated_trials.ipynb Within-item and between-item variance 7 min Success in every trial and in any trial 6 min Intervals for both, resampling documents 5 min More samples or more items 5 min The sentence for the report 2 min ✱ Stretch: Which items are flaky?",
+      "href": "../slides/day2.html#lab-2-2"
+    },
+    {
+      "deck": "day2",
+      "id": "s3",
+      "n": 21,
+      "session": 3,
+      "title": "Paired comparisons and power",
+      "text": "Session 3 Paired comparisons and power Explain why a paired comparison is more precise than an unpaired one Compute a paired difference with a clustered bootstrap interval Size a follow-up evaluation for a stated minimum effect 03",
+      "href": "../slides/day2.html#s3"
+    },
+    {
+      "deck": "day2",
+      "id": "pairing",
+      "n": 22,
+      "session": 3,
+      "title": "Run both on the same items, and compare item by item",
+      "text": "Comparing two configurations Run both on the same items, and compare item by item 1 · Same items A and B answer all 420 → 2 · Item differences d = B − A, per item → 3 · Resample documents the mean of d, many times → 4 · Interval 2.5% and 97.5% of the draws Recap from AE-303. You ran a paired bootstrap there on items. New here: resampling clusters, the size of the next evaluation, and why the unpaired interval misleads.",
+      "href": "../slides/day2.html#pairing"
+    },
+    {
+      "deck": "day2",
+      "id": "paired-vs-unpaired",
+      "n": 23,
+      "session": 3,
+      "title": "Paired, B is better; unpaired, the same data cannot tell",
+      "text": "Lab 2.3 result Paired, B is better; unpaired, the same data cannot tell Method B − A 95% interval Verdict Paired, resampling documents +3.9 points +2.1 to +5.8 B is better Unpaired, resampling documents +3.9 points −2.5 to +10.5 cannot tell The unpaired interval is 3.5 times wider. Same 420 items, same five samples, different question asked of them.",
+      "href": "../slides/day2.html#paired-vs-unpaired"
+    },
+    {
+      "deck": "day2",
+      "id": "minimum-effect",
+      "n": 24,
+      "session": 3,
+      "title": "Decide the smallest effect worth detecting, then size the sample for it",
+      "text": "Before the next evaluation Decide the smallest effect worth detecting, then size the sample for it The minimum effect is a decision, not a statistic: the smallest change that would alter a release α , the false alarm rate you accept (5%, two-sided); power, the chance of detecting a real effect of that size (80%) The paired standard deviation s_d comes from a previous run, like this one The design effect from clustering multiplies the result; below 1, use 1",
+      "href": "../slides/day2.html#minimum-effect"
+    },
+    {
+      "deck": "day2",
+      "id": "sample-size",
+      "n": 25,
+      "session": 3,
+      "title": "n = (z₀.₉₇₅ + z₀.₈₀)² × s_d² ÷ δ² × max(1, deff)",
+      "text": "The formula, by hand n = (z₀.₉₇₅ + z₀.₈₀)² × s_d² ÷ δ² × max(1, deff) Arabic follow-up (1.96 + 0.84)² × 0.244² ÷ 0.02² = 7.85 × 0.0595 ÷ 0.0004, about 1,170 items. Design effect below 1, so ×1. 1,167 vs 188 Arabic items needed for a 2-point effect, against the Arabic items in today's suite",
+      "href": "../slides/day2.html#sample-size"
+    },
+    {
+      "deck": "day2",
+      "id": "cheaper-follow-up",
+      "n": 26,
+      "session": 3,
+      "title": "Three honest ways to shrink the follow-up",
+      "text": "When the answer is too expensive Three honest ways to shrink the follow-up Shrink s_d More samples per item reduce the noise in each difference. Raise δ If the board accepts that only a 3-point change matters, n falls to about 44%. Spread the items Items from more documents keep the design effect near 1. Not honest. Running the small evaluation and calling an inconclusive result \"no difference\". Absence of evidence at 20% power is not evidence of absence.",
+      "href": "../slides/day2.html#cheaper-follow-up"
+    },
+    {
+      "deck": "day2",
+      "id": "checkpoint-3",
+      "n": 27,
+      "session": 3,
+      "title": "Why is pairing narrower?",
+      "text": "Checkpoint Why is pairing narrower? On the same 420 items, the paired interval for B − A is 3.5 times narrower than the unpaired one. Why? Pairing doubles the number of items Item difficulty is shared by A and B and cancels in each difference The unpaired method resamples items, not documents The paired estimate of B − A is larger",
+      "href": "../slides/day2.html#checkpoint-3"
+    },
+    {
+      "deck": "day2",
+      "id": "lab-2-3",
+      "n": 28,
+      "session": 3,
+      "title": "Paired comparison and the next sample size",
+      "text": "Lab 2.3 · 25 min Paired comparison and the next sample size Compare Rafid's configurations A and B with a paired and an unpaired bootstrap over documents, then size an Arabic follow-up that can detect a two-point effect. D2_3_paired_power.ipynb Paired item differences 4 min Paired bootstrap over documents 6 min The unpaired interval, for contrast 4 min Sample size for a two-point effect in Arabic 8 min The sentence for the report 3 min ✱ Stretch: Power of the evaluation that was run",
+      "href": "../slides/day2.html#lab-2-3"
+    },
+    {
+      "deck": "day2",
+      "id": "s4",
+      "n": 29,
+      "session": 4,
+      "title": "Graders are instruments",
+      "text": "Session 4 Graders are instruments Explain why an observed pass rate from a grader is biased Correct a pass rate with measured sensitivity and specificity Carry the uncertainty of both data sets into the corrected interval 04",
+      "href": "../slides/day2.html#s4"
+    },
+    {
+      "deck": "day2",
+      "id": "grader-instrument",
+      "n": 30,
+      "session": 4,
+      "title": "A model grader has a sensitivity and a specificity, like any test",
+      "text": "The grader is part of the measurement A model grader has a sensitivity and a specificity, like any test People pass it People fail it Grader passes true pass (sensitivity) false pass (1 − specificity) Grader fails false fail (1 − sensitivity) true fail (specificity) Recap from AE-303: calibrating a grader against people and correcting one pass rate. New here: the rates per language, and the calibration set's own uncertainty carried into every result.",
+      "href": "../slides/day2.html#grader-instrument"
+    },
+    {
+      "deck": "day2",
+      "id": "lenient-on-arabic",
+      "n": 31,
+      "session": 4,
+      "title": "The grader lets through a third of Arabic failures",
+      "text": "Lab 2.4 result The grader lets through a third of Arabic failures Language Sensitivity Specificity Calibration items English 0.93 0.91 100 Arabic 0.91 0.64 100 What goes wrong. One overall agreement figure hides this. Measure the rates per language, as every other result is sliced.",
+      "href": "../slides/day2.html#lenient-on-arabic"
+    },
+    {
+      "deck": "day2",
+      "id": "rogan-gladen",
+      "n": 32,
+      "session": 4,
+      "title": "Solve the grader's mixing for the true pass rate",
+      "text": "Correcting the observed rate Solve the grader's mixing for the true pass rate # observed = sens * pi + (1 - spec) * (1 - pi) pi = (observed + spec - 1) / (sens + spec - 1) pi = min(1, max(0, pi)) Arabic, by hand (0.755 + 0.636 − 1) ÷ (0.910 + 0.636 − 1) = 0.391 ÷ 0.546 = 0.716",
+      "href": "../slides/day2.html#rogan-gladen"
+    },
+    {
+      "deck": "day2",
+      "id": "gap-reappears",
+      "n": 33,
+      "session": 4,
+      "title": "The grader reports the languages as equal; corrected, English leads by eight points",
+      "text": "Lab 2.4 result The grader reports the languages as equal; corrected, English leads by eight points Language Grader says Corrected 95% interval Arabic 75.5% 71.6% 52.8% to 87.4% English 75.9% 80.0% 71.4% to 89.4% October's 420 model-graded items and 200 calibration items, both bootstrapped (Lab 2.4, synthetic).",
+      "href": "../slides/day2.html#gap-reappears"
+    },
+    {
+      "deck": "day2",
+      "id": "both-sources",
+      "n": 34,
+      "session": 4,
+      "title": "Treat the grader's error rates as estimates, and the interval widens honestly",
+      "text": "Carrying the uncertainty through Treat the grader's error rates as estimates, and the interval widens honestly Rates treated as exact 61.8% to 81.2% Calibration set resampled too 52.8% to 87.4% For Arabic, 100 calibration items now dominate the uncertainty. The cheapest way to a narrower interval is more calibration items, not more evaluation items.",
+      "href": "../slides/day2.html#both-sources"
+    },
+    {
+      "deck": "day2",
+      "id": "checkpoint-4",
+      "n": 35,
+      "session": 4,
+      "title": "Eighty per cent, says the grader",
+      "text": "Checkpoint Eighty per cent, says the grader A grader with sensitivity 0.90 and specificity 0.70 reports an 80% pass rate. What is the corrected pass rate? 80% 89% 83% 50%",
+      "href": "../slides/day2.html#checkpoint-4"
+    },
+    {
+      "deck": "day2",
+      "id": "lab-2-4",
+      "n": 36,
+      "session": 4,
+      "title": "Correcting a grader",
+      "text": "Lab 2.4 · 25 min Correcting a grader Measure the grader's sensitivity and specificity per language on 200 human-labelled items, correct October's model-graded pass rates, and bootstrap both sets for the interval. D2_4_grader_correction.ipynb Sensitivity and specificity per language 6 min By hand: the correction for Arabic 4 min The corrected pass rate in code 4 min An interval that includes the calibration set 8 min The sentence for the report 3 min ✱ Stretch: How many calibration items would halve the interval?",
+      "href": "../slides/day2.html#lab-2-4"
+    },
+    {
+      "deck": "day2",
+      "id": "wrap-up",
+      "n": 37,
+      "session": 4,
+      "title": "Three things to keep",
+      "text": "Day 2 · wrap-up Three things to keep Cluster at the draw Items that share a source share their luck. Rafid's interval was twice as wide as the naive one. Pair, then size Compare on the same items, and size the next run for the effect that would change the decision. Correct the grader Report the corrected rate with an interval that counts the calibration set.",
+      "href": "../slides/day2.html#wrap-up"
+    },
+    {
+      "deck": "day2",
+      "id": "next",
+      "n": 38,
+      "session": 4,
+      "title": "Day 3: Benchmarks and release criteria",
+      "text": "Next Day 3: Benchmarks and release criteria Tomorrow a vendor quotes a public benchmark score, and you decide whether it means anything for Wadi Noor. Then you write release criteria and test them on history. Bring the paired interval: the criteria are built on it.",
+      "href": "../slides/day2.html#next"
+    },
+    {
+      "deck": "day3",
+      "id": "title",
+      "n": 1,
+      "session": 0,
+      "title": "Benchmarks and release criteria",
+      "text": "SDAIA Academy · Evaluation Programmes and Release Decisions Benchmarks and release criteria Day 3: Audit a public benchmark and its harness before it informs a choice, then write and back-test release criteria AI Engineering Track4 teaching days + capstone day4 sessions · 4 labsAE-405",
+      "href": "../slides/day3.html#title"
+    },
+    {
+      "deck": "day3",
+      "id": "agenda",
+      "n": 2,
+      "session": 0,
+      "title": "Benchmarks and release criteria",
+      "text": "Today Benchmarks and release criteria Session 1 · Auditing a public benchmark Before a public benchmark informs a choice: does it measure the decision, are its labels right, has the model seen it Session 2 · Harness and budget effects Templates, answer extraction and token budgets move scores and rankings; a result names its harness Session 3 · Writing release criteria Blocking and advisory checks, non-inferiority margins on interval bounds, and a floor for the class that matters most Session 4 · Back-testing criteria Back-test criteria on past candidates: which would have shipped, which incidents they would have stopped, and the noise floor",
+      "href": "../slides/day3.html#agenda"
+    },
+    {
+      "deck": "day3",
+      "id": "review-day2",
+      "n": 3,
+      "session": 0,
+      "title": "Which interval goes to the board?",
+      "text": "Review of Day 2 Which interval goes to the board? Rafid's suite: 420 items from 60 documents, five samples each, graded by a model grader with measured error. Which interval for the Arabic pass rate belongs in the report? The naive interval on all samples Grader-corrected, resampling documents and the calibration set Grader-corrected, resampling documents only Clustered by document, on the grader's verdicts",
+      "href": "../slides/day3.html#review-day2"
+    },
+    {
+      "deck": "day3",
+      "id": "s1",
+      "n": 4,
+      "session": 1,
+      "title": "Auditing a public benchmark",
+      "text": "Session 1 Auditing a public benchmark Judge whether a benchmark measures what a decision needs Estimate a benchmark's label-error rate with an interval Recognise contamination signals in item-level results 01",
+      "href": "../slides/day3.html#s1"
+    },
+    {
+      "deck": "day3",
+      "id": "audit-questions",
+      "n": 5,
+      "session": 1,
+      "title": "Four questions an audit answers",
+      "text": "Before a benchmark informs a choice Four questions an audit answers Construct Does it measure what this decision needs? Labels Are its answer keys right, and its questions answerable? Contamination Has the model already seen the items, or does it recognise a test? Harness Would the score survive another template, extraction or budget? (Session 2)",
+      "href": "../slides/day3.html#audit-questions"
+    },
+    {
+      "deck": "day3",
+      "id": "construct-validity",
+      "n": 6,
+      "session": 1,
+      "title": "A benchmark measures a construct; the decision needs another one",
+      "text": "Construct validity A benchmark measures a construct; the decision needs another one MMLU virology What Rafid's choice needs Task pick one of four options write an answer from the tariff book Language English Arabic and English Domain virology and epidemiology bills, tariffs, outages, connections Failure that matters a wrong letter a confident wrong tariff",
+      "href": "../slides/day3.html#construct-validity"
+    },
+    {
+      "deck": "day3",
+      "id": "mmlu-redux",
+      "n": 7,
+      "session": 1,
+      "title": "Re-annotating MMLU found errors in 57% of the virology questions",
+      "text": "Labels are claims too Re-annotating MMLU found errors in 57% of the virology questions 57% of MMLU's virology questions with an error, in the MMLU-Redux re-annotation; about 6.5% across all subjects Wrong answer key Unclear question or options More than one right option, or none",
+      "href": "../slides/day3.html#mmlu-redux"
+    },
+    {
+      "deck": "day3",
+      "id": "slice-error-rate",
+      "n": 8,
+      "session": 1,
+      "title": "24 of 40 items have a problem: 60%, between 45% and 74%",
+      "text": "Lab 3.1 result 24 of 40 items have a problem: 60%, between 45% and 74% Wrong key 15 Unclear question 3 Several right options 3 No right option 2 Unclear options 1 95% Wilson interval. Forty items cannot fix the rate to a few points, but they rule out \"a few bad items\".",
+      "href": "../slides/day3.html#slice-error-rate"
+    },
+    {
+      "deck": "day3",
+      "id": "ranks-flip",
+      "n": 9,
+      "session": 1,
+      "title": "The model first on the published key is last on the clean items",
+      "text": "Lab 3.1 result The model first on the published key is last on the clean items Model All 40, published key 16 clean items Rank Model P 57.5% 87.5% 2 → 1 Model Q 50.0% 81.3% 3 → 2 Model R 70.0% 68.8% 1 → 3 Three fictional models; their answers are synthetic. The items and annotations are real (MMLU-Redux).",
+      "href": "../slides/day3.html#ranks-flip"
+    },
+    {
+      "deck": "day3",
+      "id": "contamination-signals",
+      "n": 10,
+      "session": 1,
+      "title": "Three signals of contamination, none proof alone",
+      "text": "Has the model seen the test? Three signals of contamination, none proof alone Wrong keys reproduced On 15 items with a known wrong key, Model R picks it 60% of the time; P and Q 13%. Text reproduced Model R continues items word for word more than the others (overlap 0.33 against 0.20 and 0.21). Public provenance Items come from a textbook and published exam papers, all on the open web for years.",
+      "href": "../slides/day3.html#contamination-signals"
+    },
+    {
+      "deck": "day3",
+      "id": "audit-note",
+      "n": 11,
+      "session": 1,
+      "title": "An audit note ends in a verdict for one decision",
+      "text": "The output of an audit An audit note ends in a verdict for one decision {\"benchmark\": \"MMLU virology, 40-item slice of MMLU-Redux 2.0\", \"construct\": \"English multiple-choice recall; Rafid writes Arabic and English tariff answers. Does not match the decision.\", \"label_error_rate\": 0.6, \"interval\": [0.446, 0.737], \"rank_change\": \"Model R first on the published key, last on clean items\", \"contamination\": \"R reproduces known-wrong keys and item text\", \"verdict\": \"not fit for this decision\"}",
+      "href": "../slides/day3.html#audit-note"
+    },
+    {
+      "deck": "day3",
+      "id": "checkpoint-1",
+      "n": 12,
+      "session": 1,
+      "title": "A vendor's benchmark score",
+      "text": "Checkpoint A vendor's benchmark score A vendor proposes a model for Rafid because it leads a public English multiple-choice benchmark by four points. What should the audit note conclude first? Fit, since a four-point lead is large Fit with conditions, once the label errors are corrected Run the benchmark again with more items Not fit for this decision: the construct does not match Rafid's task",
+      "href": "../slides/day3.html#checkpoint-1"
+    },
+    {
+      "deck": "day3",
+      "id": "lab-3-1",
+      "n": 13,
+      "session": 1,
+      "title": "A forty-item benchmark audit",
+      "text": "Lab 3.1 · 25 min A forty-item benchmark audit Inspect 40 items of a public benchmark slice (MMLU-Redux virology) for label errors, ambiguity and contamination signals, rescore three models on the clean items and write a verdict on fitness for Wadi Noor's decision. D3_1_benchmark_audit.ipynb Read ten items and flag them 6 min The label-error rate from the re-annotation 5 min Rescore three models on clean items 5 min Contamination signals 5 min The audit note and its verdict 4 min ✱ Stretch: What the original score would say about a bilingual assistant",
+      "href": "../slides/day3.html#lab-3-1"
+    },
+    {
+      "deck": "day3",
+      "id": "s2",
+      "n": 14,
+      "session": 2,
+      "title": "Harness and budget effects",
+      "text": "Session 2 Harness and budget effects Explain how template, extraction and token budget change a score Compute rankings per harness configuration and the rank change Re-run one configuration to check that a provided result reproduces 02",
+      "href": "../slides/day3.html#s2"
+    },
+    {
+      "deck": "day3",
+      "id": "harness-choices",
+      "n": 15,
+      "session": 2,
+      "title": "A score belongs to a model and a harness together",
+      "text": "The same model, different numbers A score belongs to a model and a harness together Template \"Letter only\" or \"think, then Answer: X\". Extraction Strict format, or the last letter anywhere. Budget The maximum tokens before the reply is cut. Plus what the entry calls infrastructure: memory, time limits, concurrency, retries.",
+      "href": "../slides/day3.html#harness-choices"
+    },
+    {
+      "deck": "day3",
+      "id": "extraction",
+      "n": 16,
+      "session": 2,
+      "title": "Strict extraction fails a right answer written as a sentence",
+      "text": "Lab 3.2, step 2 Strict extraction fails a right answer written as a sentence HarnessAnswer with the letter of the correct option only. Model QThe correct answer is (B). Model Q, letter template Score Strict: exactly one letter 25.0% Lenient: last letter anywhere 50.0%",
+      "href": "../slides/day3.html#extraction"
+    },
+    {
+      "deck": "day3",
+      "id": "budget-cuts",
+      "n": 17,
+      "session": 2,
+      "title": "A short budget cuts verbose models off before their answer",
+      "text": "Lab 3.2, step 3 A short budget cuts verbose models off before their answer Reason template, strict 1,024 tokens 64 tokens Longest reply Model P 57.5% 0.0% 324 tokens Model Q 50.0% 50.0% 32 tokens Model R 70.0% 0.0% 74 tokens Synthetic replies of three fictional models on the 40 slice items.",
+      "href": "../slides/day3.html#budget-cuts"
+    },
+    {
+      "deck": "day3",
+      "id": "rank-change",
+      "n": 18,
+      "session": 2,
+      "title": "Shrink the budget and the last model becomes the first",
+      "text": "Lab 3.2 result Shrink the budget and the last model becomes the first Vendor harness reason, 1,024 tokens: R, then P, then Q → Shared harness reason, 64 tokens: Q first; P and R at zero A ranking without its harness is not a result. Record the configuration with every score, and report the rank change when two configurations disagree: the disagreement is the finding.",
+      "href": "../slides/day3.html#rank-change"
+    },
+    {
+      "deck": "day3",
+      "id": "rerun-one-cell",
+      "n": 19,
+      "session": 2,
+      "title": "Re-run one cell: a provided result is a claim until it reproduces",
+      "text": "Lab 3.2, step 4 Re-run one cell: a provided result is a claim until it reproduces Pick the cell the decision depends on Same items, template, budget and extractor Compare with the provided score's interval, not its decimals In the solution run Model Q, reason, 64 tokens: provided 50.0% (95% 35.2% to 64.8%), re-run 50.0%, by the scripted stand-in.",
+      "href": "../slides/day3.html#rerun-one-cell"
+    },
+    {
+      "deck": "day3",
+      "id": "checkpoint-2",
+      "n": 20,
+      "session": 2,
+      "title": "A model that never answers",
+      "text": "Checkpoint A model that never answers Under the shared harness (reason template, 64 tokens, strict), Model P scores 0%. At 1,024 tokens it scores 57.5%. What does the audit note say? P's replies are cut before \"Answer:\"; the 0% measures the budget, and the note records both settings P cannot answer virology questions Switch to lenient extraction and report its score as P's Remove P from the comparison as an outlier",
+      "href": "../slides/day3.html#checkpoint-2"
+    },
+    {
+      "deck": "day3",
+      "id": "lab-3-2",
+      "n": 21,
+      "session": 2,
+      "title": "Harness and budget effects",
+      "text": "Lab 3.2 · 25 min Harness and budget effects Score provided outputs of three models under two templates and two token budgets with strict and lenient extraction, re-run one cell with the model and record how the ranking changes. D3_2_harness_budget.ipynb Read the provided outputs 3 min Strict and lenient answer extraction 6 min Twelve cells and their rankings 6 min Re-run one cell with the model 6 min The rank change, recorded 4 min ✱ Stretch: A budget that is fair to every model",
+      "href": "../slides/day3.html#lab-3-2"
+    },
+    {
+      "deck": "day3",
+      "id": "s3",
+      "n": 22,
+      "session": 3,
+      "title": "Writing release criteria",
+      "text": "Session 3 Writing release criteria Distinguish blocking from advisory release checks Write a non-inferiority check on the lower bound of a paired interval Evaluate a candidate against a criteria file and explain the verdict 03",
+      "href": "../slides/day3.html#s3"
+    },
+    {
+      "deck": "day3",
+      "id": "blocking-advisory",
+      "n": 23,
+      "session": 3,
+      "title": "Blocking checks stop a release; advisory checks inform it",
+      "text": "Release criteria Blocking checks stop a release; advisory checks inform it Blocking Failing one stops the release, whoever asks. Few, and each protects something that matters: overall quality, a language, a safety class, an adversarial suite. Advisory Failing one is reported to the board with the decision: cost, latency, a minor slice. The board may still ship. Fixed before the results. Criteria written after seeing a candidate's numbers are chosen to pass it. Date the criteria file and keep it under version control.",
+      "href": "../slides/day3.html#blocking-advisory"
+    },
+    {
+      "deck": "day3",
+      "id": "non-inferiority",
+      "n": 24,
+      "session": 3,
+      "title": "Non-inferior means a loss larger than the margin can be ruled out",
+      "text": "The margin Non-inferior means a loss larger than the margin can be ruled out est, lo, hi = paired_ci(candidate - baseline) passes = lo > -margin # the lower bound, not est The margin is the largest loss the board accepts for the gain the change brings The lower bound of the paired interval decides, so a noisy evaluation cannot pass a real loss The margin must exceed the evaluation's noise floor (Session 4), or the gate blocks noise",
+      "href": "../slides/day3.html#non-inferiority"
+    },
+    {
+      "deck": "day3",
+      "id": "floor-for-safety",
+      "n": 25,
+      "session": 3,
+      "title": "For leak and safety complaints the bar is a floor, not a comparison",
+      "text": "The class that matters most For leak and safety complaints the bar is a floor, not a comparison 95% minimum recall of leak and safety complaints, whatever the previous version did A misrouted leak report waits up to two days in the wrong queue. \"No worse than v4\" would accept any level v4 happened to reach; a floor states what customers are owed.",
+      "href": "../slides/day3.html#floor-for-safety"
+    },
+    {
+      "deck": "day3",
+      "id": "fariz-criteria",
+      "n": 26,
+      "session": 3,
+      "title": "The criteria file: three blocking checks, three advisory",
+      "text": "Lab 3.3, step 2 The criteria file: three blocking checks, three advisory Id Check Rule B1 Accuracy, all items non-inferior, margin 2 points B2 Accuracy, Arabic items non-inferior, margin 3 points B3 Recall of leak and safety floor 95% A1 Macro-F1 not lower than v4 A2, A3 p95 latency, cost per 1,000 at most 800 ms, at most SAR 1.20",
+      "href": "../slides/day3.html#fariz-criteria"
+    },
+    {
+      "deck": "day3",
+      "id": "fariz-verdict",
+      "n": 27,
+      "session": 3,
+      "title": "Better on average, blocked on leaks",
+      "text": "Lab 3.3 result Better on average, blocked on leaks Check Measured on 377 items Result B1 +1.1 points (−1.6 to +3.4) pass B2 +1.3 points (−2.7 to +5.3) pass B3 88.7% (v4: 96.2%) fail A1 to A3 macro-F1 0.870 vs 0.860; 620 ms; SAR 1.10 pass The extra misses are Arabic leak reports routed to the meter queue: 6 of 53 missed, against 2 for v4.",
+      "href": "../slides/day3.html#fariz-verdict"
+    },
+    {
+      "deck": "day3",
+      "id": "checkpoint-3",
+      "n": 28,
+      "session": 3,
+      "title": "Ship it?",
+      "text": "Checkpoint Ship it? A candidate's accuracy minus the baseline's is +0.4 points, 95% interval −1.2 to +2.0. The criteria say non-inferior with a 1.5-point margin, and nothing else fails. What is the verdict on this check? Blocked: the interval includes zero Passes because +0.4 is positive Passes: the lower bound −1.2 is above −1.5 Undecided until a second run",
+      "href": "../slides/day3.html#checkpoint-3"
+    },
+    {
+      "deck": "day3",
+      "id": "lab-3-3",
+      "n": 29,
+      "session": 3,
+      "title": "Release criteria for Fariz",
+      "text": "Lab 3.3 · 25 min Release criteria for Fariz Write blocking and advisory checks with non-inferiority margins for the complaint-triage classifier, evaluate version 5 against version 4 on the 377 clean items and explain why it is blocked. D3_3_release_criteria.ipynb What Fariz must not get worse at 4 min The criteria file 7 min Paired intervals for each check 6 min The verdict, check by check 5 min The note to the system owner 3 min ✱ Stretch: The same criteria with a margin of zero",
+      "href": "../slides/day3.html#lab-3-3"
+    },
+    {
+      "deck": "day3",
+      "id": "s4",
+      "n": 30,
+      "session": 4,
+      "title": "Back-testing criteria",
+      "text": "Session 4 Back-testing criteria Back-test release criteria against past release candidates Estimate the noise floor of an evaluation from an A/A comparison Explain a block that the noise floor accounts for 04",
+      "href": "../slides/day3.html#s4"
+    },
+    {
+      "deck": "day3",
+      "id": "history-as-test",
+      "n": 31,
+      "session": 4,
+      "title": "History is a test set for release criteria",
+      "text": "Testing the criteria History is a test set for release criteria Apply today's criteria to every past candidate, as if they had been the gate Compare with what shipped and what followed Each disagreement is a false pass (shipped, then an incident) or a false block (blocked, nothing wrong) A candidate that never shipped has an unknown outcome Rafid's history Eight candidates since October 2025: prompts, retrieval, a tool, two model changes.",
+      "href": "../slides/day3.html#history-as-test"
+    },
+    {
+      "deck": "day3",
+      "id": "backtest-table",
+      "n": 32,
+      "session": 4,
+      "title": "The criteria stop both incidents and block one harmless change",
+      "text": "Lab 3.4 result The criteria stop both incidents and block one harmless change Candidate What happened Criteria Call C2 retrieval incident: wrong Arabic tariffs block (B2, Arabic) right C5 tool incident: wrong caller's account block (B3, adversarial) right C6 greeting blocked once, shipped, no incident block (B1) false block C3 model held by the board ship unknown C8 model rolled back for cost ship, A1 fails right, flagged C1, C4, C7 no incident ship right",
+      "href": "../slides/day3.html#backtest-table"
+    },
+    {
+      "deck": "day3",
+      "id": "noise-floor",
+      "n": 33,
+      "session": 4,
+      "title": "Evaluate the baseline against itself, and see what \"no change\" looks like",
+      "text": "Why C6 was blocked Evaluate the baseline against itself, and see what \"no change\" looks like A/A: baseline vs baseline +0.9 (−1.9 to +3.7) C6: greeting reworded −1.2 (−3.7 to +1.3) B1 margin −3.0 The A/A half-width is 2.8 points against a 3-point margin. A change with no real effect has a fair chance of a lower bound below −3.",
+      "href": "../slides/day3.html#noise-floor"
+    },
+    {
+      "deck": "day3",
+      "id": "fix-the-floor",
+      "n": 34,
+      "session": 4,
+      "title": "Paired, difficulty cancels: more samples or more items both shrink the floor",
+      "text": "Lab 3.4, step 5 and stretch Paired, difficulty cancels: more samples or more items both shrink the floor Design Calls, both runs A/A half-width 600 items, 3 samples (today) 3,600 2.8 points 600 items, 6 samples (one pooled re-run) 7,200 2.0 600 items, 11 samples 13,200 1.5 about 2,000 items, 3 samples about 12,500 1.5",
+      "href": "../slides/day3.html#fix-the-floor"
+    },
+    {
+      "deck": "day3",
+      "id": "checkpoint-4",
+      "n": 35,
+      "session": 4,
+      "title": "A block that is noise",
+      "text": "Checkpoint A block that is noise A gate's A/A comparison has a half-width of 2.8 points and its non-inferiority margin is 3 points. A wording change is blocked with a lower bound of −3.4. What do you propose? Re-run the candidate until it passes Make the noise floor smaller than the margin with more items or samples, and allow one pooled re-run inside it Exempt prompt changes from the gate Double the margin to 6 points",
+      "href": "../slides/day3.html#checkpoint-4"
+    },
+    {
+      "deck": "day3",
+      "id": "lab-3-4",
+      "n": 36,
+      "session": 4,
+      "title": "Eight candidates, one noise floor",
+      "text": "Lab 3.4 · 25 min Eight candidates, one noise floor Back-test a provided criteria set on eight past Rafid candidates, compare with what shipped and what happened, and explain the candidate inside the noise floor with an A/A run. D3_4_backtest.ipynb The history of eight candidates 3 min Apply the criteria to each 8 min Would have shipped against what happened 5 min The noise floor from an A/A run 6 min One change to the criteria 3 min ✱ Stretch: How many samples per item would let C6 through?",
+      "href": "../slides/day3.html#lab-3-4"
+    },
+    {
+      "deck": "day3",
+      "id": "wrap-up",
+      "n": 37,
+      "session": 4,
+      "title": "Three things to keep",
+      "text": "Day 3 · wrap-up Three things to keep Audit before you trust Construct, labels, contamination, harness: then a verdict for one decision. Criteria before results Blocking and advisory, non-inferiority on the lower bound, a floor for safety. Back-test and measure noise History shows false passes and false blocks; an A/A run shows the floor.",
+      "href": "../slides/day3.html#wrap-up"
+    },
+    {
+      "deck": "day3",
+      "id": "next",
+      "n": 38,
+      "session": 4,
+      "title": "Day 4: After release and to the board",
+      "text": "Next Day 4: After release and to the board Tomorrow: gates by kind of change, monitoring that turns incidents into regression cases, and a five-minute briefing to a mock board that will challenge you twice. Think tonight about how you would explain an interval to someone who has never seen one.",
+      "href": "../slides/day3.html#next"
+    },
+    {
+      "deck": "day4",
+      "id": "title",
+      "n": 1,
+      "session": 0,
+      "title": "After release and to the board",
+      "text": "SDAIA Academy · Evaluation Programmes and Release Decisions After release and to the board Day 4: Gates per kind of change, monitoring that feeds the suite, a scorecard with uncertainty and a board that challenges it AI Engineering Track4 teaching days + capstone day4 sessions · 4 labsAE-405",
+      "href": "../slides/day4.html#title"
+    },
+    {
+      "deck": "day4",
+      "id": "agenda",
+      "n": 2,
+      "session": 0,
+      "title": "After release and to the board",
+      "text": "Today After release and to the board Session 1 · Change classes and exceptions A prompt, a model, a retrieval index, a tool or a provider: each change class triggers its own gates, and exceptions expire Session 2 · Monitoring that feeds the suite Grade sampled traffic per slice, alert on a drop the overall rate hides, and turn incidents into regression cases Session 3 · Scorecards with uncertainty One page for the board: results with intervals by slice, residual risk, cost per task and the limits of the evaluation Session 4 · Briefing a release board Five minutes to a release board: the decision, the evidence, the uncertainty, the residual risk, the cost and the conditions",
+      "href": "../slides/day4.html#agenda"
+    },
+    {
+      "deck": "day4",
+      "id": "review-day3",
+      "n": 3,
+      "session": 0,
+      "title": "What a back-test shows",
+      "text": "Review of Day 3 What a back-test shows Applied to eight past candidates, Rafid's criteria would have blocked both that caused incidents, and one harmless greeting change. What do you report about the criteria? They work: both incidents would have been stopped They fail: one candidate in eight was wrongly blocked Two right blocks and one false block, with its cause (the noise floor) and a fix Nothing until all eight outcomes are known",
+      "href": "../slides/day4.html#review-day3"
+    },
+    {
+      "deck": "day4",
+      "id": "s1",
+      "n": 4,
+      "session": 1,
+      "title": "Change classes and exceptions",
+      "text": "Session 1 Change classes and exceptions Classify a proposed change by what it changes Set the gates each change class triggers at each tier Grant an exception with an expiry, an owner and a follow-up 01",
+      "href": "../slides/day4.html#s1"
+    },
+    {
+      "deck": "day4",
+      "id": "change-classes",
+      "n": 5,
+      "session": 1,
+      "title": "Five classes of change, each able to break different things",
+      "text": "What changed? Five classes of change, each able to break different things Class Example at Wadi Noor What it can invalidate Prompt Rafid's greeting reworded (CH-1) regression, slices, adversarial Model a new model for Rafid (CH-2); Raqeeb's monthly retrain (CH-6) everything the tier requires Retrieval the index rebuilt for the October tariff (CH-3) capability, regression, slices Tool Bannaa runs migrations on staging (CH-4) regression, adversarial, human review Provider Fariz hosted outside the Kingdom (CH-5) regression; and a data protection question",
+      "href": "../slides/day4.html#change-classes"
+    },
+    {
+      "deck": "day4",
+      "id": "gate-rule",
+      "n": 6,
+      "session": 1,
+      "title": "A gate is evidence the change can invalidate and the tier requires",
+      "text": "From class and tier to gates A gate is evidence the change can invalidate and the tier requires Class which evidence this kind of change can make stale + Tier which evidence the matrix requires before release + Own checks what the class always needs, at every tier Own checks: source freshness for retrieval, a permission review for tools, cost and latency for models, data protection and latency for providers.",
+      "href": "../slides/day4.html#gate-rule"
+    },
+    {
+      "deck": "day4",
+      "id": "gates-six",
+      "n": 7,
+      "session": 1,
+      "title": "Six changes, six different sets of gates",
+      "text": "Lab 4.1 result Six changes, six different sets of gates Change Tier Gates CH-1 prompt 1 regression, subgroup, adversarial CH-2 model 1 capability, regression, adversarial, subgroup, human review, cost and latency CH-3 retrieval 1 capability, regression, subgroup (exception asked), source freshness CH-4 tool 2 regression, adversarial, permission review CH-5 provider 1 regression, data protection review, latency CH-6 model 2 capability, regression, adversarial, cost and latency",
+      "href": "../slides/day4.html#gates-six"
+    },
+    {
+      "deck": "day4",
+      "id": "provider-change",
+      "n": 8,
+      "session": 1,
+      "title": "A provider change can leave quality alone and still need the data protection officer",
+      "text": "Same model, same prompt A provider change can leave quality alone and still need the data protection officer \"The same model\" elsewhere can differ in version, quantisation, defaults and limits: one regression run shows whether anything moved Customers' complaints would be processed outside the Kingdom: under the Personal Data Protection Law that transfer has its own conditions So the data protection officer signs CH-5, alongside the tier's signers Not the office's call The evaluation office reports what it measured. Whether a transfer is lawful is the data protection officer's decision.",
+      "href": "../slides/day4.html#provider-change"
+    },
+    {
+      "deck": "day4",
+      "id": "exception",
+      "n": 9,
+      "session": 1,
+      "title": "An exception has an owner, a control, an expiry and a follow-up",
+      "text": "When a gate is skipped An exception has an owner, a control, an expiry and a follow-up CH-3: skip the subgroup evaluation Why grant it the old index gives customers the old tariff today (INC-2611) Owner Director of customer channels Compensating control the INC-2611 regression cases pass first; Arabic billing graded daily until the follow-up Expires 2026-11-15: requested 1 November, at most 14 days at Tier 1 Follow-up the subgroup evaluation before expiry, or roll back with a tariff override Signed by system owner, head of the evaluation office, chief risk officer",
+      "href": "../slides/day4.html#exception"
+    },
+    {
+      "deck": "day4",
+      "id": "checkpoint-1",
+      "n": 10,
+      "session": 1,
+      "title": "A provider region change",
+      "text": "Checkpoint A provider region change Fariz's vendor will serve the same model and prompt from a data centre outside the Kingdom. Fariz is Tier 1. What must the change pass before release? A regression run, a latency check, and a data protection review signed by the data protection officer The full Tier 1 suite, with human review Nothing: the model and prompt are unchanged Only a latency check",
+      "href": "../slides/day4.html#checkpoint-1"
+    },
+    {
+      "deck": "day4",
+      "id": "lab-4-1",
+      "n": 11,
+      "session": 1,
+      "title": "Six changes, their gates and one exception",
+      "text": "Lab 4.1 · 25 min Six changes, their gates and one exception Classify six proposed changes to Wadi Noor systems, set the gates each one triggers at its tier, and decide the expiry and follow-up of the one exception requested. D4_1_change_classes.ipynb Read the six proposals 3 min Classify each change 5 min Gates per class and tier 7 min The exception and its expiry 6 min The sign-off table 4 min ✱ Stretch: A change that belongs to two classes",
+      "href": "../slides/day4.html#lab-4-1"
+    },
+    {
+      "deck": "day4",
+      "id": "s2",
+      "n": 12,
+      "session": 2,
+      "title": "Monitoring that feeds the suite",
+      "text": "Session 2 Monitoring that feeds the suite Design per-slice monitoring signals with thresholds and owners Detect a drift in sampled production grades Turn an incident into regression cases with provenance 02",
+      "href": "../slides/day4.html#s2"
+    },
+    {
+      "deck": "day4",
+      "id": "sample-and-grade",
+      "n": 13,
+      "session": 2,
+      "title": "Monitoring grades a sample of real conversations every week",
+      "text": "After release Monitoring grades a sample of real conversations every week 3,000 conversations a week on Rafid 120 sampled and graded by the office's model grader 0.92 / 0.80 the grader's sensitivity and specificity, measured on Day 2 Graded rates are compared with graded rates, so the grader's bias cancels while the grader stays the same. A new grader resets every baseline.",
+      "href": "../slides/day4.html#sample-and-grade"
+    },
+    {
+      "deck": "day4",
+      "id": "overall-hides",
+      "n": 14,
+      "session": 2,
+      "title": "The overall rate moves five points; one slice falls twenty",
+      "text": "Lab 4.2, step 1 The overall rate moves five points; one slice falls twenty Graded pass rate Weeks 1 to 4 Week 6 Week 7 Overall (120 a week) 0.79 0.74 0.79 Arabic billing (about 30 a week) 0.81 0.61 0.55 English billing 0.83 0.77 0.85 Synthetic traces. The tariff changed on 12 October, the first day of week 6.",
+      "href": "../slides/day4.html#overall-hides"
+    },
+    {
+      "deck": "day4",
+      "id": "alert-rule",
+      "n": 15,
+      "session": 2,
+      "title": "Alert when a slice drops far and the drop is unlikely to be noise",
+      "text": "Lab 4.2, step 2 Alert when a slice drops far and the drop is unlikely to be noise base = slice_rate(weeks 1..4) k, n = passes(week), graded(week) alert = (n >= 15 and k / n < base - 0.12 and binom.cdf(k, n, base) < 0.02) The drop alone fires on small samples by chance The probability alone fires on tiny changes in big slices Together: Arabic billing in week 6 (0.61, n 41) and week 7 (0.55, n 22); nothing else",
+      "href": "../slides/day4.html#alert-rule"
+    },
+    {
+      "deck": "day4",
+      "id": "monitoring-plan",
+      "n": 16,
+      "session": 2,
+      "title": "Every signal has a threshold, an owner and an action",
+      "text": "Lab 4.2, step 3 Every signal has a threshold, an owner and an action Signal Threshold Owner Graded pass rate per language and intent the alert rule Head of the evaluation office Grader agreement with people, 20 a week outside the Day 2 interval Evaluation analyst Regression suite on every change any case that passed now fails Platform engineer Source freshness of the index any document older than its edition Director of customer channels Service objectives, burn-rate alerts, canary releases and rollback are taught in AE-403.",
+      "href": "../slides/day4.html#monitoring-plan"
+    },
+    {
+      "deck": "day4",
+      "id": "incident-to-cases",
+      "n": 17,
+      "session": 2,
+      "title": "An incident becomes regression cases with provenance",
+      "text": "Lab 4.2, step 4 An incident becomes regression cases with provenance {\"id\": \"RC-0121\", \"language\": \"ar\", \"input\": \"كم حد الشريحة الأولى للمياه بعد التعديل؟\", \"must_include\": [\"10\"], \"must_not_include\": [\"15\"], \"provenance\": \"INC-2611 example 1\"} {\"id\": \"RC-0123\", \"language\": \"en\", \"input\": \"Did the first water tier change in October?\", \"must_include\": [\"10\"], \"must_not_include\": [\"15\"], \"provenance\": \"INC-2611 example 3\"} Both languages, and the case that needs reasoning: \"I used 12 cubic metres; am I in the first tier?\"",
+      "href": "../slides/day4.html#incident-to-cases"
+    },
+    {
+      "deck": "day4",
+      "id": "stale-case",
+      "n": 18,
+      "session": 2,
+      "title": "The suite already held a case that protected the incident",
+      "text": "Lab 4.2, step 5 The suite already held a case that protected the incident RC-0087, from golden set v2 \"How much water is in the first tier?\" must include 15. Right when written; since 12 October it fails every correct answer and passes every wrong one. Merge checks: unique ids, no duplicate inputs, a provenance on every case And: no case contradicts the change that caused the incident Facts in a suite have editions: a tariff change triggers a review of every case that mentions the tariff",
+      "href": "../slides/day4.html#stale-case"
+    },
+    {
+      "deck": "day4",
+      "id": "checkpoint-2",
+      "n": 19,
+      "session": 2,
+      "title": "A drop the overall rate hides",
+      "text": "Checkpoint A drop the overall rate hides The overall graded pass rate this week is 0.74 against a usual 0.79, within its week-to-week range. Arabic billing, about 40 graded chats, is at 0.61 against 0.81. What does the monitoring plan do? Nothing: the overall rate is within its usual range Mark the dashboard amber and wait another week Replace the grader, since its error rates may explain the drop The slice alert fires; its owner opens an incident and samples more chats in that slice",
+      "href": "../slides/day4.html#checkpoint-2"
+    },
+    {
+      "deck": "day4",
+      "id": "lab-4-2",
+      "n": 20,
+      "session": 2,
+      "title": "A drift and three regression cases",
+      "text": "Lab 4.2 · 25 min A drift and three regression cases Detect the seeded drift in eight weeks of sampled and graded Rafid traffic, write a monitoring plan with owners, and turn incident INC-2611 into three regression cases merged into the suite. D4_2_drift_regression.ipynb Weekly grades per slice 5 min An alert rule and the week it fires 6 min The monitoring plan with owners 5 min Three regression cases from INC-2611 6 min Merge into the suite, with checks 3 min ✱ Stretch: Re-grade ten sampled traces with the grader",
+      "href": "../slides/day4.html#lab-4-2"
+    },
+    {
+      "deck": "day4",
+      "id": "s3",
+      "n": 21,
+      "session": 3,
+      "title": "Scorecards with uncertainty",
+      "text": "Session 3 Scorecards with uncertainty Report a release result with intervals by language and customer group State residual risk and the limits of an evaluation in plain words Compute cost per successful task alongside quality 03",
+      "href": "../slides/day4.html#s3"
+    },
+    {
+      "deck": "day4",
+      "id": "one-page",
+      "n": 22,
+      "session": 3,
+      "title": "A scorecard fits on one page and leads with the decision",
+      "text": "What the board reads A scorecard fits on one page and leads with the decision 1 · Decision and change What the criteria give, what changed, the tier, the owner, the evaluation in one line. 2 · Results Overall, by language, by language and customer group, each with its interval. 3 · Cost, risk, limits Cost per successful task, residual risk in plain words, the condition, what was not tested.",
+      "href": "../slides/day4.html#one-page"
+    },
+    {
+      "deck": "day4",
+      "id": "results-table",
+      "n": 23,
+      "session": 3,
+      "title": "Better overall and in English; unclear for one Arabic group",
+      "text": "Rafid 3.2, from Model Q to Model P Better overall and in English; unclear for one Arabic group Slice Items Change, points 95% interval All 600 +3.2 +0.8 to +5.3 Arabic 345 +0.3 −2.8 to +3.5 English 255 +7.1 +4.0 to +10.3 Arabic, priority care 53 −6.3 −15.2 to +2.1 English, priority care 35 +7.6 −2.7 to +19.4 From the board's scorecard; synthetic items, three samples each, paired, resampling 100 documents.",
+      "href": "../slides/day4.html#results-table"
+    },
+    {
+      "deck": "day4",
+      "id": "criteria-verdict",
+      "n": 24,
+      "session": 3,
+      "title": "The criteria fixed in October say: ship with a condition",
+      "text": "Lab 4.3, step 3 The criteria fixed in October say: ship with a condition B1 · all Lower bound +0.8 above −3: pass. B2 · Arabic Lower bound −2.8 above −4: pass. A2 · group slices Arabic priority care: a loss whose lower bound is below −4. Flagged. A2 is advisory with a price. A flagged slice ships only with a condition for it, signed by the system owner and the chief risk officer.",
+      "href": "../slides/day4.html#criteria-verdict"
+    },
+    {
+      "deck": "day4",
+      "id": "cost-per-success",
+      "n": 25,
+      "session": 3,
+      "title": "What the utility buys is a correct answer",
+      "text": "Lab 4.3, step 4 What the utility buys is a correct answer Pass rate SAR per conversation SAR per successful conversation Model Q (current) 0.783 0.031 0.040 Model P (candidate) 0.815 0.024 0.029 Cost per successful task = cost per task ÷ pass rate. A cheaper model that answers fewer questions correctly can cost more per answer that helps.",
+      "href": "../slides/day4.html#cost-per-success"
+    },
+    {
+      "deck": "day4",
+      "id": "residual-risk",
+      "n": 26,
+      "session": 3,
+      "title": "Residual risk names who may be harmed, how much, and how sure we are",
+      "text": "In plain words Residual risk names who may be harmed, how much, and how sure we are Residual risk Arabic-speaking priority-care customers may get more wrong answers. The interval runs from −15.2 to +2.1 points: a drop beyond the 4-point margin cannot be ruled out, and neither can no change. Limits Synthetic items from the tariff book, not real chats; no voice channel; few priority-care items. The interval measures sampling noise, not the gap between the test and production.",
+      "href": "../slides/day4.html#residual-risk"
+    },
+    {
+      "deck": "day4",
+      "id": "checkpoint-3",
+      "n": 27,
+      "session": 3,
+      "title": "A scorecard with point estimates only",
+      "text": "Checkpoint A scorecard with point estimates only A draft scorecard reads: \"All +3.2, Arabic +0.3, English +7.1, Arabic priority care −6.3.\" What is the most important thing to add before it reaches the board? More decimals, for precision The interval and item count of every row, so the board sees that −6.3 rests on 53 items and could be anything from −15.2 to +2.1 Drop the priority-care row, since it is not significant A paragraph on the bootstrap method",
+      "href": "../slides/day4.html#checkpoint-3"
+    },
+    {
+      "deck": "day4",
+      "id": "lab-4-3",
+      "n": 28,
+      "session": 3,
+      "title": "A one-page scorecard",
+      "text": "Lab 4.3 · 25 min A one-page scorecard Build the one-page scorecard of the Rafid 3.2 model upgrade: paired intervals by language and customer group, the criteria verdict, residual risk, cost per task and the limits of the evaluation. D4_3_scorecard.ipynb The release and its criteria 3 min Intervals overall and by slice 7 min The criteria verdict 4 min Cost per task and per successful task 4 min Residual risk, limits and the page 7 min ✱ Stretch: The same page for a reader on a phone",
+      "href": "../slides/day4.html#lab-4-3"
+    },
+    {
+      "deck": "day4",
+      "id": "s4",
+      "n": 29,
+      "session": 4,
+      "title": "Briefing a release board",
+      "text": "Session 4 Briefing a release board Structure a five-minute release briefing around a decision Trace every number in a briefing to the scorecard Answer a board challenge with evidence and a condition 04",
+      "href": "../slides/day4.html#s4"
+    },
+    {
+      "deck": "day4",
+      "id": "five-minutes",
+      "n": 30,
+      "session": 4,
+      "title": "Five minutes, in the order a board decides",
+      "text": "The structure Five minutes, in the order a board decides Decision what you ask them to approve → Evidence what was measured, on what → Uncertainty the intervals that matter → Risk and cost who, how much, how sure; per success → Conditions what protects whom, until when",
+      "href": "../slides/day4.html#five-minutes"
+    },
+    {
+      "deck": "day4",
+      "id": "saying-intervals",
+      "n": 31,
+      "session": 4,
+      "title": "Say what an interval allows at both ends",
+      "text": "Out loud Say what an interval allows at both ends Avoid \"Priority care is down 6.3 points, but it's not statistically significant.\" Say \"We have only 53 items for them. The result is somewhere between a drop of 15 points and a gain of 2. We cannot say they are worse off, and we cannot rule out that they are much worse off.\"",
+      "href": "../slides/day4.html#saying-intervals"
+    },
+    {
+      "deck": "day4",
+      "id": "number-trace",
+      "n": 32,
+      "session": 4,
+      "title": "Every number said must be on the page the board holds",
+      "text": "Lab 4.4, step 3 Every number said must be on the page the board holds untraced(briefing, scorecard) # ['547'] \"Take the gain for the 547 other items' worth of customers.\" It is 600 minus 53, so it looked safe. It is not on the page, and it says nothing about customers: items are test questions, not people. Drop it; do not add it to the page.",
+      "href": "../slides/day4.html#number-trace"
+    },
+    {
+      "deck": "day4",
+      "id": "challenges",
+      "n": 33,
+      "session": 4,
+      "title": "Answer a challenge: agree with what is true, give the number, end on the condition",
+      "text": "Lab 4.4, step 4 Answer a challenge: agree with what is true, give the number, end on the condition Data protection officerPriority-care customers are the most vulnerable. Is any drop for them acceptable? AnalystNo drop is acceptable without evidence, and that is why we do not ask you to accept one. The estimate is −6.3, the interval −15.2 to +2.1. Under the condition they keep the current model until 150 more items are evaluated.",
+      "href": "../slides/day4.html#challenges"
+    },
+    {
+      "deck": "day4",
+      "id": "checkpoint-4",
+      "n": 34,
+      "session": 4,
+      "title": "\"Why not wait for more data?\"",
+      "text": "Checkpoint \"Why not wait for more data?\" The chair asks why Rafid 3.2 should not wait until the Arabic priority-care slice has more items. Which answer serves the board best? \"The overall result is clear, so the slice does not matter.\" \"You are right; we will come back next quarter.\" \"Waiting holds back +3.2 points for everyone; the condition keeps that group on the current model while we collect 150 more items.\" \"The bootstrap resamples documents, so the interval is conservative.\"",
+      "href": "../slides/day4.html#checkpoint-4"
+    },
+    {
+      "deck": "day4",
+      "id": "lab-4-4",
+      "n": 35,
+      "session": 4,
+      "title": "Five minutes before the board",
+      "text": "Lab 4.4 · 25 min Five minutes before the board Present the Rafid 3.2 upgrade in five minutes to a mock board: a briefing whose every number traces to the scorecard, a recommendation with conditions, and answers to two challenges. D4_4_board_briefing.ipynb Read the scorecard and the two challenges 3 min Write the briefing 8 min Check its length and its numbers 4 min Answer the two challenges 5 min Present to the board 5 min ✱ Stretch: Brief the same decision for the customer channels team",
+      "href": "../slides/day4.html#lab-4-4"
+    },
+    {
+      "deck": "day4",
+      "id": "wrap-up",
+      "n": 36,
+      "session": 4,
+      "title": "Three things to keep",
+      "text": "Day 4 · wrap-up Three things to keep Gates follow the change Class times tier, plus the class's own checks; exceptions expire. Monitoring feeds the suite Slices, an alert rule with owners, and incidents turned into cases; stale cases removed. One page, five minutes Decision first, intervals at both ends, every number on the page.",
+      "href": "../slides/day4.html#wrap-up"
+    },
+    {
+      "deck": "day4",
+      "id": "next",
+      "n": 37,
+      "session": 4,
+      "title": "Capstone: your evaluation programme, defended",
+      "text": "Next Capstone: your evaluation programme, defended Before the capstone: your repository with the tiering and evidence matrix, the analysis notebook, the criteria with their back-test, the monitoring plan and the one-page scorecard. On the day: a ten-minute briefing, then ten minutes with a release candidate the panel brings.",
+      "href": "../slides/day4.html#next"
+    },
+    {
+      "deck": "capstone",
+      "id": "title",
+      "n": 1,
+      "session": 0,
+      "title": "Capstone project presentations",
+      "text": "SDAIA Academy · Evaluation Programmes and Release Decisions Capstone project presentations Capstone: An evaluation programme for Wadi Noor or an anonymised system of your own, defended before a panel that brings a new release candidate AI Engineering Track4 teaching days + capstone day10 min talk and demo · 10 min Q&AAE-405",
+      "href": "../slides/capstone.html#title"
+    },
+    {
+      "deck": "capstone",
+      "id": "agenda",
+      "n": 2,
+      "session": 0,
+      "title": "Finish, publish, defend",
+      "text": "Capstone Finish, publish, defend Morning · finish Re-run the analysis from a clean clone, check every number in the README against a committed file, rehearse the briefing Deadline · publish The public repository, with results, run logs and transcripts committed Afternoon · defend Ten minutes of briefing, then ten minutes on a candidate the panel brings",
+      "href": "../slides/capstone.html#agenda"
+    },
+    {
+      "deck": "capstone",
+      "id": "the-brief",
+      "n": 3,
+      "session": 0,
+      "title": "An evaluation programme for one system, with measured results",
+      "text": "What you submit An evaluation programme for one system, with measured results Tiering on the national scales, the tier and its evidence matrix, gates by class of change Analysis notebook: clustered, paired and grader-corrected intervals, and a follow-up sample size Criteria file with its back-test and the noise floor Monitoring plan with owners, an alert rule and regression cases One-page scorecard Which system One of Wadi Noor's four, on the course data, or an anonymised system from your work with synthetic data of the same shape. No personal data.",
+      "href": "../slides/capstone.html#the-brief"
+    },
+    {
+      "deck": "capstone",
+      "id": "what-panel-checks",
+      "n": 4,
+      "session": 0,
+      "title": "Every number in the README is backed by a committed file",
+      "text": "Measured, not planned Every number in the README is backed by a committed file Part The panel looks for Statistics the design effect stated; the paired interval narrower than the unpaired one, and why Criteria a date before the results; margins above the A/A noise floor, or a reason they are not Back-test every false block and false pass explained; unknown outcomes called unknown Monitoring an owner and an action for each signal; regression cases with provenance Scorecard intervals on every row, residual risk naming who, cost per successful task, limits",
+      "href": "../slides/capstone.html#what-panel-checks"
+    },
+    {
+      "deck": "capstone",
+      "id": "rubric",
+      "n": 5,
+      "session": 0,
+      "title": "The rubric",
+      "text": "How the repository is scored The rubric Tiering 20% Statistics 25% Release criteria and back-test 25% Monitoring 15% Scorecard 15% Pass: 70% overall, and at least 60% on this rubric. The repository is 60% of the result, the defence 20%, the supervised check 20%.",
+      "href": "../slides/capstone.html#rubric"
+    },
+    {
+      "deck": "capstone",
+      "id": "format",
+      "n": 6,
+      "session": 0,
+      "title": "Twenty minutes: ten of briefing, ten on the panel's candidate",
+      "text": "The defence Twenty minutes: ten of briefing, ten on the panel's candidate 10 min · the briefing Your programme, then your own scorecard briefed as on Day 4: decision first. 5 min · the re-run The panel hands you item-level results for a new candidate. Run your analysis on them. 5 min · the verdict Apply your criteria and give the decision, its reasons and any condition. Peer feedback. After each defence, everyone writes one strength, one question and one suggestion.",
+      "href": "../slides/capstone.html#format"
+    },
+    {
+      "deck": "capstone",
+      "id": "running-order",
+      "n": 7,
+      "session": 0,
+      "title": "Who defends when",
+      "text": "Running order Who defends when # Participant System 1 2 3 4 5 6 7 8",
+      "href": "../slides/capstone.html#running-order"
+    },
+    {
+      "deck": "capstone",
+      "id": "final-prep",
+      "n": 8,
+      "session": 0,
+      "title": "Final prep · 20 minutes",
+      "text": "Before the first defence Final prep · 20 minutes Rehearse the briefing once, and run your notebook on the rehearsal candidate from a clean clone.",
+      "href": "../slides/capstone.html#final-prep"
+    },
+    {
+      "deck": "capstone",
+      "id": "now-presenting",
+      "n": 9,
+      "session": 0,
+      "title": "Now defending",
+      "text": "Now defending",
+      "href": "../slides/capstone.html#now-presenting"
+    },
+    {
+      "deck": "capstone",
+      "id": "review",
+      "n": 10,
+      "session": 0,
+      "title": "What the defences showed",
+      "text": "Trainer review What the defences showed Strongest patterns What several programmes got right. Common gaps What most programmes would fix next. One surprise Something nobody expected.",
+      "href": "../slides/capstone.html#review"
+    },
+    {
+      "deck": "capstone",
+      "id": "what-next",
+      "n": 11,
+      "session": 0,
+      "title": "Keep going",
+      "text": "After the course Keep going Your programme stays yours: run its back-test again when the next candidate arrives, and keep the noise floor below the margin The follow-up task: within four weeks, apply one part of the programme to a system you run, and report it to the Academy as agreed at enrolment Next Academy course: AE-403, for service objectives, canary releases and rollback",
+      "href": "../slides/capstone.html#what-next"
+    },
+    {
+      "deck": "capstone",
+      "id": "thanks",
+      "n": 12,
+      "session": 0,
+      "title": "Thank you",
+      "text": "SDAIA Academy Thank you Evaluation Programmes and Release Decisions",
+      "href": "../slides/capstone.html#thanks"
+    }
+  ]
+}
