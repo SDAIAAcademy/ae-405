@@ -1,0 +1,20 @@
+{
+ "label_errors": 24,
+ "n": 40,
+ "error_rate": 0.6,
+ "wilson": [
+  0.446,
+  0.7365
+ ],
+ "clean_items": 16,
+ "clean_accuracy": {
+  "Model P": 0.875,
+  "Model Q": 0.8125,
+  "Model R": 0.6875
+ },
+ "original_accuracy": {
+  "Model P": 0.575,
+  "Model Q": 0.5,
+  "Model R": 0.7
+ }
+}

@@ -1,0 +1,129 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Capstone day. The morning is for finishing and rehearsing; the afternoon is the defences, twenty minutes each. Before the first defence, check that every participant has a public repository link, that the panel has its release candidate files ready, and that screen sharing works.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-label="Agenda">
+  <div class="kicker">Capstone</div>
+  <h2>Finish, publish, defend</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>Morning · finish</b><small>Re-run the analysis from a clean clone, check every number in the README against a committed file, rehearse the briefing</small></div></div>
+    <div class="item"><div><b>Deadline · publish</b><small>The public repository, with results, run logs and transcripts committed</small></div></div>
+    <div class="item"><div><b>Afternoon · defend</b><small>Ten minutes of briefing, then ten minutes on a candidate the panel brings</small></div></div>
+  </div>
+  <aside class="notes"><p>Fix the deadline on the board. Participants who are behind cut scope (fewer back-test candidates, never fewer intervals) rather than miss it.</p></aside>
+</section>
+
+<section class="slide" id="the-brief" data-label="The brief" data-lo="LO2 LO1 LO4">
+  <div class="kicker">What you submit</div>
+  <h2>An evaluation programme for one system, with measured results</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li><b>Tiering</b> on the national scales, the tier and its evidence matrix, gates by class of change</li>
+      <li><b>Analysis notebook:</b> clustered, paired and grader-corrected intervals, and a follow-up sample size</li>
+      <li><b>Criteria file</b> with its back-test and the noise floor</li>
+      <li><b>Monitoring plan</b> with owners, an alert rule and regression cases</li>
+      <li><b>One-page scorecard</b></li>
+    </ul>
+    <div class="card c-teal flat"><h4>Which system</h4><p class="small mb0">One of Wadi Noor's four, on the course data, or an anonymised system from your work with synthetic data of the same shape. No personal data.</p></div>
+  </div>
+  <aside class="notes"><p>labs/capstone/README.md has the minimum requirements and TEMPLATE_README.md the sections. The starter computes paired intervals by slice and applies a criteria file; participants extend it. Participants from work: check before the deadline that nothing internal is in the repository.</p></aside>
+</section>
+
+<section class="slide" id="what-panel-checks" data-label="What the panel checks" data-lo="LO4 LO5 LO6">
+  <div class="kicker">Measured, not planned</div>
+  <h2>Every number in the README is backed by a committed file</h2>
+  <table class="t small">
+    <tr><th>Part</th><th>The panel looks for</th></tr>
+    <tr><td>Statistics</td><td>the design effect stated; the paired interval narrower than the unpaired one, and why</td></tr>
+    <tr><td>Criteria</td><td>a date before the results; margins above the A/A noise floor, or a reason they are not</td></tr>
+    <tr><td>Back-test</td><td>every false block and false pass explained; unknown outcomes called unknown</td></tr>
+    <tr><td>Monitoring</td><td>an owner and an action for each signal; regression cases with provenance</td></tr>
+    <tr><td>Scorecard</td><td>intervals on every row, residual risk naming who, cost per successful task, limits</td></tr>
+  </table>
+  <aside class="notes"><p>These are the marks of full credit under each rubric criterion. A README that says "we will compute" scores as a plan. Run logs and commit history are evidence of authorship along with the defence.</p></aside>
+</section>
+
+<section class="slide" id="rubric" data-label="The rubric">
+  <div class="kicker">How the repository is scored</div>
+  <h2>The rubric</h2>
+  <div class="bars">
+    <div class="row"><span>Tiering</span><div class="bar c-teal" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Statistics</span><div class="bar c-cyan" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Release criteria and back-test</span><div class="bar c-coral" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Monitoring</span><div class="bar c-purple" style="--w:60%"></div><span class="val">15%</span></div>
+    <div class="row"><span>Scorecard</span><div class="bar c-amber" style="--w:60%"></div><span class="val">15%</span></div>
+  </div>
+  <div class="callout tip mt"><b>Pass:</b> 70% overall, and at least 60% on this rubric. The repository is 60% of the result, the defence 20%, the supervised check 20%.</div>
+  <aside class="notes"><p>Walk through each criterion with one example of full marks from the labs: Lab 2.3's paired interval for statistics, Lab 3.4's back-test table for criteria, Lab 4.2's plan for monitoring, Lab 4.3's page for the scorecard.</p></aside>
+</section>
+
+<section class="slide" id="format" data-label="Format">
+  <div class="kicker">The defence</div>
+  <h2>Twenty minutes: ten of briefing, ten on the panel's candidate</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>10 min · the briefing</h4><p class="small mb0">Your programme, then your own scorecard briefed as on Day 4: decision first.</p></div>
+    <div class="card c-cyan"><h4>5 min · the re-run</h4><p class="small mb0">The panel hands you item-level results for a new candidate. Run your analysis on them.</p></div>
+    <div class="card c-coral"><h4>5 min · the verdict</h4><p class="small mb0">Apply your criteria and give the decision, its reasons and any condition.</p></div>
+  </div>
+  <div class="callout note mt"><b>Peer feedback.</b> After each defence, everyone writes one strength, one question and one suggestion.</div>
+  <aside class="notes"><p>The rehearsal candidate is labs/data/capstone_panel/candidate_items.csv, in the format of Rafid 3.2's results. The panel should bring a different file of the same format. On the rehearsal file the course's starter blocks the candidate on the Arabic check (lower bound −4.8 against a 4-point margin), and the overall check fails by a hair (lower bound −3.0 against 3): a good test of whether the participant knows their noise floor.</p></aside>
+</section>
+
+<section class="slide order" id="running-order" data-label="Running order">
+  <div class="kicker">Running order</div>
+  <h2>Who defends when</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Participant</th><th>System</th></tr>
+    <tr><td>1</td><td><input placeholder="name"></td><td><input placeholder="System"></td></tr>
+    <tr><td>2</td><td><input placeholder="name"></td><td><input placeholder="System"></td></tr>
+    <tr><td>3</td><td><input placeholder="name"></td><td><input placeholder="System"></td></tr>
+    <tr><td>4</td><td><input placeholder="name"></td><td><input placeholder="System"></td></tr>
+    <tr><td>5</td><td><input placeholder="name"></td><td><input placeholder="System"></td></tr>
+    <tr><td>6</td><td><input placeholder="name"></td><td><input placeholder="System"></td></tr>
+    <tr><td>7</td><td><input placeholder="name"></td><td><input placeholder="System"></td></tr>
+    <tr><td>8</td><td><input placeholder="name"></td><td><input placeholder="System"></td></tr>
+  </table>
+  <aside class="notes">Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.</aside>
+</section>
+
+<section class="slide dark" id="final-prep" data-label="Before the first defence">
+  <div class="kicker">Before the first defence</div>
+  <h1>Final prep · 20 minutes</h1>
+  <div class="timer" data-minutes="20"></div>
+  <p class="lead">Rehearse the briefing once, and run your notebook on the rehearsal candidate from a clean clone.</p>
+  <aside class="notes">Press T to start the timer. Breaks are not slides: press B when the room needs one.</aside>
+</section>
+
+<section class="slide dark presenting" id="now-presenting" data-label="Now defending">
+  <div class="kicker center">Now defending</div>
+  <div class="center"><input placeholder="Participant · system"></div>
+  <aside class="notes">Type the participant's name and press T to start the timer. Reuse this slide for every defence.</aside>
+</section>
+
+<section class="slide" id="review" data-label="Trainer review">
+  <div class="kicker">Trainer review</div>
+  <h2>What the defences showed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several programmes got right.</p></div>
+    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most programmes would fix next.</p></div>
+    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+  </div>
+  <aside class="notes">Fill these in from your scoring notes during the last break. Name programmes for strengths; keep gaps anonymous.</aside>
+</section>
+
+<section class="slide" id="what-next" data-label="After the course">
+  <div class="kicker">After the course</div>
+  <h2>Keep going</h2>
+  <ul class="bullets">
+    <li><b>Your programme stays yours:</b> run its back-test again when the next candidate arrives, and keep the noise floor below the margin</li>
+    <li><b>The follow-up task:</b> within four weeks, apply one part of the programme to a system you run, and report it to the Academy as agreed at enrolment</li>
+    <li><b>Next Academy course:</b> AE-403, for service objectives, canary releases and rollback</li>
+  </ul>
+  <aside class="notes"><p>The format includes a tracked follow-up task; give its deadline and how it is submitted, as set for this cohort.</p></aside>
+</section>
+
+<section class="slide dark" id="thanks" data-label="Thank you">
+  <div class="kicker">SDAIA Academy</div>
+  <h1>Thank you</h1>
+  <p class="lead">Evaluation Programmes and Release Decisions</p>
+</section>

@@ -1,0 +1,21 @@
+{
+ "mean": 0.7814,
+ "naive_se": 0.0118,
+ "clustered_se": 0.0254,
+ "design_effect": 4.5985,
+ "by_language": {
+  "ar": {
+   "n": 188,
+   "mean": 0.7234,
+   "naive_se": 0.0179,
+   "clustered_se": 0.0262
+  },
+  "en": {
+   "n": 232,
+   "mean": 0.8284,
+   "naive_se": 0.0151,
+   "clustered_se": 0.0286
+  }
+ },
+ "attempt": 0
+}

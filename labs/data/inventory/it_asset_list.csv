@@ -1,0 +1,5 @@
+asset_id,service_name,environment,owner_team,last_change
+IT-0412,RAFID-WEB,production,Customer Channels,2026-10-26
+IT-0388,FARIZ-PROD,production,Complaints Operations,2026-09-14
+IT-0291,RAQEEB-BATCH,production,Metering Analytics,2026-10-05
+IT-0415,RAFID-WEB,staging,Customer Channels,2026-10-30

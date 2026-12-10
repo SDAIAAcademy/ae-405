@@ -1,0 +1,8 @@
+{
+ "CH-1": "prompt",
+ "CH-2": "model",
+ "CH-3": "retrieval",
+ "CH-4": "tool",
+ "CH-5": "provider",
+ "CH-6": "model"
+}

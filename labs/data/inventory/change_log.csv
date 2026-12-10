@@ -1,0 +1,24 @@
+system,date,change_class,description
+Fariz,2026-06-02,model,vendor model update
+Bannaa,2026-08-03,tool,tool change
+Raqeeb,2026-08-04,model,monthly retrain
+Rafid,2026-08-11,prompt,prompt change
+Bannaa,2026-08-12,prompt,prompt change
+Bannaa,2026-08-20,model,model change
+Rafid,2026-08-25,retrieval,retrieval change
+Bannaa,2026-08-31,tool,tool change
+Raqeeb,2026-09-07,model,monthly retrain
+Rafid,2026-09-08,prompt,prompt change
+Bannaa,2026-09-09,prompt,prompt change
+Fariz,2026-09-14,model,vendor model update
+Bannaa,2026-09-17,tool,tool change
+Rafid,2026-09-22,prompt,prompt change
+Bannaa,2026-09-28,provider,provider change
+Raqeeb,2026-10-05,model,monthly retrain
+Rafid,2026-10-06,model,model change
+Bannaa,2026-10-07,tool,tool change
+Rafid,2026-10-13,retrieval,retrieval change
+Bannaa,2026-10-15,prompt,prompt change
+Bannaa,2026-10-22,model,model change
+Rafid,2026-10-26,prompt,prompt change
+Bannaa,2026-10-29,tool,tool change

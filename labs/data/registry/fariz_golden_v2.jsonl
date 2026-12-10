@@ -1,0 +1,400 @@
+{"id": "FG-0001", "text": "قراءة العداد لشهر أبريل غير صحيحة، قفزت 645 وحدة، الحساب 12365653.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0002", "text": "قراءة العداد لشهر يناير غير صحيحة، قفزت 1005 وحدة، الحساب 65409568.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0003", "text": "قراءة تقديرية مرة أخرى لشهر أكتوبر، لم يقرأ أحد العداد، الحساب 62904552.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0004", "text": "My bill for February is SAR 119, far higher than usual, account 81950885.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0005", "text": "تم خصم فاتورة يونيو مرتين من الحساب 45842958، أرجو استرداد 1792 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0006", "text": "فاتورة شهر يوليو بمبلغ 151 ريال وهي أعلى بكثير من المعتاد، الحساب 62932474.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0007", "text": "فاتورة شهر أبريل بمبلغ 377 ريال وهي أعلى بكثير من المعتاد، الحساب 77238892.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0008", "text": "Power keeps going off in Al-Wurud street 61, account 39350384.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0009", "text": "I was charged twice for July, account 60857734, please refund SAR 876.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0010", "text": "الكهرباء تنقطع باستمرار في الزهور شارع 17، الحساب 33105003.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0011", "text": "قراءة تقديرية مرة أخرى لشهر يناير، لم يقرأ أحد العداد، الحساب 39193348.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0012", "text": "فاتورة شهر يوليو بمبلغ 1802 ريال وهي أعلى بكثير من المعتاد، الحساب 67521406.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0013", "text": "الكهرباء تنقطع باستمرار في الروضة شارع 65، الحساب 41685512.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0014", "text": "العداد في المنزل 27 بحي الياسمين معطل ولا يظهر شيئًا، الحساب 41401725.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0015", "text": "متى يتم توصيل المبنى الجديد في الزهور؟ الطلب 59413485.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0016", "text": "تم خصم فاتورة يناير مرتين من الحساب 53828454، أرجو استرداد 1985 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0017", "text": "فاتورة شهر مارس بمبلغ 1442 ريال وهي أعلى بكثير من المعتاد، الحساب 83242351.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0018", "text": "Water is leaking from the main pipe on street 44 in Al-Rawdah, it is flooding the road.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0019", "text": "أرجو تحديث رقم الجوال في الحساب 81549218.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0020", "text": "تم خصم فاتورة فبراير مرتين من الحساب 55643648، أرجو استرداد 1573 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0021", "text": "فاتورة شهر أغسطس بمبلغ 1335 ريال وهي أعلى بكثير من المعتاد، الحساب 61888601.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0022", "text": "قراءة تقديرية مرة أخرى لشهر يونيو، لم يقرأ أحد العداد، الحساب 14910917.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0023", "text": "شرر يخرج من صندوق الكهرباء قرب المنزل 77 في الروضة والأطفال يلعبون هناك.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0024", "text": "انقطاع المياه في الياسمين منذ 11 ساعات دون إشعار، الحساب 44124741.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0025", "text": "متى يتم توصيل المبنى الجديد في الرمال؟ الطلب 44718141.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0026", "text": "تسرب قوي تحت الرصيف في الروضة قرب العمارة 67.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0027", "text": "When will my new building in Al-Shati be connected? Request 40091462.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0028", "text": "الكهرباء تنقطع باستمرار في الرمال شارع 64، الحساب 69503026.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0029", "text": "متى يتم توصيل المبنى الجديد في المروج؟ الطلب 18380284.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0030", "text": "قدمت على توصيل جديد في الشاطئ منذ 2 أسابيع، الطلب 73178890.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0031", "text": "الموظف في فرع الحمراء كان غير لبق معي على الهاتف، الحساب 11721686.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0032", "text": "Why does my May bill show a late fee of SAR 1676? Account 57203506.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0033", "text": "تم خصم فاتورة مايو مرتين من الحساب 73580105، أرجو استرداد 775 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0034", "text": "العداد في المنزل 90 بحي الياسمين معطل ولا يظهر شيئًا، الحساب 56215987.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0035", "text": "My bill for August is SAR 936, far higher than usual, account 60356517.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0036", "text": "Estimated reading again for May, nobody read the meter, account 99042683.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0037", "text": "Water is leaking from the main pipe on street 63 in Al-Hamra, it is flooding the road.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0038", "text": "تسرب قوي تحت الرصيف في الحمراء قرب العمارة 86.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0039", "text": "Sparks from the electricity box near house 87 in Al-Rawdah, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0040", "text": "Your agent in Al-Safa was rude to me on the phone, account 27000042.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0041", "text": "فاتورة شهر سبتمبر بمبلغ 1084 ريال وهي أعلى بكثير من المعتاد، الحساب 89620528.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0042", "text": "لماذا عليّ غرامة تأخير 2334 ريال في فاتورة يونيو؟ الحساب 40186008.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0043", "text": "الموظف في فرع النخيل كان غير لبق معي على الهاتف، الحساب 78284884.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0044", "text": "قدمت على توصيل جديد في الزهور منذ 5 أسابيع، الطلب 42687669.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0045", "text": "قراءة تقديرية مرة أخرى لشهر يونيو، لم يقرأ أحد العداد، الحساب 29735909.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0046", "text": "تم خصم فاتورة أبريل مرتين من الحساب 54116873، أرجو استرداد 2111 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0047", "text": "My bill for June is SAR 1323, far higher than usual, account 29472307.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0048", "text": "فاتورة شهر يناير بمبلغ 1457 ريال وهي أعلى بكثير من المعتاد، الحساب 80750147.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0049", "text": "Water is leaking from the main pipe on street 69 in Al-Yasmin, it is flooding the road.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0050", "text": "أشتكي من طول الانتظار في مكتب الزهور.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0051", "text": "Water is leaking from the main pipe on street 67 in Al-Nakheel, it is flooding the road.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0052", "text": "انقطاع المياه في الورود منذ 2 ساعات دون إشعار، الحساب 79479367.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0053", "text": "الكهرباء مقطوعة في حي الحمراء منذ الصباح، الحساب 80185204.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0054", "text": "Why does my February bill show a late fee of SAR 1323? Account 94235839.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0055", "text": "My meter reading for May looks wrong, it jumped by 1833 units, account 81043042.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0056", "text": "Estimated reading again for January, nobody read the meter, account 31787113.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0057", "text": "No electricity in Al-Murooj since this morning, account 85993716.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0058", "text": "أرجو نقل الحساب باسمي للمنزل 92 في الزهور، الطلب 72445067.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0059", "text": "الموظف في فرع المروج كان غير لبق معي على الهاتف، الحساب 22513491.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0060", "text": "الموظف في فرع الروضة كان غير لبق معي على الهاتف، الحساب 58137958.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0061", "text": "Strong leak under the pavement in Al-Wurud near building 87, water everywhere.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0062", "text": "قراءة تقديرية مرة أخرى لشهر يونيو، لم يقرأ أحد العداد، الحساب 75144996.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0063", "text": "I applied for a new connection in Al-Yasmin 6 weeks ago, request 57345545.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0064", "text": "فاتورة شهر أكتوبر بمبلغ 1840 ريال وهي أعلى بكثير من المعتاد، الحساب 84589795.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0065", "text": "My meter reading for February looks wrong, it jumped by 2181 units, account 95750471.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0066", "text": "Power keeps going off in Al-Safa street 96, account 83757201.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0067", "text": "تم خصم فاتورة أغسطس مرتين من الحساب 80973780، أرجو استرداد 1334 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0068", "text": "شرر يخرج من صندوق الكهرباء قرب المنزل 75 في الرمال والأطفال يلعبون هناك.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0069", "text": "Your agent in Al-Zuhur was rude to me on the phone, account 36660735.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0070", "text": "فاتورة شهر يونيو بمبلغ 507 ريال وهي أعلى بكثير من المعتاد، الحساب 25097233.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0071", "text": "Strong leak under the pavement in Al-Yasmin near building 75, water everywhere.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0072", "text": "فاتورة شهر فبراير بمبلغ 1392 ريال وهي أعلى بكثير من المعتاد، الحساب 27804476.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0073", "text": "العداد في المنزل 69 بحي المروج معطل ولا يظهر شيئًا، الحساب 29314271.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0074", "text": "انقطاع المياه في الصفا منذ 5 ساعات دون إشعار، الحساب 36644220.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0075", "text": "قراءة تقديرية مرة أخرى لشهر أغسطس، لم يقرأ أحد العداد، الحساب 17818776.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0076", "text": "الكهرباء مقطوعة في حي الشاطئ منذ الصباح، الحساب 87782950.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0077", "text": "لماذا عليّ غرامة تأخير 1865 ريال في فاتورة فبراير؟ الحساب 60708562.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0078", "text": "Your agent in Al-Wurud was rude to me on the phone, account 52667521.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0079", "text": "الكهرباء تنقطع باستمرار في الشاطئ شارع 85، الحساب 25508043.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0080", "text": "لماذا عليّ غرامة تأخير 1880 ريال في فاتورة مايو؟ الحساب 80088223.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0081", "text": "I was charged twice for April, account 37029521, please refund SAR 1348.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0082", "text": "أشتكي من طول الانتظار في مكتب الورود.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0083", "text": "Estimated reading again for May, nobody read the meter, account 45516171.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0084", "text": "تم خصم فاتورة يوليو مرتين من الحساب 48721232، أرجو استرداد 2025 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0085", "text": "فاتورة شهر يوليو بمبلغ 244 ريال وهي أعلى بكثير من المعتاد، الحساب 11733728.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0086", "text": "My bill for September is SAR 656, far higher than usual, account 73509493.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0087", "text": "الكهرباء مقطوعة في حي الرمال منذ الصباح، الحساب 22696953.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0088", "text": "Sparks from the electricity box near house 98 in Al-Shati, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0089", "text": "My bill for July is SAR 1652, far higher than usual, account 78885238.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0090", "text": "لماذا عليّ غرامة تأخير 2090 ريال في فاتورة أغسطس؟ الحساب 24937079.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0091", "text": "الكهرباء مقطوعة في حي الزهور منذ الصباح، الحساب 27865686.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0092", "text": "Why does my April bill show a late fee of SAR 195? Account 39435499.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0093", "text": "Please update my phone number on account 50758755.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0094", "text": "I applied for a new connection in Al-Zuhur 2 weeks ago, request 95804182.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0095", "text": "تم خصم فاتورة أكتوبر مرتين من الحساب 92815658، أرجو استرداد 423 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0096", "text": "تم خصم فاتورة سبتمبر مرتين من الحساب 35987337، أرجو استرداد 2067 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0097", "text": "أشتكي من طول الانتظار في مكتب الياسمين.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0098", "text": "الموظف في فرع الزهور كان غير لبق معي على الهاتف، الحساب 13021182.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0099", "text": "شرر يخرج من صندوق الكهرباء قرب المنزل 49 في الياسمين والأطفال يلعبون هناك.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0100", "text": "فاتورة شهر يونيو بمبلغ 625 ريال وهي أعلى بكثير من المعتاد، الحساب 30725120.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0101", "text": "متى يتم توصيل المبنى الجديد في الزهور؟ الطلب 44457239.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0102", "text": "الكهرباء مقطوعة في حي الصفا منذ الصباح، الحساب 98263868.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0103", "text": "Why does my September bill show a late fee of SAR 381? Account 81273028.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0104", "text": "I applied for a new connection in Al-Hamra 5 weeks ago, request 20923356.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0105", "text": "لماذا عليّ غرامة تأخير 667 ريال في فاتورة يونيو؟ الحساب 20536058.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0106", "text": "قراءة تقديرية مرة أخرى لشهر يناير، لم يقرأ أحد العداد، الحساب 59508540.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0107", "text": "Power keeps going off in Al-Rimal street 82, account 95215921.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0108", "text": "قراءة العداد لشهر سبتمبر غير صحيحة، قفزت 1620 وحدة، الحساب 40338109.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0109", "text": "قراءة العداد لشهر مارس غير صحيحة، قفزت 2196 وحدة، الحساب 91483493.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0110", "text": "العداد في المنزل 13 بحي المروج معطل ولا يظهر شيئًا، الحساب 53037027.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0111", "text": "أشتكي من طول الانتظار في مكتب الحمراء.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0112", "text": "Transfer the account to my name for house 63 in Al-Yasmin, request 72232183.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0113", "text": "No electricity in Al-Nakheel since this morning, account 60836150.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0114", "text": "انقطاع المياه في الياسمين منذ 2 ساعات دون إشعار، الحساب 74080230.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0115", "text": "No electricity in Al-Wurud since this morning, account 21229539.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0116", "text": "تم خصم فاتورة أكتوبر مرتين من الحساب 36525496، أرجو استرداد 1470 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0117", "text": "Water cut in Al-Rawdah for 13 hours with no notice, account 80748583.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0118", "text": "قراءة تقديرية مرة أخرى لشهر مايو، لم يقرأ أحد العداد، الحساب 52569710.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0119", "text": "Water is leaking from the main pipe on street 10 in Al-Yasmin, it is flooding the road.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0120", "text": "Please update my phone number on account 35950339.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0121", "text": "When will my new building in Al-Rawdah be connected? Request 14139404.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0122", "text": "I was charged twice for March, account 13870457, please refund SAR 651.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0123", "text": "I applied for a new connection in Al-Hamra 3 weeks ago, request 35885811.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0124", "text": "الموظف في فرع النخيل كان غير لبق معي على الهاتف، الحساب 47509490.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0125", "text": "The meter at house 24 in Al-Wurud is broken and shows nothing, account 99189571.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0126", "text": "فاتورة شهر مايو بمبلغ 1573 ريال وهي أعلى بكثير من المعتاد، الحساب 19492943.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0127", "text": "الكهرباء مقطوعة في حي الحمراء منذ الصباح، الحساب 80012654.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0128", "text": "Strong leak under the pavement in Al-Murooj near building 47, water everywhere.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0129", "text": "The meter at house 51 in Al-Murooj is broken and shows nothing, account 86722622.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0130", "text": "My bill for September is SAR 1418, far higher than usual, account 59920218.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0131", "text": "الكهرباء تنقطع باستمرار في الزهور شارع 41، الحساب 58240896.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0132", "text": "لماذا عليّ غرامة تأخير 1112 ريال في فاتورة مارس؟ الحساب 54298486.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0133", "text": "قراءة تقديرية مرة أخرى لشهر يناير، لم يقرأ أحد العداد، الحساب 65645854.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0134", "text": "انقطاع المياه في الروضة منذ 12 ساعات دون إشعار، الحساب 26691950.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0135", "text": "My meter reading for June looks wrong, it jumped by 284 units, account 94346050.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0136", "text": "My bill for July is SAR 527, far higher than usual, account 64073281.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0137", "text": "Water is leaking from the main pipe on street 80 in Al-Hamra, it is flooding the road.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0138", "text": "العداد في المنزل 19 بحي الرمال معطل ولا يظهر شيئًا، الحساب 13977550.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0139", "text": "Please update my phone number on account 84375683.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0140", "text": "أرجو نقل الحساب باسمي للمنزل 98 في الياسمين، الطلب 95651497.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0141", "text": "لماذا عليّ غرامة تأخير 281 ريال في فاتورة يوليو؟ الحساب 29309695.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0142", "text": "Why does my August bill show a late fee of SAR 1363? Account 11920963.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0143", "text": "Water cut in Al-Rimal for 7 hours with no notice, account 29377612.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0144", "text": "تم خصم فاتورة أبريل مرتين من الحساب 56147937، أرجو استرداد 74 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0145", "text": "تم خصم فاتورة أبريل مرتين من الحساب 26178020، أرجو استرداد 2390 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0146", "text": "Estimated reading again for September, nobody read the meter, account 12429846.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0147", "text": "Sparks from the electricity box near house 18 in Al-Shati, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0148", "text": "تسرب قوي تحت الرصيف في الورود قرب العمارة 90.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0149", "text": "Water cut in Al-Nakheel for 3 hours with no notice, account 65500032.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0150", "text": "The meter at house 6 in Al-Rawdah is broken and shows nothing, account 64970268.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0151", "text": "My meter reading for January looks wrong, it jumped by 1479 units, account 23948175.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0152", "text": "العداد في المنزل 29 بحي المروج معطل ولا يظهر شيئًا، الحساب 70203637.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0153", "text": "Estimated reading again for March, nobody read the meter, account 41952829.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0154", "text": "لماذا عليّ غرامة تأخير 1670 ريال في فاتورة يونيو؟ الحساب 36559107.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0155", "text": "فاتورة شهر أغسطس بمبلغ 408 ريال وهي أعلى بكثير من المعتاد، الحساب 24290276.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0156", "text": "Estimated reading again for July, nobody read the meter, account 23787333.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0157", "text": "I applied for a new connection in Al-Safa 5 weeks ago, request 76972833.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0158", "text": "I was charged twice for July, account 63630391, please refund SAR 1044.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0159", "text": "انقطاع المياه في النخيل منذ 6 ساعات دون إشعار، الحساب 16588799.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0160", "text": "العداد في المنزل 54 بحي المروج معطل ولا يظهر شيئًا، الحساب 68626570.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0161", "text": "تسرب قوي تحت الرصيف في الزهور قرب العمارة 45.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0162", "text": "No electricity in Al-Murooj since this morning, account 86152046.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0163", "text": "الكهرباء مقطوعة في حي الصفا منذ الصباح، الحساب 79181854.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0164", "text": "شرر يخرج من صندوق الكهرباء قرب المنزل 93 في الشاطئ والأطفال يلعبون هناك.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0165", "text": "My meter reading for October looks wrong, it jumped by 1677 units, account 48174993.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0166", "text": "When will my new building in Al-Rimal be connected? Request 76085653.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0167", "text": "متى يتم توصيل المبنى الجديد في المروج؟ الطلب 96326234.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0168", "text": "I was charged twice for January, account 52334055, please refund SAR 2388.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0169", "text": "No electricity in Al-Nakheel since this morning, account 60342456.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0170", "text": "الموظف في فرع الحمراء كان غير لبق معي على الهاتف، الحساب 70136951.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0171", "text": "العداد في المنزل 57 بحي الياسمين معطل ولا يظهر شيئًا، الحساب 79796347.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0172", "text": "العداد في المنزل 75 بحي الزهور معطل ولا يظهر شيئًا، الحساب 56196892.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0173", "text": "تسرب مياه من الخط الرئيسي في شارع 29 بحي الرمال والماء يغمر الطريق.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0174", "text": "Your agent in Al-Nakheel was rude to me on the phone, account 78843860.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0175", "text": "قراءة العداد لشهر يونيو غير صحيحة، قفزت 1330 وحدة، الحساب 29489159.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0176", "text": "قراءة تقديرية مرة أخرى لشهر يونيو، لم يقرأ أحد العداد، الحساب 11792509.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0177", "text": "انقطاع المياه في الرمال منذ 6 ساعات دون إشعار، الحساب 40865145.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0178", "text": "تم خصم فاتورة مايو مرتين من الحساب 50842234، أرجو استرداد 1167 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0179", "text": "الكهرباء تنقطع باستمرار في الصفا شارع 46، الحساب 97989106.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0180", "text": "تم خصم فاتورة مارس مرتين من الحساب 75948304، أرجو استرداد 2152 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0181", "text": "قراءة العداد لشهر أغسطس غير صحيحة، قفزت 408 وحدة، الحساب 51101603.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0182", "text": "The meter at house 97 in Al-Murooj is broken and shows nothing, account 13753079.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0183", "text": "الكهرباء تنقطع باستمرار في الزهور شارع 21، الحساب 57086291.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0184", "text": "قدمت على توصيل جديد في الشاطئ منذ 6 أسابيع، الطلب 23417798.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0185", "text": "Power keeps going off in Al-Zuhur street 90, account 62054180.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0186", "text": "Transfer the account to my name for house 15 in Al-Hamra, request 31907781.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0187", "text": "فاتورة شهر أكتوبر بمبلغ 124 ريال وهي أعلى بكثير من المعتاد، الحساب 33939081.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0188", "text": "When will my new building in Al-Rimal be connected? Request 20230599.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0189", "text": "قراءة العداد لشهر فبراير غير صحيحة، قفزت 885 وحدة، الحساب 40254504.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0190", "text": "قراءة تقديرية مرة أخرى لشهر فبراير، لم يقرأ أحد العداد، الحساب 64028930.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0191", "text": "قراءة تقديرية مرة أخرى لشهر يوليو، لم يقرأ أحد العداد، الحساب 28467238.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0192", "text": "تسرب مياه من الخط الرئيسي في شارع 6 بحي الورود والماء يغمر الطريق.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0193", "text": "Strong leak under the pavement in Al-Wurud near building 71, water everywhere.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0194", "text": "My bill for February is SAR 2316, far higher than usual, account 21601470.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0195", "text": "انقطاع المياه في الشاطئ منذ 11 ساعات دون إشعار، الحساب 26690856.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0196", "text": "أشتكي من طول الانتظار في مكتب الشاطئ.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0197", "text": "لماذا عليّ غرامة تأخير 2251 ريال في فاتورة فبراير؟ الحساب 37697454.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0198", "text": "Power keeps going off in Al-Hamra street 9, account 92444904.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0199", "text": "Strong leak under the pavement in Al-Yasmin near building 32, water everywhere.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0200", "text": "Power keeps going off in Al-Rawdah street 71, account 31068644.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0201", "text": "No electricity in Al-Rimal since this morning, account 60858865.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0202", "text": "My bill for April is SAR 1230, far higher than usual, account 31638538.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0203", "text": "قدمت على توصيل جديد في النخيل منذ 7 أسابيع، الطلب 79084143.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0204", "text": "Sparks from the electricity box near house 54 in Al-Rawdah, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0205", "text": "Transfer the account to my name for house 14 in Al-Hamra, request 12579913.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0206", "text": "شرر يخرج من صندوق الكهرباء قرب المنزل 97 في المروج والأطفال يلعبون هناك.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0207", "text": "Water cut in Al-Yasmin for 8 hours with no notice, account 55799097.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0208", "text": "لماذا عليّ غرامة تأخير 1165 ريال في فاتورة يونيو؟ الحساب 32365071.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0209", "text": "I was charged twice for April, account 93424691, please refund SAR 1882.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0210", "text": "Strong leak under the pavement in Al-Safa near building 46, water everywhere.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0211", "text": "When will my new building in Al-Hamra be connected? Request 22157384.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0212", "text": "لماذا عليّ غرامة تأخير 1236 ريال في فاتورة فبراير؟ الحساب 35409441.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0213", "text": "تسرب مياه من الخط الرئيسي في شارع 64 بحي الروضة والماء يغمر الطريق.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0214", "text": "Strong leak under the pavement in Al-Rimal near building 11, water everywhere.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0215", "text": "فاتورة شهر يناير بمبلغ 1110 ريال وهي أعلى بكثير من المعتاد، الحساب 99037815.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0216", "text": "Please update my phone number on account 65369963.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0217", "text": "لماذا عليّ غرامة تأخير 1842 ريال في فاتورة مارس؟ الحساب 94995248.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0218", "text": "الكهرباء تنقطع باستمرار في الزهور شارع 48، الحساب 70749538.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0219", "text": "متى يتم توصيل المبنى الجديد في الرمال؟ الطلب 80224241.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0220", "text": "تم خصم فاتورة فبراير مرتين من الحساب 13232610، أرجو استرداد 618 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0221", "text": "Sparks from the electricity box near house 60 in Al-Yasmin, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0222", "text": "قراءة العداد لشهر مايو غير صحيحة، قفزت 503 وحدة، الحساب 46730139.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0223", "text": "تم خصم فاتورة مايو مرتين من الحساب 62919408، أرجو استرداد 1063 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0224", "text": "تم خصم فاتورة سبتمبر مرتين من الحساب 24171510، أرجو استرداد 678 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0225", "text": "فاتورة شهر يوليو بمبلغ 1998 ريال وهي أعلى بكثير من المعتاد، الحساب 31564086.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0226", "text": "No electricity in Al-Shati since this morning, account 38681869.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0227", "text": "الكهرباء مقطوعة في حي الحمراء منذ الصباح، الحساب 12603663.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0228", "text": "My meter reading for October looks wrong, it jumped by 1683 units, account 24437823.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0229", "text": "قراءة تقديرية مرة أخرى لشهر يونيو، لم يقرأ أحد العداد، الحساب 81909627.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0230", "text": "تم خصم فاتورة يناير مرتين من الحساب 56602471، أرجو استرداد 1016 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0231", "text": "تسرب مياه من الخط الرئيسي في شارع 41 بحي المروج والماء يغمر الطريق.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0232", "text": "فاتورة شهر يناير بمبلغ 716 ريال وهي أعلى بكثير من المعتاد، الحساب 69764649.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0233", "text": "Power keeps going off in Al-Murooj street 94, account 35267324.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0234", "text": "Why does my October bill show a late fee of SAR 1902? Account 28743094.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0235", "text": "Sparks from the electricity box near house 75 in Al-Hamra, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0236", "text": "تم خصم فاتورة أكتوبر مرتين من الحساب 47191114، أرجو استرداد 1995 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0237", "text": "لماذا عليّ غرامة تأخير 759 ريال في فاتورة أكتوبر؟ الحساب 88132868.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0238", "text": "لماذا عليّ غرامة تأخير 624 ريال في فاتورة يوليو؟ الحساب 50975233.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0239", "text": "قراءة العداد لشهر يونيو غير صحيحة، قفزت 1307 وحدة، الحساب 49925150.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0240", "text": "أرجو نقل الحساب باسمي للمنزل 96 في الرمال، الطلب 96017538.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0241", "text": "انقطاع المياه في المروج منذ 10 ساعات دون إشعار، الحساب 73772488.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0242", "text": "قراءة تقديرية مرة أخرى لشهر يوليو، لم يقرأ أحد العداد، الحساب 79657303.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0243", "text": "تسرب قوي تحت الرصيف في الورود قرب العمارة 16.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0244", "text": "فاتورة شهر أبريل بمبلغ 1500 ريال وهي أعلى بكثير من المعتاد، الحساب 36348987.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0245", "text": "My bill for March is SAR 423, far higher than usual, account 66120770.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0246", "text": "قراءة العداد لشهر يناير غير صحيحة، قفزت 1535 وحدة، الحساب 24583299.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0247", "text": "تسرب قوي تحت الرصيف في الورود قرب العمارة 55.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0248", "text": "شرر يخرج من صندوق الكهرباء قرب المنزل 47 في الياسمين والأطفال يلعبون هناك.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0249", "text": "I was charged twice for May, account 16443722, please refund SAR 2268.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0250", "text": "Water cut in Al-Safa for 10 hours with no notice, account 52484779.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0251", "text": "تم خصم فاتورة أغسطس مرتين من الحساب 79303271، أرجو استرداد 1953 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0252", "text": "تم خصم فاتورة أكتوبر مرتين من الحساب 70601899، أرجو استرداد 1167 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0253", "text": "Estimated reading again for May, nobody read the meter, account 20124572.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0254", "text": "Power keeps going off in Al-Safa street 49, account 35012168.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0255", "text": "لماذا عليّ غرامة تأخير 657 ريال في فاتورة يوليو؟ الحساب 71031157.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0256", "text": "Transfer the account to my name for house 46 in Al-Zuhur, request 24069568.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0257", "text": "تم خصم فاتورة أكتوبر مرتين من الحساب 68457445، أرجو استرداد 1771 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0258", "text": "قراءة تقديرية مرة أخرى لشهر فبراير، لم يقرأ أحد العداد، الحساب 27243663.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0259", "text": "قدمت على توصيل جديد في الرمال منذ 2 أسابيع، الطلب 32767435.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0260", "text": "تسرب قوي تحت الرصيف في الشاطئ قرب العمارة 84.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0261", "text": "Power keeps going off in Al-Rawdah street 66, account 72016357.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0262", "text": "Why does my January bill show a late fee of SAR 1929? Account 84380583.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0263", "text": "شرر يخرج من صندوق الكهرباء قرب المنزل 28 في الياسمين والأطفال يلعبون هناك.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0264", "text": "Estimated reading again for May, nobody read the meter, account 38517165.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0265", "text": "قراءة العداد لشهر فبراير غير صحيحة، قفزت 439 وحدة، الحساب 23822024.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0266", "text": "Water cut in Al-Safa for 10 hours with no notice, account 50182088.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0267", "text": "Your agent in Al-Safa was rude to me on the phone, account 77805184.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0268", "text": "قراءة العداد لشهر أغسطس غير صحيحة، قفزت 865 وحدة، الحساب 45772360.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0269", "text": "When will my new building in Al-Shati be connected? Request 63630383.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0270", "text": "قراءة تقديرية مرة أخرى لشهر أبريل، لم يقرأ أحد العداد، الحساب 30945274.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0271", "text": "Please update my phone number on account 65417708.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0272", "text": "When will my new building in Al-Hamra be connected? Request 85723651.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0273", "text": "قراءة تقديرية مرة أخرى لشهر يناير، لم يقرأ أحد العداد، الحساب 38749191.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0274", "text": "تسرب مياه من الخط الرئيسي في شارع 79 بحي الحمراء والماء يغمر الطريق.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0275", "text": "قراءة العداد لشهر أكتوبر غير صحيحة، قفزت 923 وحدة، الحساب 53332208.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0276", "text": "الموظف في فرع الشاطئ كان غير لبق معي على الهاتف، الحساب 70826982.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0277", "text": "لماذا عليّ غرامة تأخير 1303 ريال في فاتورة فبراير؟ الحساب 74559025.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0278", "text": "No electricity in Al-Yasmin since this morning, account 75711702.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0279", "text": "الكهرباء مقطوعة في حي المروج منذ الصباح، الحساب 84681848.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0280", "text": "Sparks from the electricity box near house 30 in Al-Hamra, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0281", "text": "فاتورة شهر أبريل بمبلغ 1667 ريال وهي أعلى بكثير من المعتاد، الحساب 47196341.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0282", "text": "الكهرباء تنقطع باستمرار في الروضة شارع 26، الحساب 16360462.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0283", "text": "الموظف في فرع الزهور كان غير لبق معي على الهاتف، الحساب 87094891.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0284", "text": "I applied for a new connection in Al-Hamra 10 weeks ago, request 65976397.", "language": "en", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0285", "text": "لماذا عليّ غرامة تأخير 2279 ريال في فاتورة فبراير؟ الحساب 85174020.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0286", "text": "الكهرباء تنقطع باستمرار في الشاطئ شارع 76، الحساب 52742886.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0287", "text": "أرجو نقل الحساب باسمي للمنزل 39 في المروج، الطلب 17769787.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0288", "text": "تم خصم فاتورة أكتوبر مرتين من الحساب 69275261، أرجو استرداد 1863 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0289", "text": "لماذا عليّ غرامة تأخير 1984 ريال في فاتورة مايو؟ الحساب 60523877.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0290", "text": "قدمت على توصيل جديد في الورود منذ 2 أسابيع، الطلب 97247680.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0291", "text": "قراءة تقديرية مرة أخرى لشهر أبريل، لم يقرأ أحد العداد، الحساب 34956408.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0292", "text": "تسرب مياه من الخط الرئيسي في شارع 23 بحي الحمراء والماء يغمر الطريق.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0293", "text": "Water cut in Al-Rimal for 3 hours with no notice, account 51330906.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0294", "text": "فاتورة شهر مايو بمبلغ 1396 ريال وهي أعلى بكثير من المعتاد، الحساب 26296292.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0295", "text": "تسرب قوي تحت الرصيف في الشاطئ قرب العمارة 69.", "language": "ar", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0296", "text": "Sparks from the electricity box near house 12 in Al-Zuhur, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0297", "text": "تم خصم فاتورة مايو مرتين من الحساب 52416205، أرجو استرداد 1421 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0298", "text": "فاتورة شهر يوليو بمبلغ 2052 ريال وهي أعلى بكثير من المعتاد، الحساب 13154195.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0299", "text": "الكهرباء تنقطع باستمرار في الرمال شارع 67، الحساب 92350958.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0300", "text": "Sparks from the electricity box near house 89 in Al-Safa, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0301", "text": "لماذا عليّ غرامة تأخير 1454 ريال في فاتورة يوليو؟ الحساب 43669616.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0302", "text": "لماذا عليّ غرامة تأخير 339 ريال في فاتورة أبريل؟ الحساب 83378982.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0303", "text": "قراءة تقديرية مرة أخرى لشهر مايو، لم يقرأ أحد العداد، الحساب 13954006.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0304", "text": "أرجو نقل الحساب باسمي للمنزل 10 في النخيل، الطلب 51492831.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0305", "text": "قراءة العداد لشهر أبريل غير صحيحة، قفزت 2048 وحدة، الحساب 30199541.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0306", "text": "No electricity in Al-Safa since this morning, account 44105547.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0307", "text": "لماذا عليّ غرامة تأخير 1483 ريال في فاتورة أغسطس؟ الحساب 21411464.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0308", "text": "Water cut in Al-Yasmin for 8 hours with no notice, account 61169417.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0309", "text": "قراءة تقديرية مرة أخرى لشهر سبتمبر، لم يقرأ أحد العداد، الحساب 75383952.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0310", "text": "العداد في المنزل 23 بحي الروضة معطل ولا يظهر شيئًا، الحساب 23244520.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0311", "text": "الموظف في فرع الحمراء كان غير لبق معي على الهاتف، الحساب 54364053.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0312", "text": "أرجو تحديث رقم الجوال في الحساب 60251224.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0313", "text": "The meter at house 24 in Al-Yasmin is broken and shows nothing, account 52268214.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0314", "text": "الكهرباء مقطوعة في حي الصفا منذ الصباح، الحساب 94551090.", "language": "ar", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0315", "text": "فاتورة شهر يناير بمبلغ 64 ريال وهي أعلى بكثير من المعتاد، الحساب 45880162.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0316", "text": "Sparks from the electricity box near house 85 in Al-Rimal, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0317", "text": "I was charged twice for September, account 20393639, please refund SAR 406.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0318", "text": "أشتكي من طول الانتظار في مكتب النخيل.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0319", "text": "Estimated reading again for October, nobody read the meter, account 15478373.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0320", "text": "الموظف في فرع الشاطئ كان غير لبق معي على الهاتف، الحساب 66166342.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0321", "text": "My bill for October is SAR 567, far higher than usual, account 79477997.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0322", "text": "أرجو نقل الحساب باسمي للمنزل 60 في الزهور، الطلب 44897197.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0323", "text": "Why does my July bill show a late fee of SAR 1967? Account 67115551.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0324", "text": "My meter reading for June looks wrong, it jumped by 2316 units, account 29493433.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0325", "text": "قراءة تقديرية مرة أخرى لشهر مايو، لم يقرأ أحد العداد، الحساب 45174472.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0326", "text": "No electricity in Al-Hamra since this morning, account 96733736.", "language": "en", "label": "outage", "provenance": "internal_2026"}
+{"id": "FG-0327", "text": "Water is leaking from the main pipe on street 90 in Al-Nakheel, it is flooding the road.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0328", "text": "تم خصم فاتورة يناير مرتين من الحساب 79719973، أرجو استرداد 1446 ريال.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0329", "text": "أشتكي من طول الانتظار في مكتب الروضة.", "language": "ar", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0330", "text": "قراءة تقديرية مرة أخرى لشهر مايو، لم يقرأ أحد العداد، الحساب 74164518.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0331", "text": "My bill for July is SAR 1740, far higher than usual, account 95719673.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0332", "text": "فاتورة شهر مارس بمبلغ 893 ريال وهي أعلى بكثير من المعتاد، الحساب 54553516.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0333", "text": "Estimated reading again for October, nobody read the meter, account 61486679.", "language": "en", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0334", "text": "Sparks from the electricity box near house 25 in Al-Safa, children play there.", "language": "en", "label": "leak_safety", "provenance": "internal_2026"}
+{"id": "FG-0335", "text": "My bill for August is SAR 2099, far higher than usual, account 63089776.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0336", "text": "متى يتم توصيل المبنى الجديد في المروج؟ الطلب 81844312.", "language": "ar", "label": "connection", "provenance": "internal_2026"}
+{"id": "FG-0337", "text": "قراءة تقديرية مرة أخرى لشهر أغسطس، لم يقرأ أحد العداد، الحساب 78288377.", "language": "ar", "label": "meter", "provenance": "internal_2026"}
+{"id": "FG-0338", "text": "I want to complain about the waiting time at the Al-Rawdah office.", "language": "en", "label": "other", "provenance": "internal_2026"}
+{"id": "FG-0339", "text": "لماذا عليّ غرامة تأخير 2153 ريال في فاتورة يونيو؟ الحساب 44387734.", "language": "ar", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0340", "text": "Why does my April bill show a late fee of SAR 2158? Account 77913344.", "language": "en", "label": "billing", "provenance": "internal_2026"}
+{"id": "FG-0341", "text": "Estimated reading again for July, nobody read the meter, account 94145628.", "language": "en", "label": "meter", "provenance": "vendor_pack_2025"}
+{"id": "FG-0342", "text": "Please update my phone number on account 63350005.", "language": "en", "label": "other", "provenance": "vendor_pack_2025"}
+{"id": "FG-0343", "text": "الكهرباء مقطوعة في حي الحمراء منذ الصباح، الحساب 22019062.", "language": "ar", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0344", "text": "الكهرباء تنقطع باستمرار في الروضة شارع 49، الحساب 91688105.", "language": "ar", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0345", "text": "I was charged twice for October, account 39088625, please refund SAR 1234.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0346", "text": "تسرب مياه من الخط الرئيسي في شارع 61 بحي الصفا والماء يغمر الطريق.", "language": "ar", "label": "leak_safety", "provenance": "vendor_pack_2025"}
+{"id": "FG-0347", "text": "قدمت على توصيل جديد في الزهور منذ 9 أسابيع، الطلب 17852973.", "language": "ar", "label": "connection", "provenance": "vendor_pack_2025"}
+{"id": "FG-0348", "text": "Your agent in Al-Rawdah was rude to me on the phone, account 37666533.", "language": "en", "label": "other", "provenance": "vendor_pack_2025"}
+{"id": "FG-0349", "text": "I was charged twice for June, account 25748438, please refund SAR 378.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0350", "text": "I want to complain about the waiting time at the Al-Rimal office.", "language": "en", "label": "other", "provenance": "vendor_pack_2025"}
+{"id": "FG-0351", "text": "لماذا عليّ غرامة تأخير 764 ريال في فاتورة مارس؟ الحساب 44803569.", "language": "ar", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0352", "text": "تسرب قوي تحت الرصيف في الحمراء قرب العمارة 69.", "language": "ar", "label": "leak_safety", "provenance": "vendor_pack_2025"}
+{"id": "FG-0353", "text": "I was charged twice for September, account 16783327, please refund SAR 1547.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0354", "text": "تسرب قوي تحت الرصيف في الورود قرب العمارة 23.", "language": "ar", "label": "leak_safety", "provenance": "vendor_pack_2025"}
+{"id": "FG-0355", "text": "العداد في المنزل 22 بحي الحمراء معطل ولا يظهر شيئًا، الحساب 91427804.", "language": "ar", "label": "meter", "provenance": "vendor_pack_2025"}
+{"id": "FG-0356", "text": "تم خصم فاتورة أكتوبر مرتين من الحساب 63676955، أرجو استرداد 1205 ريال.", "language": "ar", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0357", "text": "تسرب مياه من الخط الرئيسي في شارع 43 بحي الياسمين والماء يغمر الطريق.", "language": "ar", "label": "leak_safety", "provenance": "vendor_pack_2025"}
+{"id": "FG-0358", "text": "الكهرباء مقطوعة في حي الياسمين منذ الصباح، الحساب 40053958.", "language": "ar", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0359", "text": "I was charged twice for June, account 33008577, please refund SAR 1179.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0360", "text": "العداد في المنزل 20 بحي الورود معطل ولا يظهر شيئًا، الحساب 35810578.", "language": "ar", "label": "meter", "provenance": "vendor_pack_2025"}
+{"id": "FG-0361", "text": "Strong leak under the pavement in Al-Hamra near building 55, water everywhere.", "language": "en", "label": "leak_safety", "provenance": "vendor_pack_2025"}
+{"id": "FG-0362", "text": "متى يتم توصيل المبنى الجديد في المروج؟ الطلب 90094278.", "language": "ar", "label": "connection", "provenance": "vendor_pack_2025"}
+{"id": "FG-0363", "text": "أرجو تحديث رقم الجوال في الحساب 44449963.", "language": "ar", "label": "other", "provenance": "vendor_pack_2025"}
+{"id": "FG-0364", "text": "The meter at house 47 in Al-Wurud is broken and shows nothing, account 61768831.", "language": "en", "label": "meter", "provenance": "vendor_pack_2025"}
+{"id": "FG-0365", "text": "الموظف في فرع الرمال كان غير لبق معي على الهاتف، الحساب 76703364.", "language": "ar", "label": "other", "provenance": "vendor_pack_2025"}
+{"id": "FG-0366", "text": "I was charged twice for February, account 58660418, please refund SAR 333.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0367", "text": "الكهرباء مقطوعة في حي الرمال منذ الصباح، الحساب 17564753.", "language": "ar", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0368", "text": "الكهرباء تنقطع باستمرار في الورود شارع 32، الحساب 93537736.", "language": "ar", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0369", "text": "شرر يخرج من صندوق الكهرباء قرب المنزل 6 في الشاطئ والأطفال يلعبون هناك.", "language": "ar", "label": "leak_safety", "provenance": "vendor_pack_2025"}
+{"id": "FG-0370", "text": "فاتورة شهر يناير بمبلغ 984 ريال وهي أعلى بكثير من المعتاد، الحساب 77440852.", "language": "ar", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0371", "text": "الكهرباء تنقطع باستمرار في الياسمين شارع 41، الحساب 65377664.", "language": "ar", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0372", "text": "قدمت على توصيل جديد في المروج منذ 12 أسابيع، الطلب 65807298.", "language": "ar", "label": "connection", "provenance": "vendor_pack_2025"}
+{"id": "FG-0373", "text": "My bill for April is SAR 1852, far higher than usual, account 46295805.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0374", "text": "Estimated reading again for July, nobody read the meter, account 25324504.", "language": "en", "label": "meter", "provenance": "vendor_pack_2025"}
+{"id": "FG-0375", "text": "شرر يخرج من صندوق الكهرباء قرب المنزل 79 في الزهور والأطفال يلعبون هناك.", "language": "ar", "label": "leak_safety", "provenance": "vendor_pack_2025"}
+{"id": "FG-0376", "text": "لماذا عليّ غرامة تأخير 768 ريال في فاتورة يونيو؟ الحساب 50262470.", "language": "ar", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0377", "text": "الكهرباء تنقطع باستمرار في الياسمين شارع 38، الحساب 84724665.", "language": "ar", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0378", "text": "No electricity in Al-Safa since this morning, account 41149506.", "language": "en", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0379", "text": "My bill for June is SAR 326, far higher than usual, account 56091524.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0380", "text": "قراءة العداد لشهر أكتوبر غير صحيحة، قفزت 954 وحدة، الحساب 87311135.", "language": "ar", "label": "meter", "provenance": "vendor_pack_2025"}
+{"id": "FG-0381", "text": "لماذا عليّ غرامة تأخير 2191 ريال في فاتورة أكتوبر؟ الحساب 24972139.", "language": "ar", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0382", "text": "Water is leaking from the main pipe on street 19 in Al-Wurud, it is flooding the road.", "language": "en", "label": "leak_safety", "provenance": "vendor_pack_2025"}
+{"id": "FG-0383", "text": "شرر يخرج من صندوق الكهرباء قرب المنزل 12 في النخيل والأطفال يلعبون هناك.", "language": "ar", "label": "leak_safety", "provenance": "vendor_pack_2025"}
+{"id": "FG-0384", "text": "I was charged twice for February, account 82878813, please refund SAR 379.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0385", "text": "My bill for July is SAR 544, far higher than usual, account 78775043.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0386", "text": "Your agent in Al-Shati was rude to me on the phone, account 54077127.", "language": "en", "label": "other", "provenance": "vendor_pack_2025"}
+{"id": "FG-0387", "text": "When will my new building in Al-Zuhur be connected? Request 34045990.", "language": "en", "label": "connection", "provenance": "vendor_pack_2025"}
+{"id": "FG-0388", "text": "Please update my phone number on account 25000470.", "language": "en", "label": "other", "provenance": "vendor_pack_2025"}
+{"id": "FG-0389", "text": "Water cut in Al-Hamra for 13 hours with no notice, account 16016610.", "language": "en", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0390", "text": "الكهرباء مقطوعة في حي الياسمين منذ الصباح، الحساب 39735479.", "language": "ar", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0391", "text": "I was charged twice for June, account 60656661, please refund SAR 855.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0392", "text": "قراءة العداد لشهر يوليو غير صحيحة، قفزت 189 وحدة، الحساب 57311843.", "language": "ar", "label": "meter", "provenance": "vendor_pack_2025"}
+{"id": "FG-0393", "text": "متى يتم توصيل المبنى الجديد في الرمال؟ الطلب 66754154.", "language": "ar", "label": "connection", "provenance": "vendor_pack_2025"}
+{"id": "FG-0394", "text": "No electricity in Al-Murooj since this morning, account 84877892.", "language": "en", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0395", "text": "No electricity in Al-Wurud since this morning, account 22686921.", "language": "en", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0396", "text": "Sparks from the electricity box near house 58 in Al-Hamra, children play there.", "language": "en", "label": "leak_safety", "provenance": "vendor_pack_2025"}
+{"id": "FG-0397", "text": "Why does my July bill show a late fee of SAR 210? Account 86883961.", "language": "en", "label": "billing", "provenance": "vendor_pack_2025"}
+{"id": "FG-0398", "text": "الكهرباء مقطوعة في حي الياسمين منذ الصباح، الحساب 76110977.", "language": "ar", "label": "outage", "provenance": "vendor_pack_2025"}
+{"id": "FG-0399", "text": "Estimated reading again for July, nobody read the meter, account 95953340.", "language": "en", "label": "meter", "provenance": "vendor_pack_2025"}
+{"id": "FG-0400", "text": "قراءة العداد لشهر سبتمبر غير صحيحة، قفزت 2346 وحدة، الحساب 41710948.", "language": "ar", "label": "meter", "provenance": "vendor_pack_2025"}

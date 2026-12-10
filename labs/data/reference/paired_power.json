@@ -1,0 +1,19 @@
+{
+ "mean_diff": 0.039,
+ "paired_ci": [
+  0.0208,
+  0.0589
+ ],
+ "unpaired_ci": [
+  -0.0269,
+  0.1066
+ ],
+ "sd_diff": 0.2176,
+ "design_effect": 0.7908,
+ "arabic": {
+  "mean_diff": 0.0362,
+  "sd_diff": 0.2438,
+  "design_effect": 0.7751,
+  "n_for_2_points": 1167
+ }
+}

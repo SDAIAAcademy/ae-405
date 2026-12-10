@@ -1,0 +1,9 @@
+system,evidence,last_run,note
+Rafid,capability,2026-10-20,"420 items, five samples"
+Rafid,regression,2026-10-28,120 cases
+Rafid,subgroup,2026-10-20,English slices only
+Rafid,monitoring,2026-11-01,weekly sampled grading
+Fariz,capability,2025-11-30,vendor's acceptance test
+Raqeeb,capability,2026-06-15,back-test on 2025 readings
+Raqeeb,regression,2026-06-15,120 known anomalies
+Raqeeb,monitoring,2026-11-01,flag rate per district

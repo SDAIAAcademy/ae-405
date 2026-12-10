@@ -1,0 +1,86 @@
+{
+ "S01": {
+  "likelihood": 3,
+  "impact": 3,
+  "level": 9,
+  "band": "high",
+  "tier": 1
+ },
+ "S02": {
+  "likelihood": 2,
+  "impact": 3,
+  "level": 6,
+  "band": "medium",
+  "tier": 1
+ },
+ "S03": {
+  "likelihood": 2,
+  "impact": 3,
+  "level": 6,
+  "band": "medium",
+  "tier": 2
+ },
+ "S04": {
+  "likelihood": 3,
+  "impact": 2,
+  "level": 6,
+  "band": "medium",
+  "tier": 2
+ },
+ "S05": {
+  "likelihood": 2,
+  "impact": 2,
+  "level": 4,
+  "band": "medium",
+  "tier": 2
+ },
+ "S06": {
+  "likelihood": 2,
+  "impact": 1,
+  "level": 2,
+  "band": "low",
+  "tier": 3
+ },
+ "S07": {
+  "likelihood": 3,
+  "impact": 3,
+  "level": 9,
+  "band": "high",
+  "tier": 1
+ },
+ "S08": {
+  "likelihood": 2,
+  "impact": 4,
+  "level": 8,
+  "band": "high",
+  "tier": 1
+ },
+ "S09": {
+  "likelihood": 2,
+  "impact": 1,
+  "level": 2,
+  "band": "low",
+  "tier": 3
+ },
+ "S10": {
+  "likelihood": 3,
+  "impact": 1,
+  "level": 3,
+  "band": "medium",
+  "tier": 2
+ },
+ "S11": {
+  "likelihood": 2,
+  "impact": 2,
+  "level": 4,
+  "band": "medium",
+  "tier": 2
+ },
+ "S12": {
+  "likelihood": 2,
+  "impact": 3,
+  "level": 6,
+  "band": "medium",
+  "tier": 2
+ }
+}

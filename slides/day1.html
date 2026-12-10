@@ -1,0 +1,503 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Welcome the room and introduce yourself. Ask one calibrating question: "Who has had a release blocked by an evaluation, and who has had one shipped that the evaluation should have blocked?" Most specialists have both stories; they are the course in miniature.</p><p>Rhythm of each day: four sessions, each about 25 minutes of ideas and a 25-minute lab. Breaks are yours to call (B key).</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda">
+  <aside class="notes"><p>Today is the organisation, not the statistics: what systems exist, how risky each is, what evidence each needs, and one place where every golden set is registered. Day 2 adds the numbers.</p></aside>
+</section>
+
+<section class="slide" id="setup-check" data-label="Setup">
+  <div class="kicker">Before the first lab</div>
+  <h2>One notebook proves your setup</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="card c-teal flat"><h4>Colab</h4><p class="small mb0">Open <code>00_setup_check.ipynb</code> from the course page and run every cell. Its first cell clones the course repository.</p></div>
+      <div class="card c-cyan flat"><h4>A laptop</h4><p class="small mb0"><code>uv sync</code> in <code>labs/</code>, then <code>uv run jupyter lab</code>. A laptop processor is enough; nothing downloads a model.</p></div>
+    </div>
+    <div class="stack">
+      <div class="callout tip small"><b>No key needed.</b> Fourteen labs are plain code on supplied data. Labs 3.2 and 4.2 call a free hosted model if you set one, and a scripted stand-in otherwise.</div>
+      <div class="callout note small"><b>Quick mode.</b> <code>WN_QUICK=1</code> uses fewer bootstrap draws when time is short.</div>
+    </div>
+  </div>
+  <aside class="notes"><p>Have everyone run the setup check now, while you introduce the case. The last line must read "every library imports". On Windows, if an import fails with "The filename or extension is too long", set UV_PROJECT_ENVIRONMENT to a short folder before uv sync.</p></aside>
+</section>
+
+<section class="slide" id="case-wadi-noor" data-label="The case" data-lo="LO2">
+  <div class="kicker">The case for four days</div>
+  <h2>Wadi Noor Utilities has four AI systems and no programme</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>Rafid</h4><p class="small mb0">Bilingual customer assistant: bills, tariffs, outages. 180,000 conversations a month.</p></div>
+    <div class="card c-coral"><h4>Fariz</h4><p class="small mb0">Complaint triage: six queues, and leaks go to the emergency desk.</p></div>
+    <div class="card c-cyan"><h4>Raqeeb</h4><p class="small mb0">Meter anomalies: a flag holds the bill and books a field visit.</p></div>
+    <div class="card c-purple"><h4>Bannaa</h4><p class="small mb0">Internal coding agent: pull requests on 14 repositories.</p></div>
+  </div>
+  <p class="small mt">You are the evaluation analyst in the new evaluation office. The chief risk officer chairs the release board you brief on Day 4.</p>
+  <aside class="notes"><p>Wadi Noor is fictional and every log, trace and incident is synthetic, generated with a fixed seed. Introduce the owners as they come up: the director of customer channels (Rafid), the complaints operations lead (Fariz), the metering analytics lead (Raqeeb), the platform engineer (Bannaa) and the data protection officer.</p><p>AE-303 built one system's suite and gate. This course is the layer above: deciding, for every system, what counts as enough.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="programme-not-suite" data-label="Programme" data-lo="LO2">
+  <div class="kicker">What a programme decides</div>
+  <h2>A suite answers "how good is it"; a programme answers "is it good enough to release"</h2>
+  <table class="t small">
+    <tr><th></th><th>An evaluation suite</th><th>An evaluation programme</th></tr>
+    <tr><td>Scope</td><td>one system</td><td>every system the organisation runs</td></tr>
+    <tr><td>Question</td><td>how well does it do these tasks</td><td>what evidence is enough, for which risk</td></tr>
+    <tr><td>Owner</td><td>the system's team</td><td>an office that answers to a board</td></tr>
+    <tr><td>Output</td><td>scores</td><td>tiers, criteria, decisions, a record of why</td></tr>
+  </table>
+  <aside class="notes"><p>Ask: in your organisation, who decides that a model upgrade may ship? Usually the answer is "the team that built it, on its own numbers". A programme separates the evidence from the decision and makes the bar depend on risk, not on who asks.</p></aside>
+</section>
+
+<section class="slide" id="inventory-first" data-label="Inventory first" data-lo="LO2">
+  <div class="kicker">Order of work</div>
+  <h2>You cannot tier, gate or monitor a system nobody has listed</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>1 · Inventory</b>every system, owner, user, change rate</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>2 · Tier</b>likelihood, impact, autonomy, reach</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>3 · Evidence</b>what each tier needs</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>4 · Gate and watch</b>criteria, monitoring, board</div>
+  </div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> Teams start at step 4 for the system they know best. The system nobody listed is the one that changes eleven times a quarter with no evidence at all.</div>
+  <aside class="notes"><p>This is the course's spine: Day 1 is steps 1 to 3, Days 2 and 3 make step 4 rigorous, Day 4 runs it after release and in front of the board.</p></aside>
+</section>
+
+<section class="slide" id="inventory-fields" data-label="Fields" data-lo="LO2">
+  <div class="kicker">One row per system</div>
+  <h2>Six fields decide how much evaluation a system needs</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal flat"><h4>Owner</h4><p class="small mb0">A named person who answers for it today, not the one who bought it.</p></div>
+    <div class="card c-teal flat"><h4>Users and reach</h4><p class="small mb0">Who is affected, and how many a month.</p></div>
+    <div class="card c-cyan flat"><h4>Autonomy</h4><p class="small mb0">Suggests, acts with review, or acts alone.</p></div>
+    <div class="card c-cyan flat"><h4>Change rate</h4><p class="small mb0">Changes in the last 90 days, by class.</p></div>
+    <div class="card c-coral flat"><h4>Languages and groups</h4><p class="small mb0">Which slices its results must be reported on.</p></div>
+    <div class="card c-coral flat"><h4>Evidence on record</h4><p class="small mb0">What exists, and whether it is newer than the last change.</p></div>
+  </div>
+  <aside class="notes"><p>Each field feeds a later decision: owner for sign-off, reach and autonomy for the tier, change rate for the evaluation load, languages for slices, evidence for the gap list. Nothing here is a score.</p></aside>
+</section>
+
+<section class="slide" id="three-sources-disagree" data-label="Three sources" data-lo="LO2">
+  <div class="kicker">Lab 1.1 data</div>
+  <h2>Procurement, IT and the teams describe three different estates</h2>
+  <table class="t small">
+    <tr><th>Source</th><th>Fariz is called</th><th>Raqeeb's owner</th><th>Bannaa</th></tr>
+    <tr><td>Procurement register</td><td>Complaint Router v2</td><td>someone who left in 2026</td><td>"Developer tools API subscription"</td></tr>
+    <tr><td>IT asset list</td><td>FARIZ-PROD</td><td>(team only)</td><td><em>absent</em></td></tr>
+    <tr><td>Team survey</td><td>the complaint router</td><td>Metering analytics lead</td><td>coding agent, 22 developers</td></tr>
+  </table>
+  <p class="small mt">An alias table turns eleven names into four systems. A name it cannot map is a question for an owner.</p>
+  <aside class="notes"><p>Ask the room which source they would trust for each field. Procurement knows contracts, IT knows servers, teams know use. Bannaa runs on a team API plan, so the server list cannot see it: that is how shadow AI looks in practice.</p></aside>
+</section>
+
+<section class="slide" id="change-rate-load" data-label="Change rate" data-lo="LO2">
+  <div class="kicker">Lab 1.1 result</div>
+  <h2>The system with no evidence changes most often</h2>
+  <div class="bars">
+    <div class="row"><span>Bannaa</span><div class="bar c-coral" style="--w:100%"></div><span class="val">11 changes</span></div>
+    <div class="row"><span>Rafid</span><div class="bar c-teal" style="--w:64%"></div><span class="val">7</span></div>
+    <div class="row"><span>Raqeeb</span><div class="bar c-cyan" style="--w:27%"></div><span class="val">3</span></div>
+    <div class="row"><span>Fariz</span><div class="bar c-purple" style="--w:9%"></div><span class="val">1</span></div>
+  </div>
+  <p class="caption">Changes in the 90 days to 2026-11-01, from the change log (Lab 1.1, synthetic).</p>
+  <aside class="notes"><p>Every change is a reason to re-evaluate. At half an analyst day per regression run, Bannaa alone needs five and a half days a quarter, for a system with no capability evaluation. The stretch of Lab 1.1 computes this.</p></aside>
+</section>
+
+<section class="slide" id="evidence-gaps" data-label="Gaps" data-lo="LO2">
+  <div class="kicker">Lab 1.1 result</div>
+  <h2>Evidence older than the last change is not evidence about production</h2>
+  <table class="t small">
+    <tr><th>System</th><th>Capability</th><th>Regression</th><th>Subgroup</th><th>Monitoring</th></tr>
+    <tr><td>Rafid</td><td>yes</td><td>yes</td><td><em>English only</em></td><td>yes</td></tr>
+    <tr><td>Fariz</td><td>2025 vendor test</td><td><em>none</em></td><td><em>none</em></td><td><em>none</em></td></tr>
+    <tr class="hl"><td>Raqeeb</td><td>yes</td><td><em>June; retrained since</em></td><td>n/a</td><td>yes</td></tr>
+    <tr><td>Bannaa</td><td><em>none</em></td><td><em>none</em></td><td>n/a</td><td><em>none</em></td></tr>
+  </table>
+  <aside class="notes"><p>Raqeeb is the teaching row: it has a regression set, yet it lacks regression evidence, because the last run predates three retrains. Rafid looks complete until you ask about Arabic, which more than half its users write in.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>A strong score and no owner</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">A team shows you a meter-anomaly model with a 94% capability score from June. Its listed owner left in July and it was retrained in October. What goes into the inventory row?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats a past score as evidence about the system now in production, after three retrains">The 94% score, marked as current evidence</div>
+      <div class="opt" data-ok>The current owner from the team, and regression marked missing since the October retrain</div>
+      <div class="opt" data-why="Assumes the procurement record is authoritative for ownership, though it names someone who has left">The owner from the procurement register, and the score as it stands</div>
+      <div class="opt" data-why="Confuses an incomplete record with a system that does not exist; it still flags bills every month">Nothing until the team sends a complete record</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> An inventory records today's owner and only evidence newer than the last change. The June score describes a model that is no longer running.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. If many choose A, ask what the June number would tell the board about October's model. If many choose D, point out that leaving a system off the list is how Bannaa happened.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
+  <aside class="notes"><p>Walk the room. Usual problems: mapping "RAFID-WEB" twice (production and staging are one system); counting changes with a strict "after" that misses the change on the ninetieth day (Bannaa should show 11); treating "English slices only" as subgroup evidence. The safety-net cells supply the reference if a step is unfinished, so everyone reaches the gap table.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="national-framework" data-label="National framework" data-lo="LO2">
+  <div class="kicker">National AI Risk Management Framework</div>
+  <h2>Identify, assess, treat, monitor: tiering is the assessment step</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Identify</b>the risks in context</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Assess</b>likelihood and impact</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Treat</b>controls proportionate to the level</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Monitor</b>and review</div>
+  </div>
+  <p class="small mt">SDAIA issued the framework in April 2026 as advisory guidance for government and private entities. An evaluation programme is one of the treatments, and its monitoring feeds the last step.</p>
+  <aside class="notes"><p>The framework's executive summary names the methodology: identifying, assessing, treating and monitoring AI risks. Its full text is in Arabic; the scales on the next slides are paraphrased from it, not quoted. This course links the assessment to evaluation evidence: the higher the level, the more evidence before release.</p><p>Sources: National AI Risk Management Framework (SDAIA, April 2026), full Arabic text and English executive summary.</p></aside>
+</section>
+
+<section class="slide" id="likelihood-scale" data-label="Likelihood" data-lo="LO2">
+  <div class="kicker">The framework's likelihood scale</div>
+  <h2>Four levels of likelihood, judged from exposure, controls, ease and precedent</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Level</th><th>Meaning</th></tr>
+      <tr><td>1 rare</td><td>very unlikely to happen</td></tr>
+      <tr><td>2 unlikely</td><td>possible, not expected in normal use</td></tr>
+      <tr><td>3 likely</td><td>a real possibility given the system and its use</td></tr>
+      <tr><td>4 almost certain</td><td>expected unless effective controls exist</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li><b>Exposure</b> up, likelihood up</li>
+      <li><b>Preventive controls</b> stronger, likelihood down</li>
+      <li><b>Ease</b> of the failure up, likelihood up</li>
+      <li><b>Precedents</b> in the entity or sector, likelihood up</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The framework also maps the four levels to indicative annual probabilities used in some risk frameworks (below 1%, 1 to 10%, 10 to 50%, 50% and above). Use them as anchors in discussion, not as a calculation: you rarely know an annual probability for a model failure.</p><p>Sources: National AI Risk Management Framework (SDAIA, April 2026), full Arabic text.</p></aside>
+</section>
+
+<section class="slide" id="impact-scale" data-label="Impact" data-lo="LO2">
+  <div class="kicker">The framework's impact scale</div>
+  <h2>Four levels of impact, judged from severity, scale, sensitivity and recovery</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Level</th><th>Meaning</th></tr>
+      <tr><td>1 low</td><td>limited, local, quickly contained</td></tr>
+      <tr><td>2 medium</td><td>noticeable but limited in scope, containable</td></tr>
+      <tr><td>3 high</td><td>significant, needs a clear organisational response</td></tr>
+      <tr><td>4 catastrophic</td><td>severe and wide, possibly irreversible</td></tr>
+    </table>
+    <div class="callout note small"><b>Catastrophic is for extremes.</b> The framework reserves it for cases such as direct threats to human safety, denial of vital services that cannot easily be restored, or large leaks of highly sensitive data such as health data.</div>
+  </div>
+  <aside class="notes"><p>Ask which Wadi Noor system could reach level 4. The pump schedule forecaster can leave a district without water pressure: denial of a vital service. Rafid answering a tariff question wrongly is high at most.</p><p>Sources: National AI Risk Management Framework (SDAIA, April 2026), full Arabic text.</p></aside>
+</section>
+
+<section class="slide" id="level-and-bands" data-label="Level" data-lo="LO2">
+  <div class="kicker">Risk level</div>
+  <h2>Level is likelihood times impact, from 1 to 16, in four bands</h2>
+  <div class="cols cols-2 mid">
+    <table class="t small">
+      <tr><th>Likelihood \ Impact</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr>
+      <tr><td>4 almost certain</td><td class="num">4</td><td class="num">8</td><td class="num">12</td><td class="num">16</td></tr>
+      <tr><td>3 likely</td><td class="num">3</td><td class="num">6</td><td class="num">9</td><td class="num">12</td></tr>
+      <tr><td>2 unlikely</td><td class="num">2</td><td class="num">4</td><td class="num">6</td><td class="num">8</td></tr>
+      <tr><td>1 rare</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td></tr>
+    </table>
+    <table class="t small">
+      <tr><th>Band</th><th class="num">Level</th><th>Evaluation tier here</th></tr>
+      <tr><td>Low</td><td class="num">1 to 2</td><td>Tier 3</td></tr>
+      <tr><td>Medium</td><td class="num">3 to 6</td><td>Tier 2</td></tr>
+      <tr><td>High</td><td class="num">8 to 12</td><td>Tier 1</td></tr>
+      <tr><td>Catastrophic</td><td class="num">16</td><td>Tier 1</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>The bands are the framework's; the mapping to evaluation tiers is Wadi Noor's choice and the course's. Say that out loud: participants will be asked to defend it on Day 4.</p><p>Sources: National AI Risk Management Framework (SDAIA, April 2026), full Arabic text, the risk level and the matrix.</p></aside>
+</section>
+
+<section class="slide" id="autonomy-reach" data-label="Autonomy and reach" data-lo="LO2">
+  <div class="kicker">The office's own rule</div>
+  <h2>A system that acts alone on many people moves up one tier</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="card c-coral flat"><h4>Fariz</h4><p class="small mb0">Likelihood 2, impact 3: level 6, medium, Tier 2. It routes 25,000 complaints a month with nobody checking: Tier 1.</p></div>
+      <div class="card c-teal flat"><h4>Raqeeb</h4><p class="small mb0">Also level 6. An analyst confirms every hold within a day: stays Tier 2.</p></div>
+    </div>
+    <div class="callout warn small"><b>Say whose rule it is.</b> The national matrix sets the level. Autonomy and reach are the evaluation office's addition, with a threshold of 10,000 people a month. A rationale that hides that is not one a second reviewer can apply.</div>
+  </div>
+  <aside class="notes"><p>The stretch of Lab 1.2 raises the threshold to 50,000: Fariz drops to Tier 2. Ask whether the threshold is a risk judgement or a capacity one. Both are honest answers; an unstated one is not.</p></aside>
+</section>
+
+<section class="slide" id="twelve-tiers" data-label="Twelve tiers" data-lo="LO2">
+  <div class="kicker">Lab 1.2 reference</div>
+  <h2>Four of twelve systems need Tier 1 evidence</h2>
+  <table class="t small">
+    <tr><th>Tier 1</th><th>Tier 2</th><th>Tier 3</th></tr>
+    <tr><td>Rafid (9)</td><td>Raqeeb (6), Bannaa (6)</td><td>Meeting summariser (2)</td></tr>
+    <tr><td>Fariz (6, acts alone at reach)</td><td>Outage notice drafter (4), field routes (4)</td><td>Supplier invoice reader (2)</td></tr>
+    <tr><td>Priority-care eligibility (9)</td><td>Call transcription (3), CV screener (6)</td><td></td></tr>
+    <tr><td>Pump schedule forecaster (8)</td><td></td><td></td></tr>
+  </table>
+  <p class="caption">Risk level in brackets. The evaluation office's reference ratings (synthetic).</p>
+  <aside class="notes"><p>Show this only after the lab, as the office's reading, not "the answer". Participants who rated differently should be able to point to the fact that made them do so. That habit is what the second reviewer of Lab 1.3 tests.</p></aside>
+</section>
+
+<section class="slide" id="disagreement-is-data" data-label="Disagreement" data-lo="LO2">
+  <div class="kicker">Two readers, one description</div>
+  <h2>A disagreement is settled by a fact in the description, not by seniority</h2>
+  <div class="cols cols-2">
+    <div class="card c-purple flat"><h4>S07 Priority-care eligibility</h4><p class="small mb0">Neighbour: impact 2, "a case officer approves". You: impact 3. Deciding fact: "Health data", and approvals of 92% within a minute are weak control.</p></div>
+    <div class="card c-cyan flat"><h4>S10 Call transcription</h4><p class="small mb0">Neighbour: likelihood 2. You: 3. Deciding fact: three precedents last year and "the vendor changes the model without notice".</p></div>
+  </div>
+  <p class="small mt">Each resolution names the system, both ratings, the quoted fact and the agreed rating. The lab checks that the fact is quoted from the description.</p>
+  <aside class="notes"><p>Ten of twelve tiers agree in the reference run; both disagreements move a tier. S07 would lose human review if it fell to Tier 2: one misread fact changes the evidence for a system that reads medical certificates.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Two reviewers, two impacts</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">You rate a CV screener's impact 3; your neighbour rates it 2 because "recruiters make the final decision". Which settles it?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats seniority as evidence about the system">The rating of the more senior reviewer</div>
+      <div class="opt" data-why="Averages two readings instead of finding the fact that separates them">The mean, rounded up to 3</div>
+      <div class="opt" data-why="Confuses who decides with how bad a wrong ranking is: recruiters only read the top 30">Recruiters decide, so impact is 2</div>
+      <div class="opt" data-ok>The description's facts: employment decisions on personal data, and recruiters only see the top 30</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A wrong ranking hides candidates nobody reads, so review lowers likelihood at best. Employment decisions and personal data set the impact.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. The trap is C: human review is a control on likelihood. It does not reduce how bad the harm is when it slips through, and here review never sees the candidates ranked 31 and below.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
+  <aside class="notes"><p>Pair participants before the lab so the neighbour comparison is live; the notebook also ships a neighbour file for those working alone. Usual problems: writing a band rule that puts level 7 somewhere (it cannot occur); applying the reach rule to systems that act with review; resolutions that state an opinion instead of quoting the description.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="evidence-types" data-label="Evidence types" data-lo="LO2">
+  <div class="kicker">What a release decision draws on</div>
+  <h2>Six kinds of evidence, each answering a different question</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal flat"><h4>Capability</h4><p class="small mb0">Does it do the task, on a frozen golden set?</p></div>
+    <div class="card c-teal flat"><h4>Regression</h4><p class="small mb0">Did anything that worked break?</p></div>
+    <div class="card c-coral flat"><h4>Adversarial</h4><p class="small mb0">Misuse, injection, unsafe requests.</p></div>
+    <div class="card c-cyan flat"><h4>Subgroup</h4><p class="small mb0">Results by language and customer group.</p></div>
+    <div class="card c-purple flat"><h4>Human review</h4><p class="small mb0">People grade what graders cannot.</p></div>
+    <div class="card c-navy flat"><h4>Monitoring</h4><p class="small mb0">A production signal with an owner.</p></div>
+  </div>
+  <aside class="notes"><p>AE-303 taught how to build each of these for one system. Here the question is which ones a tier requires, and when. Ask the room which kind of evidence their last release had, and which it lacked.</p></aside>
+</section>
+
+<section class="slide" id="before-after" data-label="Before and after" data-lo="LO2">
+  <div class="kicker">Two phases</div>
+  <h2>Some evidence is collected before release, some only exists after it</h2>
+  <table class="t small">
+    <tr><th>Evidence</th><th>Before release</th><th>After release</th></tr>
+    <tr><td>Capability</td><td>a golden set, frozen and registered</td><td>a periodic re-run</td></tr>
+    <tr><td>Regression</td><td>the suite on the candidate</td><td>the suite on every change</td></tr>
+    <tr><td>Adversarial</td><td>known attacks</td><td>new attacks from incidents</td></tr>
+    <tr><td>Subgroup</td><td>slices of every result</td><td>the same slices in monitoring</td></tr>
+    <tr><td>Human review</td><td>a graded sample</td><td>a sampled review queue</td></tr>
+    <tr><td>Monitoring</td><td>(the plan only)</td><td>signals, thresholds, owners</td></tr>
+  </table>
+  <aside class="notes"><p>The entry asks for evidence "before and after release". Monitoring before release has no data, so its cell is none; what the change review checks before release is the monitoring plan (Day 4).</p></aside>
+</section>
+
+<section class="slide" id="matrix-shape" data-label="The matrix" data-lo="LO2">
+  <div class="kicker">Lab 1.3 reference</div>
+  <h2>Each tier adds evidence to the one below it</h2>
+  <table class="t small">
+    <tr><th>Evidence</th><th>Tier 3</th><th>Tier 2</th><th>Tier 1</th></tr>
+    <tr><td>Capability</td><td>required before</td><td>required, re-run after</td><td>required, re-run after</td></tr>
+    <tr><td>Regression</td><td>required</td><td>required</td><td>required</td></tr>
+    <tr><td>Adversarial</td><td>none</td><td>required before</td><td>required before and after</td></tr>
+    <tr><td>Subgroup</td><td>required before</td><td>required before</td><td>required before and after</td></tr>
+    <tr class="hl"><td>Human review</td><td>none</td><td>none</td><td>required before and after</td></tr>
+    <tr><td>Monitoring</td><td>advisory</td><td>required after</td><td>required after</td></tr>
+  </table>
+  <aside class="notes"><p>This is the office's reference; participants write their own. Point at two choices: subgroup slices are required even at Tier 3 (responsible use: every result is sliced by language and customer group), and human review is Tier 1's distinguishing requirement, as the entry asks for high-impact systems.</p></aside>
+</section>
+
+<section class="slide" id="four-rules" data-label="Four rules" data-lo="LO2">
+  <div class="kicker">What makes a matrix defensible</div>
+  <h2>Four rules a validator can check</h2>
+  <div class="cols cols-2 gap-s">
+    <div class="card c-teal"><h4>1 · Monotone</h4><p class="small mb0">Whatever a tier requires, every higher tier requires.</p></div>
+    <div class="card c-purple"><h4>2 · Human review</h4><p class="small mb0">Tier 1 requires it before and after release.</p></div>
+    <div class="card c-cyan"><h4>3 · Slices</h4><p class="small mb0">Every tier reports Arabic, English and customer groups before release.</p></div>
+    <div class="card c-coral"><h4>4 · Sizes</h4><p class="small mb0">The smallest capability set never shrinks as the tier rises: 400, 200, 100 here.</p></div>
+  </div>
+  <aside class="notes"><p>Rule 1 catches the most common real fault: a lower tier that asks for something a higher tier forgot, usually because the two rows were written by different people. The lab's validator is tested on a broken matrix with exactly two faults.</p></aside>
+</section>
+
+<section class="slide" id="matrix-applied" data-label="Applied" data-lo="LO2">
+  <div class="kicker">Lab 1.3 result</div>
+  <h2>Applied to the four systems, the matrix turns tiers into a work list</h2>
+  <table class="t small">
+    <tr><th>System</th><th>Tier</th><th>Missing before its next release</th></tr>
+    <tr><td>Rafid</td><td>1</td><td>adversarial, human review, Arabic slices</td></tr>
+    <tr><td>Fariz</td><td>1</td><td>adversarial, human review, regression, slices</td></tr>
+    <tr><td>Raqeeb</td><td>2</td><td>adversarial</td></tr>
+    <tr><td>Bannaa</td><td>2</td><td>adversarial, capability, regression</td></tr>
+  </table>
+  <aside class="notes"><p>Compare with Lab 1.1's baseline gaps: the matrix asks for more, because the baseline was a floor for every system and the matrix scales with risk. Raqeeb's regression run exists but is stale; the matrix checks presence, Lab 1.1 checked freshness. A real programme checks both.</p></aside>
+</section>
+
+<section class="slide" id="second-reviewer" data-label="Second reviewer" data-lo="LO2">
+  <div class="kicker">The evidence for outcome LO2</div>
+  <h2>A rule is a rule when someone else applies it and gets your answer</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>S13 Outage voice line</h4><p class="small mb0">Arabic and English, acts alone, 20,000 calls a month in summer. Level 9: Tier 1. Needs adversarial, capability, human review, regression, subgroup.</p></div>
+    <div class="card c-cyan flat"><h4>S14 Policy search</h4><p class="small mb0">Staff only, shows the passage it found. Level 2: Tier 3. Needs capability, regression, subgroup.</p></div>
+  </div>
+  <p class="small mt">The second reviewer classified both before the lab. Your tier rule and matrix must reproduce both results exactly.</p>
+  <aside class="notes"><p>When a participant's result differs, do not tell them who is right. Ask which rule produced the difference, and whether the second reviewer could have known that rule from the written matrix. Usually the gap is an unwritten exception in someone's head.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Skip the slices?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">The owner of a Tier 3 bilingual policy search asks to skip subgroup slices "because it is low risk". What does the matrix say?</p>
+    <div class="opts">
+      <div class="opt" data-ok>No: every tier reports Arabic and English slices before release</div>
+      <div class="opt" data-why="Reads the tier as permission to drop any evidence, when the slices rule applies at every tier">Yes: Tier 3 needs only capability and regression</div>
+      <div class="opt" data-why="Treats a slice as a burden to negotiate, though it costs little when the set already holds both languages">Yes, if the owner signs an exception</div>
+      <div class="opt" data-why="Moves the evidence after release, where a failure has already reached Arabic-speaking staff">Only after release, in monitoring</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Low risk lowers how much evidence a system needs, not whose results count. A slice on a bilingual set is nearly free and is the only way to see a language gap.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. If the room picks C, note that exceptions exist (Day 4) but each needs an expiry and a follow-up; an exception for a rule this cheap is a sign the rule is not understood.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
+  <aside class="notes"><p>Usual problems: building Tier 1 by copying Tier 2 and forgetting to upgrade a cell (the monotone rule catches it); requiring subgroup slices for Raqeeb and Bannaa, which serve no text; a validator that returns the first violation only (the test matrix has two). The lab starts from the office's tiers, so nobody depends on Lab 1.2.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="shared-harness" data-label="Shared harness" data-lo="LO2">
+  <div class="kicker">One harness, many systems</div>
+  <h2>Four systems with four harnesses give four kinds of number nobody can compare</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>The same <b>item-level log</b> format for every run: item, sample, configuration, result</li>
+      <li>The same <b>grader records</b>: prompt version, model, measured error rates</li>
+      <li>The same <b>dataset registry</b>: every result names a registered set by version</li>
+      <li>One place to change a statistic, so every report changes together</li>
+    </ul>
+    <div class="card c-teal flat"><h4>At Wadi Noor</h4><p class="small mb0">The platform engineer runs the shared harness. From next month a suite runs only on a registered dataset.</p></div>
+  </div>
+  <aside class="notes"><p>Tool slot: an evaluation harness with item-level logs, such as Inspect, lm-evaluation-harness or promptfoo; the examples are interchangeable. OpenAI announced in March 2026 that it would acquire Promptfoo and keep it open source; check its status before a cohort. Item-level logs are what make Day 2 possible: no clustered interval can be computed from a dashboard average.</p><p>Sources: Inspect documentation; lm-evaluation-harness repository; promptfoo announcement of joining OpenAI.</p></aside>
+</section>
+
+<section class="slide" id="registry-record" data-label="A record" data-lo="LO2">
+  <div class="kicker">The dataset registry</div>
+  <h2>A registry record says what a result on that set can and cannot claim</h2>
+  <pre class="code s" data-file="registry.json"><code class="language-json">{"name": "fariz_golden", "version": "d0a55eb2635d",
+ "owner": "Complaints operations lead",
+ "licence": "internal for 340 items; vendor_pack_2025, 60 items: unknown",
+ "items": 400, "language_mix": {"ar": 0.6, "en": 0.4},
+ "leakage": {"against": "fariz_train.jsonl",
+             "method": "normalised exact match", "hits": 23},
+ "status": "blocked: 23 items leaked into training; licence of 60 vendor items unknown"}</code></pre>
+  <aside class="notes"><p>This is the record from the Lab 1.4 solution run. Walk the fields: the version is a hash anyone can recompute; the owner answers for the labels; the licence decides whether a capstone may publish the set; the language mix tells the board what an Arabic claim rests on.</p></aside>
+</section>
+
+<section class="slide" id="content-version" data-label="Versions" data-lo="LO2">
+  <div class="kicker">Version by content</div>
+  <h2>A version is a hash of the items, sorted, so anyone can recompute it</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="card c-teal flat"><h4>Same content, same version</h4><p class="small mb0">Reordering the file changes nothing.</p></div>
+      <div class="card c-coral flat"><h4>One item removed, a new version</h4><p class="small mb0">A changed set cannot hide behind an old name.</p></div>
+    </div>
+    <div class="callout note small"><b>Why not "v2"?</b> A name is a promise someone has to keep. A hash is checked by the harness on every run, and a result that names it can be traced to its exact items years later.</div>
+  </div>
+  <aside class="notes"><p>The lab's checks test both properties. Common error: hashing the file bytes, which changes with line order and line endings on Windows.</p></aside>
+</section>
+
+<section class="slide" id="leakage-training" data-label="Leakage" data-lo="LO2">
+  <div class="kicker">Lab 1.4 result</div>
+  <h2>Exact matching found no leaked complaints; normalising found 23</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat center"><div class="big">0 → 23</div><div class="lbl">golden complaints also in the training data, before and after normalising</div></div>
+    <ul class="bullets small">
+      <li>Copies differ by punctuation, case, spacing and Arabic tatweel</li>
+      <li>A leaked item measures memory, not skill</li>
+      <li>23 of 400 is 6%: enough to move a release decision</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Ask what normalisation would still miss: paraphrases. A shingle or embedding similarity check catches more, at the cost of false hits to review. The registry records the method so the reader knows what "no leakage" was tested against.</p></aside>
+</section>
+
+<section class="slide" id="leakage-prompt" data-label="In the prompt" data-lo="LO2">
+  <div class="kicker">Leakage is not only training data</div>
+  <h2>Four of Rafid's golden questions are worked examples in its own prompt</h2>
+  <div class="cols cols-2">
+    <div class="chat">
+      <div class="msg user"><span class="who">System prompt, example 2</span>Customer: Can I pay my bill in instalments? (account 7155431)</div>
+      <div class="msg ai bad"><span class="who">Golden set, RG-0089</span>Can I pay my bill in instalments? (account 7155431)</div>
+    </div>
+    <div class="callout warn small"><b>Where else to look.</b> Few-shot examples, retrieval indexes, the grader's own prompt, and documents a vendor fine-tuned on. Each is a place a golden item can already sit.</div>
+  </div>
+  <aside class="notes"><p>Recap from AE-303, which froze one golden set and checked it against prompt examples; new here is one registry for every system's sets. The four questions inflate the pass rate on exactly the topics the prompt writer thought mattered. The fix is not to delete the examples: it is to remove those items from the golden set and record a new version.</p></aside>
+</section>
+
+<section class="slide" id="licence-and-mix" data-label="Licence" data-lo="LO2">
+  <div class="kicker">Two fields people skip</div>
+  <h2>Licence and language mix decide what you may claim and publish</h2>
+  <div class="cols cols-2 gap-s">
+    <div class="card c-coral"><h4>Licence</h4><p class="small mb0">60 of Fariz's items came from a vendor pack with no known licence. Until it is known they stay out of any published capstone.</p></div>
+    <div class="card c-cyan"><h4>Language mix</h4><p class="small mb0">Fariz's set is 60% Arabic; Rafid's 47%. A result's claims about Arabic users rest on those shares, not on the overall score.</p></div>
+  </div>
+  <aside class="notes"><p>Link to the national data references: the NDMO Data Classification Policy and the Personal Data Protection Law govern what a golden set built from real complaints may contain. Here every item is synthetic; in a participant's own capstone the data protection officer signs the registry record.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>A clean set with a dirty prompt</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">Rafid's golden set has no overlap with any training data, but four of its questions are worked examples in the system prompt. What should the registry record say?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats training data as the only place an item can leak">Approved: no leakage into training</div>
+      <div class="opt" data-why="Keeps the items and hides the problem in a footnote nobody reads before a release">Approved, with a note on the four items</div>
+      <div class="opt" data-ok>Blocked until the four items leave the set and a new version is recorded</div>
+      <div class="opt" data-why="Removes a useful prompt to save a test set, when the set is cheaper to fix">Blocked until the examples leave the prompt</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The four questions are answered with the example in view. Removing them from the set and versioning the change keeps both the prompt and an honest measure.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. D is defensible if the examples are poor, but the registry's job is the set: it cannot decide the prompt. Recording the new version keeps old results comparable only with old results.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
+  <aside class="notes"><p>Usual problems: hashing rows in file order (the order check fails); normalising only one side of the comparison; finding the four prompt items with an exact match that fails because of spacing. The approval check at the end expects exactly two rule breaks for the unchanged Fariz record: unknown licence and leakage.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up">
+  <div class="kicker">Day 1 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>List before you test</h4><p class="small mb0">One row per system with today's owner and its change rate. The unlisted system is the risky one.</p></div>
+    <div class="card c-coral"><h4>Tier by stated rules</h4><p class="small mb0">The national level, then your own rule for autonomy and reach, written so a second reviewer gets your answer.</p></div>
+    <div class="card c-purple"><h4>Register every set</h4><p class="small mb0">A content version, an owner, a licence, a language mix and a leakage check, or no result on it counts.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each table for the one gap at Wadi Noor they would fix first and why. Most say Bannaa or Fariz; both are right for different reasons (no evidence at all, or Tier 1 with no regression and no slices).</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next">
+  <div class="kicker">Next</div>
+  <h2>Day 2: Statistics of evaluations</h2>
+  <p class="lead">Tomorrow you compute intervals by hand before code, without AI assistance. Bring a calculator or use the one on your laptop, and refresh how a standard error and a bootstrap interval are computed.</p>
+  <aside class="notes"><p>Remind the room of the AI policy: Day 2's hand calculations are AI-off, like the supervised check. Unfinished Day 1 labs can be finished at home; Day 2 starts from its own supplied logs and needs nothing from today.</p></aside>
+</section>

@@ -1,0 +1,1166 @@
+{
+  "format": "academy-bank",
+  "version": 1,
+  "questions": [
+    {
+      "id": "q-d1-inventory-shadow",
+      "type": "single",
+      "prompt": "An inventory built from the IT asset list shows three AI systems. The team survey names a fourth that runs on a developer API subscription and changed eleven times last quarter. What do you do with it?",
+      "options": [
+        "Add it with its owner and change rate, and mark the evidence it lacks",
+        "Leave it out until IT registers a server for it",
+        "Add it as Tier 3, since it is internal",
+        "Ask the team to stop using it until it is evaluated"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A system nobody lists is a system nobody evaluates; the inventory records it first, then the tiering decides what it needs.",
+      "misconceptions": [
+        "",
+        "Treats the server list as the definition of a system, which is how shadow AI stays invisible",
+        "Assigns a tier before rating likelihood and impact; internal tools can write to billing code",
+        "Jumps to a treatment before the system is even listed and rated"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d1-stale-evidence",
+      "type": "single",
+      "prompt": "A model was evaluated in June and retrained in August, September and October. Its June regression run passed. Does it meet the baseline \"a regression run on or after the last change\"?",
+      "options": [
+        "Yes: it has a regression run that passed",
+        "Yes, if the retrains used the same code",
+        "No: the last run is older than the last change",
+        "No: a regression run must be repeated every month"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Evidence older than the last change says nothing about the system in production.",
+      "misconceptions": [
+        "Counts the existence of a run, not whether it describes the current model",
+        "Assumes unchanged code means unchanged behaviour; new data changes the model",
+        "",
+        "Invents a calendar rule; the rule is tied to changes, not to months"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d1-tier-rule",
+      "type": "single",
+      "prompt": "A system is rated likelihood 2 and impact 3 on the national scales. It acts without review on 25,000 people a month. Under Wadi Noor's rule, which tier is it?",
+      "options": [
+        "Tier 2: level 6 is medium",
+        "Tier 3: impact 3 is below the catastrophic level",
+        "Tier 1: level 6 is high",
+        "Tier 1: medium, moved up one tier for acting alone at that reach"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Level 6 is medium, Tier 2; the office moves a system that acts alone on 10,000 or more people a month up one tier.",
+      "misconceptions": [
+        "Stops at the national band and forgets the office's autonomy and reach rule",
+        "Confuses the impact level with the risk level and the tier",
+        "Misreads the bands: 3 to 6 is medium, 8 to 12 is high",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d1-review-impact",
+      "type": "single",
+      "prompt": "A case officer approves every recommendation of an eligibility checker that reads medical certificates, and approves 92% within a minute. A reviewer lowers its impact from 3 to 2 \"because a human decides\". What is wrong with that reasoning?",
+      "options": [
+        "Nothing: human approval is a control",
+        "Review affects likelihood, not impact, and fast approval is weak control",
+        "Impact can only be lowered by the data protection officer",
+        "Impact must always be 4 for health data"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Health data and the decision's weight set impact; review, if it works, lowers likelihood, and approval in under a minute barely does that.",
+      "misconceptions": [
+        "Treats a control on whether harm happens as if it reduced how bad the harm is",
+        "",
+        "Turns a rating question into a question of who signs",
+        "Overreads the catastrophic level, which the framework keeps for extreme cases"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d1-matrix-monotone",
+      "type": "single",
+      "prompt": "In a draft evidence matrix, Tier 2 requires adversarial tests after release but Tier 1 marks them advisory after release. Which rule does this break?",
+      "options": [
+        "Human review",
+        "Slices",
+        "Sizes",
+        "Monotone: a higher tier must require whatever a lower tier requires"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A requirement that weakens as risk rises is the most common drafting fault, usually from rows written by different people.",
+      "misconceptions": [
+        "Names a different rule: human review concerns Tier 1's review requirement",
+        "Names a different rule: slices concern subgroup results at every tier",
+        "Names a different rule: sizes concern the minimum number of items",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d1-registry-version",
+      "type": "single",
+      "prompt": "Why does the registry version a golden set by a hash of its items sorted by id, rather than by a name such as \"v2\"?",
+      "options": [
+        "Hashes are shorter than names",
+        "Anyone can recompute it, and any change to the items changes it",
+        "Names cannot contain Arabic",
+        "Sorting makes the set load faster"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A result names the exact items it ran on, and a changed set cannot hide behind an unchanged name.",
+      "misconceptions": [
+        "Gives a cosmetic reason for a traceability rule",
+        "",
+        "Invents a technical limit that does not exist",
+        "Mistakes the reason for sorting: it makes the version independent of file order"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d1-leakage-normalise",
+      "type": "single",
+      "prompt": "An exact-match leakage check between a golden set and training data finds nothing. After removing punctuation, case, extra spaces and Arabic tatweel, it finds 23 matches in 400 items. What goes in the registry record?",
+      "options": [
+        "Approved: the exact check is the standard",
+        "Approved, with 23 items flagged for review later",
+        "Blocked, with the method and the 23 hits recorded",
+        "Blocked until the training data is rebuilt without them"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The record states the method and its hits, and a set with leaked items is not approved until a new version leaves them out.",
+      "misconceptions": [
+        "Trusts a test that misses copies differing only in formatting",
+        "Lets a set measure memory while the flag waits",
+        "",
+        "Fixes the wrong artefact: the set is cheaper to version than the model to retrain"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d2-clustered-hand",
+      "type": "single",
+      "prompt": "Four item scores: document D1 has 0.9 and 0.7, document D2 has 0.3 and 0.5. The mean is 0.6. What is the clustered standard error?",
+      "options": [
+        "0.075",
+        "0.1414",
+        "0.2828",
+        "0.0500"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Residual sums are +0.4 for D1 and -0.4 for D2; the square root of 0.16 + 0.16 is 0.566, divided by 4 items is 0.1414.",
+      "misconceptions": [
+        "Divides the naive standard deviation by the number of items without clustering",
+        "",
+        "Forgets to divide by n after taking the square root",
+        "Squares each residual before summing within a document, which gives a naive-style figure"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d2-design-effect",
+      "type": "single",
+      "prompt": "A suite's clustered standard error is twice its naive standard error. What does that mean for the 500-item suite?",
+      "options": [
+        "It behaves like about 125 independent items",
+        "It behaves like about 250 independent items",
+        "Half of its items are duplicates",
+        "The naive interval is wrong by a factor of four"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The design effect is the ratio squared, 4, so the effective sample size is 500 / 4.",
+      "misconceptions": [
+        "",
+        "Divides by the ratio of standard errors instead of by the design effect, its square",
+        "Reads dependence as literal duplication; clustered items can all be distinct",
+        "Squares the wrong quantity: the interval is twice as wide, the design effect is four"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d2-every-any",
+      "type": "single",
+      "prompt": "Over five samples per item, an assistant passes 78% of samples, 43% of items in every trial and 99% in at least one. Which number answers \"can a customer rely on it\"?",
+      "options": [
+        "78%, the mean of the samples",
+        "99%, success in any trial",
+        "43%, success in every trial",
+        "The average of the three"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A customer may ask the same question again; only success in every trial says the answer does not depend on the draw.",
+      "misconceptions": [
+        "Reports how often an answer is right, not whether the same question gets a right answer each time",
+        "Reads a capability claim as a reliability claim",
+        "",
+        "Mixes three different claims into a number that answers none of them"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d2-samples-or-items",
+      "type": "single",
+      "prompt": "Between-item variance is 0.031 and within-item variance 0.140, with five samples on 420 items. Which plan reduces the standard error of the suite mean most for the same number of model calls as 420 items with 20 samples?",
+      "options": [
+        "840 items with 10 samples",
+        "420 items with 20 samples",
+        "105 items with 80 samples",
+        "They are all the same, since the calls are equal"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "(0.031 + 0.140 / 10) / 840 is smaller than (0.031 + 0.140 / 20) / 420: new items cut the between-item part, which dominates.",
+      "misconceptions": [
+        "",
+        "Keeps dividing a within-item part that five samples already made small",
+        "Concentrates calls on fewer items, so the between-item part grows",
+        "Assumes every call buys the same precision whatever is repeated"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d2-paired",
+      "type": "single",
+      "prompt": "Two configurations were run on the same 420 items. The unpaired interval for the difference includes zero; the paired one does not. Which do you report?",
+      "options": [
+        "The paired one: the design pairs the items, and pairing removes the shared difficulty",
+        "The unpaired one, because it is more conservative",
+        "Both, and let the board choose",
+        "Neither until a third configuration is run"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "When both configurations answered the same items, the paired analysis is the one the design supports.",
+      "misconceptions": [
+        "",
+        "Treats a method that ignores the design as caution; it throws away the shared item difficulty",
+        "Hands a methodological choice to people who cannot judge it",
+        "Invents a requirement that does not address the question"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d2-sample-size",
+      "type": "single",
+      "prompt": "Paired differences have a standard deviation of 0.30 and the design effect is 1. About how many items detect a 3-point effect with a two-sided 5% test and 80% power?",
+      "options": [
+        "About 300",
+        "About 79",
+        "About 3,140",
+        "About 785"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "7.85 × 0.30² ÷ 0.03² = 7.85 × 100 = 785.",
+      "misconceptions": [
+        "Forgets to square the ratio of the standard deviation to the effect",
+        "Divides by the effect without squaring it",
+        "Uses 1.5 points instead of 3 points as the effect",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d2-grader-correct",
+      "type": "single",
+      "prompt": "A grader with sensitivity 0.95 and specificity 0.75 reports a 70% pass rate. What is the corrected pass rate?",
+      "options": [
+        "70%",
+        "74%",
+        "45%",
+        "64%"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "(0.70 + 0.75 − 1) ÷ (0.95 + 0.75 − 1) = 0.45 ÷ 0.70 = 0.64.",
+      "misconceptions": [
+        "Takes the grader at face value",
+        "Divides by sensitivity only and ignores false passes",
+        "Subtracts the false-pass rate instead of solving the mixture",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d2-grader-interval",
+      "type": "single",
+      "prompt": "Your corrected Arabic pass rate has an interval from 53% to 87% when the 100 calibration items are resampled, and from 62% to 81% when the grader's rates are treated as exact. Which interval goes in the report, and what would narrow it?",
+      "options": [
+        "The narrower one; more evaluation items",
+        "The wider one; more calibration items",
+        "The wider one; more evaluation items",
+        "The narrower one; a stronger grader model"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Both data sets are samples; with 100 calibration items, their uncertainty dominates, and more of them narrows the interval fastest.",
+      "misconceptions": [
+        "Pretends the grader's error rates are known exactly",
+        "",
+        "Buys precision where it is not the bottleneck: the calibration set dominates",
+        "Reports an interval that hides a real source of uncertainty"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-label-errors-rank",
+      "type": "single",
+      "prompt": "Three models are scored on 40 benchmark items, 24 of which have a faulty key or question. On the 16 clean items the ranking reverses. Why can label errors reorder models rather than lower them all equally?",
+      "options": [
+        "Because faulty items are harder for every model",
+        "Because a model that learnt the published key gains exactly where the key is wrong, and a correct model loses there",
+        "Because 16 items are too few to rank anything",
+        "Because the clean items happen to suit one model"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Errors are not spread evenly over models: they reward the model that reproduces the key and penalise the one that answers correctly.",
+      "misconceptions": [
+        "Assumes errors act like difficulty; a wrong key rewards a specific answer, not a skill",
+        "",
+        "True that intervals are wide, but it does not explain a systematic reversal",
+        "Treats the reversal as chance when the wrong-key items explain it"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-contamination-signal",
+      "type": "single",
+      "prompt": "On 15 items whose published key is known to be wrong, Model R chooses the wrong key 60% of the time; two other models do so 13% of the time. What may the audit note say?",
+      "options": [
+        "Model R was trained on the test: it should be excluded",
+        "Nothing: the difference could be chance",
+        "Model R is the most knowledgeable, since it agrees with the experts who wrote the key",
+        "It is a contamination signal, consistent with memorised answers, to be read with the other signals"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Agreement with known-wrong keys is one signal; with text reproduction and public provenance it supports a contamination finding, not proof alone.",
+      "misconceptions": [
+        "States one signal as proof; contamination needs more than one kind of evidence",
+        "Ignores a large gap that, with other signals, is the signature of memorised answers",
+        "Forgets the key is known to be wrong on these items",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-construct",
+      "type": "single",
+      "prompt": "A model vendor cites a medical-licensing multiple-choice score to support its model for a bilingual billing assistant. Which audit question is decisive first?",
+      "options": [
+        "Does the benchmark measure what the billing decision needs?",
+        "How many items does the benchmark have?",
+        "Was the score produced with a lenient extractor?",
+        "Is the benchmark more than two years old?"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fitness is relative to a decision: a construct mismatch makes the score uninformative however clean its labels.",
+      "misconceptions": [
+        "",
+        "Precision matters only once the measure fits the decision",
+        "A harness question, secondary when the construct already does not match",
+        "Age is a contamination hint, not a reason it fits or not"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-harness-budget",
+      "type": "single",
+      "prompt": "Under a 1,024-token budget Model P scores 57.5%; under 64 tokens with the same template it scores 0%, and its replies stop before \"Answer:\". What does the 0% measure?",
+      "options": [
+        "That P cannot answer the questions",
+        "That P is unstable from run to run",
+        "The budget: the harness cuts P off before its answer",
+        "That the strict extractor has a bug"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A score belongs to a model and a harness together; the configuration must be reported with it.",
+      "misconceptions": [
+        "Reads a harness artefact as a capability result",
+        "The replies are truncated, not varied",
+        "",
+        "The extractor works as written; the reply never contains the answer"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-extraction",
+      "type": "single",
+      "prompt": "One harness reads only replies that are exactly one letter; another takes the last capital letter A to D anywhere. Model Q writes \"The correct answer is (B).\" How should two published scores for Q be compared?",
+      "options": [
+        "Take the higher one as the true score of Q",
+        "Compare only scores produced with the same extraction, and state which",
+        "Always use the strict one: it is more rigorous",
+        "Average the two"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Neither extractor is wrong; comparing models scored with different ones is.",
+      "misconceptions": [
+        "Chooses the number that flatters the model",
+        "",
+        "Strict also measures format compliance; that is fine only if it matters to the use",
+        "Mixes two different measures into one that matches neither"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-rerun",
+      "type": "single",
+      "prompt": "A provided result is 50% on 40 items (95% interval 35% to 65%). Your re-run of the same cell gives 47.5%. What do you record?",
+      "options": [
+        "A failure to reproduce: the scores differ",
+        "The provided result is wrong and should be replaced by yours",
+        "Nothing: re-runs are not needed for provided results",
+        "Reproduced: the re-run lies inside the provided interval"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Judge a re-run against the interval of the provided result, and worry when it falls outside or exceeds the gaps between models.",
+      "misconceptions": [
+        "Expects decimals to match; one item is the noise of a re-run",
+        "Treats one re-run as truth and the original as error",
+        "A provided result is a claim until it reproduces",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-noninferior",
+      "type": "single",
+      "prompt": "The criteria say: accuracy non-inferior to the baseline with a 2-point margin. The candidate minus baseline is +1.1 points, 95% interval -1.6 to +3.4. Does the check pass?",
+      "options": [
+        "Yes: the lower bound -1.6 is above -2",
+        "No: the interval includes zero",
+        "Yes: +1.1 is positive",
+        "No: the upper bound exceeds the margin"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Non-inferiority passes when a loss larger than the margin can be ruled out: the lower bound above minus the margin.",
+      "misconceptions": [
+        "",
+        "Applies a superiority test where non-inferiority was written",
+        "Reads the point estimate, which the rule does not use",
+        "The upper bound is irrelevant to a non-inferiority check"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-floor",
+      "type": "single",
+      "prompt": "Why is recall of leak and safety complaints set as a 95% floor rather than \"non-inferior to the previous version\"?",
+      "options": [
+        "Because a floor states what customers are owed whatever the previous version reached",
+        "A floor is easier to compute",
+        "Because non-inferiority cannot be computed for recall",
+        "Because the vendor asked for it"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "If the old version was poor, \"no worse\" would still route leaks to the wrong desk; for the safety class the bar is absolute.",
+      "misconceptions": [
+        "",
+        "Convenience is not the reason; both are simple",
+        "It can; it would just compare to whatever the old version did",
+        "Criteria are set by the office before results, not by the vendor"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-criteria-before",
+      "type": "single",
+      "prompt": "A team writes its release criteria after seeing the results of the candidate, choosing margins the candidate meets. What is the main problem?",
+      "options": [
+        "The margins may be too strict",
+        "The file will lack a version number",
+        "Criteria written after the results are chosen to pass, so the gate tests nothing",
+        "The advisory checks will be ignored"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Fix and date the criteria before the results, under version control.",
+      "misconceptions": [
+        "The risk runs the other way: criteria chosen to pass",
+        "A version number does not fix criteria shaped by results",
+        "",
+        "Not the main problem; the blocking checks themselves are compromised"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-false-block",
+      "type": "single",
+      "prompt": "A back-test applies the current criteria to eight past candidates. One reworded greeting would have been blocked, though nothing it changed could cost points. The A/A half-width is 2.8 points against a 3-point margin. What is that block?",
+      "options": [
+        "A right call: the gate must be strict",
+        "A false pass",
+        "Unknown, since nothing shipped",
+        "A false block caused by a noise floor almost as wide as the margin"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "When the interval of an unchanged system is nearly as wide as the margin, harmless candidates fail by chance.",
+      "misconceptions": [
+        "Ignores that the evaluation cannot tell the change from no change",
+        "A false pass ships a candidate that caused an incident; this is the opposite error",
+        "It did ship after a re-run, with no incident, so the outcome is known",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-unknown",
+      "type": "single",
+      "prompt": "In the back-test, a candidate held by the board would have passed every criterion. How is it recorded?",
+      "options": [
+        "A false block by the board",
+        "A false pass",
+        "Right: the criteria would ship it",
+        "Unknown: it never shipped, so its outcome is not observed"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A back-test can judge only candidates whose outcome is known.",
+      "misconceptions": [
+        "Assumes it would have been fine; nobody knows",
+        "Nothing shipped, so nothing passed falsely",
+        "There is no outcome to agree with",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d3-noise-fix",
+      "type": "single",
+      "prompt": "A gate compares candidate and baseline on the same 600 items, three samples each. Its A/A run, the baseline against itself on those items, has a half-width of 2.8 points. What makes up that noise floor?",
+      "options": [
+        "Mostly which documents were drawn, which only more documents reduce",
+        "The grader error rates, which a better grader removes",
+        "The noise of asking each item again, which more samples reduce",
+        "Nothing real: an A/A difference is zero by construction"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Pairing removes item difficulty, as in Day 2; what remains is draw-to-draw noise, which shrinks like the square root of 3 over the samples per item, or with more items.",
+      "misconceptions": [
+        "Forgets that both runs answer the same items, so item and document difficulty cancel in each difference",
+        "The same grader judges both runs, so its bias cancels; it is not the source of the spread",
+        "",
+        "Confuses the true difference, which is zero, with the measured one, which varies from run to run"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-retrain-class",
+      "type": "single",
+      "prompt": "A meter-anomaly model is retrained every month on the latest readings, with the same features and code. How is the monthly retrain classified?",
+      "options": [
+        "Not a change, since the code is the same",
+        "A prompt change",
+        "A model change, with the gates its tier requires",
+        "A provider change"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "New data is a new model: the class follows what changed, not how routine the change feels.",
+      "misconceptions": [
+        "Ignores that new training data gives new weights and new behaviour",
+        "There is no prompt; the weights change",
+        "",
+        "Nothing about where or by whom the model is served has changed"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-prompt-gates",
+      "type": "single",
+      "prompt": "A Tier 1 assistant has its greeting reworded. Which gates does the office require, and which does it skip?",
+      "options": [
+        "All Tier 1 evidence, including the capability suite and human review",
+        "Regression, subgroup and adversarial checks; not the capability suite",
+        "None: a greeting is cosmetic",
+        "Only a human review"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A gate is evidence the class of change can invalidate and the tier requires.",
+      "misconceptions": [
+        "Treats every change alike and spends a week on evidence a greeting cannot invalidate",
+        "",
+        "Wording can change how the assistant treats a language or resists manipulation",
+        "Human review alone does not show whether anything regressed"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-exception",
+      "type": "single",
+      "prompt": "A team asks to skip the subgroup evaluation for a retrieval fix on a Tier 1 system, because the old index is giving wrong tariffs today. Which exception would you sign?",
+      "options": [
+        "Granted until the vendor fixes the remaining issues",
+        "Refused: no gate may be skipped at Tier 1",
+        "Granted, with the subgroup check to be run at the next quarterly review",
+        "Granted for 14 days, with an owner, daily grading of the affected slice, and the subgroup evaluation before expiry"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An exception names an owner, a compensating control, an expiry within the policy, and a follow-up that closes it.",
+      "misconceptions": [
+        "An expiry tied to another party is no expiry",
+        "Ignores that waiting also harms customers now; exceptions exist for this",
+        "A follow-up months away leaves the risk unowned for too long",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-overall-hides",
+      "type": "single",
+      "prompt": "Weekly monitoring shows an overall graded pass rate of 0.74 against a usual 0.79. One slice of about 40 chats fell from 0.81 to 0.61. Why did the overall rate barely move?",
+      "options": [
+        "The slice is a small share of the sample, so its fall is diluted by the stable slices",
+        "The grader is lenient on that slice",
+        "The fall is noise, which the overall rate averages out",
+        "The overall rate is computed on a different week"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Incidents live in slices; an overall rate averages them away.",
+      "misconceptions": [
+        "",
+        "A constant grader bias cancels when graded rates are compared",
+        "A twenty-point fall on 40 chats is unlikely under the baseline",
+        "Both are computed on the same week of traces"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-alert-rule",
+      "type": "single",
+      "prompt": "An alert rule requires both a drop of more than 12 points below the baseline and a binomial probability below 0.02. What does the probability condition add?",
+      "options": [
+        "It makes alerts fire earlier",
+        "It corrects for the error of the grader",
+        "It stops alerts on small samples whose large drops are likely chance",
+        "It replaces the need for an owner"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The drop keeps alerts to changes that matter; the probability keeps them to changes that are unlikely to be noise.",
+      "misconceptions": [
+        "It makes alerts rarer, not earlier",
+        "It addresses sample size, not grader error",
+        "",
+        "Every signal still needs someone who acts on it"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-stale-case",
+      "type": "single",
+      "prompt": "After a tariff change, a regression case written last year still requires the answer to include the old tier limit. What happens if it is merged unchanged into the suite?",
+      "options": [
+        "Nothing: old cases are harmless",
+        "It fails every correct answer and passes every wrong one, so the suite protects the incident",
+        "It is ignored by the harness because it is old",
+        "It slightly lowers the overall pass rate"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Facts in a suite have editions; a change to the fact must trigger a review of every case that states it.",
+      "misconceptions": [
+        "An expected answer with an edition becomes wrong when the fact changes",
+        "",
+        "Harnesses run every case regardless of age",
+        "The harm is not the rate but that the case rewards the wrong answer"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-provenance",
+      "type": "single",
+      "prompt": "Three new regression cases are written from an incident. What should each record so that someone deleting it a year later knows why it exists?",
+      "options": [
+        "Its provenance: the incident and example it came from",
+        "The name of the model that failed it",
+        "The pass rate of the suite on the day it was added",
+        "Nothing: the input explains itself"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Provenance answers why a case is there, which is what protects it from being deleted as noise.",
+      "misconceptions": [
+        "",
+        "The model will change; the reason for the case will not",
+        "Describes the suite, not why the case exists",
+        "An input rarely says which incident or rule it protects"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-point-estimates",
+      "type": "single",
+      "prompt": "A draft scorecard shows only point changes: overall +3.2, Arabic priority care -6.3 on 53 items. What must be added before the board sees it?",
+      "options": [
+        "A paragraph on the bootstrap method",
+        "The interval and item count of every row",
+        "A significance star on each row",
+        "Nothing: the board prefers simple numbers"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The width of an interval is the information a decision turns on.",
+      "misconceptions": [
+        "Turns a decision page into a methods appendix",
+        "",
+        "Stars hide how large a loss the data still allow",
+        "Without intervals -6.3 reads as a finding and +3.2 as a guarantee"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-cost-success",
+      "type": "single",
+      "prompt": "Model A costs SAR 0.030 per conversation and answers 80% correctly. Model B costs SAR 0.021 and answers 55% correctly. Which costs less per successful conversation?",
+      "options": [
+        "Model B, because it costs less per conversation",
+        "They are the same",
+        "It cannot be computed without latency figures",
+        "Model A: SAR 0.0375 against about SAR 0.0382 for B"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cost per successful task is cost per task divided by the pass rate: 0.030/0.80 = 0.0375 and 0.021/0.55 = 0.0382.",
+      "misconceptions": [
+        "Ignores that a failed answer still costs money",
+        "Divide each cost by its pass rate: they differ",
+        "Latency does not enter cost per success",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-residual-risk",
+      "type": "single",
+      "prompt": "Which sentence states residual risk as a scorecard should?",
+      "options": [
+        "\"The priority-care result is not statistically significant.\"",
+        "\"Some customers may be affected.\"",
+        "\"Arabic priority-care customers may get more wrong answers: the interval runs from -15.2 to +2.1 points.\"",
+        "\"The model is safe overall.\""
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Residual risk names who may be harmed, how much, and how sure the evidence is.",
+      "misconceptions": [
+        "Reads as \"no effect\" and hides how large a loss is still possible",
+        "Says neither who, nor how much, nor how sure",
+        "",
+        "Replaces the group at risk with an average"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-briefing-order",
+      "type": "single",
+      "prompt": "In a five-minute release briefing, what comes first?",
+      "options": [
+        "The evaluation method, so the board trusts the numbers",
+        "The history of the system",
+        "The residual risk",
+        "The decision you ask the board to take"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Leading with the decision lets the board hear the evidence as reasons for or against it.",
+      "misconceptions": [
+        "The board hears the method without knowing what it supports",
+        "Context the board already has in its papers",
+        "Risk is weighed against a decision that has not yet been named",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-number-trace",
+      "type": "single",
+      "prompt": "A briefing says \"the gain reaches 547 customers\", computed on the spot as 600 items minus 53. The number is not on the scorecard. What do you do?",
+      "options": [
+        "Keep it: it is derived from numbers on the page",
+        "Add it to the scorecard",
+        "Drop it: it is not on the page and it counts items, not customers",
+        "Round it to 550"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Every number said must be one the board can find on the page it holds.",
+      "misconceptions": [
+        "A derived number the board cannot check is still untraced, and here it is also wrong",
+        "Puts a wrong number in front of the board in writing",
+        "",
+        "Rounding does not make an unchecked number checkable"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-d4-challenge",
+      "type": "single",
+      "prompt": "The data protection officer asks whether any drop for vulnerable customers is acceptable. Which answer is best?",
+      "options": [
+        "\"No drop is acceptable without evidence, so they keep the current model until 150 more of their items are evaluated.\"",
+        "\"The overall gain outweighs it.\"",
+        "\"The result is not significant, so there is no drop.\"",
+        "\"We will monitor it after release.\""
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A good answer agrees with what is true in the challenge, gives the number, and ends on a condition.",
+      "misconceptions": [
+        "",
+        "Answers a question about a group with an average",
+        "Misreads a wide interval as evidence of no effect",
+        "Monitoring alone does not protect the group in the meantime"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    }
+  ]
+}

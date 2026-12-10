@@ -1,0 +1,11 @@
+{
+ "n": 377,
+ "acc_v4": 0.8647,
+ "acc_v5": 0.8753,
+ "leak_recall_v4": 0.9623,
+ "leak_recall_v5": 0.8868,
+ "leak_n": 53,
+ "acc_ar_v4": 0.8319,
+ "acc_ar_v5": 0.8451,
+ "verdict": "blocked: leak and safety recall below the floor"
+}

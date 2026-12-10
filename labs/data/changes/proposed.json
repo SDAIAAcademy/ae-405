@@ -1,0 +1,51 @@
+[
+ {
+  "id": "CH-1",
+  "system": "Rafid",
+  "tier": 1,
+  "requested_by": "Director of customer channels",
+  "what": "Reword the greeting and add one sentence on the new tariff in the system prompt."
+ },
+ {
+  "id": "CH-2",
+  "system": "Rafid",
+  "tier": 1,
+  "requested_by": "Platform engineer",
+  "what": "Move Rafid from the current hosted model to a newer open-weight model from the same provider."
+ },
+ {
+  "id": "CH-3",
+  "system": "Rafid",
+  "tier": 1,
+  "requested_by": "Director of customer channels",
+  "what": "Rebuild the retrieval index after the tariff book's October edition, with smaller chunks.",
+  "exception_requested": {
+   "skip": [
+    "subgroup"
+   ],
+   "reason": "the old index quotes the old tariff; customers are getting wrong answers today",
+   "requested_on": "2026-11-01"
+  }
+ },
+ {
+  "id": "CH-4",
+  "system": "Bannaa",
+  "tier": 2,
+  "requested_by": "Platform engineer",
+  "what": "Give Bannaa a tool that runs database migrations on the staging billing database."
+ },
+ {
+  "id": "CH-5",
+  "system": "Fariz",
+  "tier": 1,
+  "requested_by": "Complaints operations lead",
+  "what": "The vendor moves Fariz's hosting to a data centre outside the Kingdom; same model, same prompt."
+ },
+ {
+  "id": "CH-6",
+  "system": "Raqeeb",
+  "tier": 2,
+  "requested_by": "Metering analytics lead",
+  "what": "Monthly retrain on October readings with the same features and code."
+ }
+]

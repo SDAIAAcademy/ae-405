@@ -1,0 +1,10 @@
+{
+ "v4": {
+  "p95_latency_ms": 540,
+  "cost_sar_per_1000": 0.95
+ },
+ "v5": {
+  "p95_latency_ms": 620,
+  "cost_sar_per_1000": 1.1
+ }
+}
